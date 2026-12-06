@@ -1,0 +1,6664 @@
+{
+ "version": 1,
+ "units": "metres",
+ "source": "out/blend/house.blend (git 4810e00), blender/tools/export_interactions.py",
+ "frames": {
+  "blender": "+X north (plan right), +Y west (plan up), +Z up; origin = outer bottom-left corner, finished floor",
+  "gltf": "+X north, +Y up, +Z east; gltf = (bx, bz, -by)",
+  "rotation": "travel.sign is the rotation direction about `axis` by the right-hand rule; open = sign * open_deg",
+  "facing_deg": "compass bearing the sitter faces: 0 = North (+X), 90 = East (-Y), 180 = South, 270 = West (+Y)"
+ },
+ "clearance": "swept closed -> open in 30 poses against every other mesh (BVH overlap); faces touched when closed do not count; soft things (rugs, mats, towels, curtains, plants, clothes) and LED strips are not obstacles; reach/blocked_by are given when an item cannot open fully",
+ "items": [
+  {
+   "id": "D1",
+   "type": "hinged_door",
+   "object": "DOOR_D1",
+   "rooms": [
+    "master",
+    "lobby"
+   ],
+   "opens_into": "master",
+   "hinge": {
+    "blender": [
+     8.0645,
+     6.8231,
+     0.0
+    ],
+    "gltf": [
+     8.0645,
+     0.0,
+     -6.8231
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 100.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.9969,
+    "height": 2.086,
+    "thickness": 0.0349
+   },
+   "handle": {
+    "blender": [
+     8.082,
+     5.9468,
+     0.9906
+    ],
+    "gltf": [
+     8.082,
+     0.9906,
+     -5.9468
+    ]
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "D2",
+   "type": "hinged_door",
+   "object": "DOOR_D2",
+   "rooms": [
+    "closet",
+    "master"
+   ],
+   "opens_into": "closet",
+   "hinge": {
+    "blender": [
+     2.4098,
+     5.4356,
+     0.0
+    ],
+    "gltf": [
+     2.4098,
+     0.0,
+     -5.4356
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 100.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.9969,
+    "height": 2.086,
+    "thickness": 0.0349
+   },
+   "handle": {
+    "blender": [
+     3.2861,
+     5.4531,
+     0.9906
+    ],
+    "gltf": [
+     3.2861,
+     0.9906,
+     -5.4531
+    ]
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "D4",
+   "type": "hinged_door",
+   "object": "DOOR_D4",
+   "rooms": [
+    "lobby",
+    "kids"
+   ],
+   "opens_into": "kids",
+   "hinge": {
+    "blender": [
+     9.7409,
+     5.5213,
+     0.0
+    ],
+    "gltf": [
+     9.7409,
+     0.0,
+     -5.5213
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 100.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.9462,
+    "height": 2.086,
+    "thickness": 0.0349
+   },
+   "handle": {
+    "blender": [
+     9.7234,
+     6.3468,
+     0.9906
+    ],
+    "gltf": [
+     9.7234,
+     0.9906,
+     -6.3468
+    ]
+   },
+   "clearance_ok": false,
+   "reach": 96.7,
+   "blocked_by": [
+    "WALL_kids_E"
+   ]
+  },
+  {
+   "id": "D5",
+   "type": "hinged_door",
+   "object": "DOOR_D5",
+   "rooms": [
+    "lobby",
+    "ctoilet"
+   ],
+   "opens_into": "ctoilet",
+   "hinge": {
+    "blender": [
+     9.325,
+     7.112,
+     0.0
+    ],
+    "gltf": [
+     9.325,
+     0.0,
+     -7.112
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 100.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.8446,
+    "height": 2.086,
+    "thickness": 0.0349
+   },
+   "handle": {
+    "blender": [
+     8.6011,
+     7.0945,
+     0.9906
+    ],
+    "gltf": [
+     8.6011,
+     0.9906,
+     -7.0945
+    ]
+   },
+   "clearance_ok": false,
+   "reach": 96.7,
+   "blocked_by": [
+    "WALL_kids_S"
+   ]
+  },
+  {
+   "id": "D6",
+   "type": "hinged_door",
+   "object": "DOOR_D6",
+   "rooms": [
+    "ctoilet",
+    "kids"
+   ],
+   "opens_into": "ctoilet",
+   "hinge": {
+    "blender": [
+     9.5123,
+     9.1345,
+     0.0
+    ],
+    "gltf": [
+     9.5123,
+     0.0,
+     -9.1345
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 100.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.8446,
+    "height": 2.086,
+    "thickness": 0.0349
+   },
+   "handle": {
+    "blender": [
+     9.5298,
+     8.4106,
+     0.9906
+    ],
+    "gltf": [
+     9.5298,
+     0.9906,
+     -8.4106
+    ]
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "D7",
+   "type": "hinged_door",
+   "object": "DOOR_D7",
+   "rooms": [
+    "living",
+    "entry"
+   ],
+   "opens_into": "living",
+   "hinge": {
+    "blender": [
+     13.3064,
+     5.1308,
+     0.0
+    ],
+    "gltf": [
+     13.3064,
+     0.0,
+     -5.1308
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 100.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.8446,
+    "height": 2.086,
+    "thickness": 0.0508
+   },
+   "handle": {
+    "blender": [
+     14.0303,
+     5.1562,
+     0.9906
+    ],
+    "gltf": [
+     14.0303,
+     0.9906,
+     -5.1562
+    ]
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "D8",
+   "type": "hinged_door",
+   "object": "DOOR_D8",
+   "rooms": [
+    "gaming",
+    "corridor"
+   ],
+   "opens_into": "gaming",
+   "hinge": {
+    "blender": [
+     14.3351,
+     3.4544,
+     0.0
+    ],
+    "gltf": [
+     14.3351,
+     0.0,
+     -3.4544
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 100.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.9462,
+    "height": 2.086,
+    "thickness": 0.0349
+   },
+   "handle": {
+    "blender": [
+     15.1606,
+     3.4719,
+     0.9906
+    ],
+    "gltf": [
+     15.1606,
+     0.9906,
+     -3.4719
+    ]
+   },
+   "clearance_ok": false,
+   "reach": 86.7,
+   "blocked_by": [
+    "WALL_gaming_S"
+   ]
+  },
+  {
+   "id": "D9",
+   "type": "hinged_door",
+   "object": "DOOR_D9",
+   "rooms": [
+    "corridor",
+    "guest"
+   ],
+   "opens_into": "guest",
+   "hinge": {
+    "blender": [
+     19.1262,
+     4.1497,
+     0.0
+    ],
+    "gltf": [
+     19.1262,
+     0.0,
+     -4.1497
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 100.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.9462,
+    "height": 2.086,
+    "thickness": 0.0349
+   },
+   "handle": {
+    "blender": [
+     19.1087,
+     4.9752,
+     0.9906
+    ],
+    "gltf": [
+     19.1087,
+     0.9906,
+     -4.9752
+    ]
+   },
+   "clearance_ok": false,
+   "reach": 96.7,
+   "blocked_by": [
+    "guest__shelves__case"
+   ]
+  },
+  {
+   "id": "D10",
+   "type": "hinged_door",
+   "object": "DOOR_D10",
+   "rooms": [
+    "gtoilet",
+    "guest"
+   ],
+   "opens_into": "gtoilet",
+   "hinge": {
+    "blender": [
+     18.8976,
+     8.2455,
+     0.0
+    ],
+    "gltf": [
+     18.8976,
+     0.0,
+     -8.2455
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 100.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.8446,
+    "height": 2.086,
+    "thickness": 0.0349
+   },
+   "handle": {
+    "blender": [
+     18.9151,
+     7.5216,
+     0.9906
+    ],
+    "gltf": [
+     18.9151,
+     0.9906,
+     -7.5216
+    ]
+   },
+   "clearance_ok": false,
+   "reach": 86.7,
+   "blocked_by": [
+    "WALL_guest_W"
+   ]
+  },
+  {
+   "id": "D11",
+   "type": "sliding_door",
+   "rooms": [
+    "gaming",
+    "balcony"
+   ],
+   "panels": [
+    {
+     "object": "DOOR_D11__panel_1",
+     "origin": {
+      "blender": [
+       20.193,
+       0.635,
+       0.0
+      ],
+      "gltf": [
+       20.193,
+       0.0,
+       -0.635
+      ]
+     },
+     "axis": {
+      "blender": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "gltf": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     "travel": {
+      "kind": "slide",
+      "closed_m": 0,
+      "open_m": 1.1811
+     },
+     "size": {
+      "width": 1.2319,
+      "height": 2.0384,
+      "thickness": 0.0381
+     },
+     "clearance_ok": true
+    },
+    {
+     "object": "DOOR_D11__panel_2",
+     "origin": {
+      "blender": [
+       20.2311,
+       1.8161,
+       0.0
+      ],
+      "gltf": [
+       20.2311,
+       0.0,
+       -1.8161
+      ]
+     },
+     "axis": {
+      "blender": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "gltf": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "travel": {
+      "kind": "slide",
+      "closed_m": 0,
+      "open_m": 1.1811
+     },
+     "size": {
+      "width": 1.2319,
+      "height": 2.0384,
+      "thickness": 0.0381
+     },
+     "clearance_ok": true
+    }
+   ],
+   "clearance_ok": true
+  },
+  {
+   "id": "D12",
+   "type": "shutter",
+   "rooms": [
+    "corridor",
+    "niche"
+   ],
+   "panels": [
+    {
+     "object": "DOOR_D12__shutter_1",
+     "origin": {
+      "blender": [
+       16.1544,
+       5.2197,
+       0.0
+      ],
+      "gltf": [
+       16.1544,
+       0.0,
+       -5.2197
+      ]
+     },
+     "axis": {
+      "blender": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "gltf": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     "travel": {
+      "kind": "slide",
+      "closed_m": 0,
+      "open_m": 0.6096
+     },
+     "size": {
+      "width": 0.6096,
+      "height": 2.0701,
+      "thickness": 0.0254
+     },
+     "clearance_ok": true
+    },
+    {
+     "object": "DOOR_D12__shutter_2",
+     "origin": {
+      "blender": [
+       16.764,
+       5.2451,
+       0.0
+      ],
+      "gltf": [
+       16.764,
+       0.0,
+       -5.2451
+      ]
+     },
+     "axis": {
+      "blender": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "gltf": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     "travel": {
+      "kind": "slide",
+      "closed_m": 0,
+      "open_m": 0.6096
+     },
+     "size": {
+      "width": 0.6096,
+      "height": 2.0701,
+      "thickness": 0.0254
+     },
+     "clearance_ok": true
+    },
+    {
+     "object": "DOOR_D12__shutter_3",
+     "origin": {
+      "blender": [
+       17.3736,
+       5.2197,
+       0.0
+      ],
+      "gltf": [
+       17.3736,
+       0.0,
+       -5.2197
+      ]
+     },
+     "axis": {
+      "blender": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "gltf": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     "travel": {
+      "kind": "slide",
+      "closed_m": 0,
+      "open_m": 0.6096
+     },
+     "size": {
+      "width": 0.6096,
+      "height": 2.0701,
+      "thickness": 0.0254
+     },
+     "clearance_ok": true
+    },
+    {
+     "object": "DOOR_D12__shutter_4",
+     "origin": {
+      "blender": [
+       17.9832,
+       5.2451,
+       0.0
+      ],
+      "gltf": [
+       17.9832,
+       0.0,
+       -5.2451
+      ]
+     },
+     "axis": {
+      "blender": [
+       -1.0,
+       0.0,
+       0.0
+      ],
+      "gltf": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     "travel": {
+      "kind": "slide",
+      "closed_m": 0,
+      "open_m": 0.6096
+     },
+     "size": {
+      "width": 0.6096,
+      "height": 2.0701,
+      "thickness": 0.0254
+     },
+     "clearance_ok": true
+    }
+   ],
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__island__drawer_1",
+   "type": "drawer",
+   "object": "closet__island__drawer_1",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     1.7399,
+     3.4504,
+     0.7051
+    ],
+    "gltf": [
+     1.7399,
+     0.7051,
+     -3.4504
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.2743
+   },
+   "size": {
+    "width": 0.4258,
+    "height": 0.2456,
+    "thickness": 0.2232
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__island__drawer_2",
+   "type": "drawer",
+   "object": "closet__island__drawer_2",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     2.1717,
+     3.4504,
+     0.7051
+    ],
+    "gltf": [
+     2.1717,
+     0.7051,
+     -3.4504
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.2743
+   },
+   "size": {
+    "width": 0.4258,
+    "height": 0.2456,
+    "thickness": 0.2232
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__island__drawer_3",
+   "type": "drawer",
+   "object": "closet__island__drawer_3",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     2.1717,
+     3.8648,
+     0.7051
+    ],
+    "gltf": [
+     2.1717,
+     0.7051,
+     -3.8648
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.2743
+   },
+   "size": {
+    "width": 0.4258,
+    "height": 0.2456,
+    "thickness": 0.2232
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__island__drawer_4",
+   "type": "drawer",
+   "object": "closet__island__drawer_4",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     1.7399,
+     3.8648,
+     0.7051
+    ],
+    "gltf": [
+     1.7399,
+     0.7051,
+     -3.8648
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.2743
+   },
+   "size": {
+    "width": 0.4258,
+    "height": 0.2456,
+    "thickness": 0.2232
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__wardrobe_N__unit_1__door_1",
+   "type": "wardrobe_door",
+   "object": "closet__wardrobe_N__unit_1__door_1",
+   "room": "closet",
+   "hinge": {
+    "blender": [
+     3.0798,
+     4.2815,
+     0.0762
+    ],
+    "gltf": [
+     3.0798,
+     0.0762,
+     -4.2815
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.8096,
+    "height": 2.3622,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 52.5,
+   "blocked_by": [
+    "closet__island_top"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_N__unit_1__drawer_1",
+   "type": "drawer",
+   "object": "closet__wardrobe_N__unit_1__drawer_1",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     3.156,
+     3.8719,
+     0.1921
+    ],
+    "gltf": [
+     3.156,
+     0.1921,
+     -3.8719
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.7969,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__wardrobe_N__unit_1__drawer_2",
+   "type": "drawer",
+   "object": "closet__wardrobe_N__unit_1__drawer_2",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     3.156,
+     3.8719,
+     0.4207
+    ],
+    "gltf": [
+     3.156,
+     0.4207,
+     -3.8719
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.7969,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__wardrobe_N__unit_1__drawer_3",
+   "type": "drawer",
+   "object": "closet__wardrobe_N__unit_1__drawer_3",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     3.156,
+     3.8719,
+     0.6493
+    ],
+    "gltf": [
+     3.156,
+     0.6493,
+     -3.8719
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.7969,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__wardrobe_N__unit_1__loft",
+   "type": "wardrobe_door",
+   "object": "closet__wardrobe_N__unit_1__loft",
+   "room": "closet",
+   "hinge": {
+    "blender": [
+     3.0798,
+     4.2815,
+     2.4606
+    ],
+    "gltf": [
+     3.0798,
+     2.4606,
+     -4.2815
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.8096,
+    "height": 0.5842,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 70.0,
+   "blocked_by": [
+    "BEAM_B2"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_N__unit_2__door_1",
+   "type": "wardrobe_door",
+   "object": "closet__wardrobe_N__unit_2__door_1",
+   "room": "closet",
+   "hinge": {
+    "blender": [
+     3.0798,
+     3.4496,
+     0.0762
+    ],
+    "gltf": [
+     3.0798,
+     0.0762,
+     -3.4496
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.8096,
+    "height": 2.3622,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 0.0,
+   "blocked_by": [
+    "closet__shelves_1__case",
+    "closet__box_1_1"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_N__unit_2__drawer_1",
+   "type": "drawer",
+   "object": "closet__wardrobe_N__unit_2__drawer_1",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     3.156,
+     3.0496,
+     0.1921
+    ],
+    "gltf": [
+     3.156,
+     0.1921,
+     -3.0496
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.7969,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": false,
+   "reach": 0.0457,
+   "blocked_by": [
+    "closet__shelves_1__case"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_N__unit_2__drawer_2",
+   "type": "drawer",
+   "object": "closet__wardrobe_N__unit_2__drawer_2",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     3.156,
+     3.0496,
+     0.4207
+    ],
+    "gltf": [
+     3.156,
+     0.4207,
+     -3.0496
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.7969,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": false,
+   "reach": 0.0457,
+   "blocked_by": [
+    "closet__shelves_1__case"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_N__unit_2__drawer_3",
+   "type": "drawer",
+   "object": "closet__wardrobe_N__unit_2__drawer_3",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     3.156,
+     3.0496,
+     0.6493
+    ],
+    "gltf": [
+     3.156,
+     0.6493,
+     -3.0496
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.7969,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": false,
+   "reach": 0.0457,
+   "blocked_by": [
+    "closet__shelves_1__case"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_N__unit_2__loft",
+   "type": "wardrobe_door",
+   "object": "closet__wardrobe_N__unit_2__loft",
+   "room": "closet",
+   "hinge": {
+    "blender": [
+     3.0798,
+     3.4496,
+     2.4606
+    ],
+    "gltf": [
+     3.0798,
+     2.4606,
+     -3.4496
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.8096,
+    "height": 0.5842,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 70.0,
+   "blocked_by": [
+    "BEAM_B2"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_S__unit_1__door_1",
+   "type": "wardrobe_door",
+   "object": "closet__wardrobe_S__unit_1__door_1",
+   "room": "closet",
+   "hinge": {
+    "blender": [
+     0.8572,
+     2.64,
+     0.0762
+    ],
+    "gltf": [
+     0.8572,
+     0.0762,
+     -2.64
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.9684,
+    "height": 2.3622,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 0.0,
+   "blocked_by": [
+    "closet__shelves_2__case"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_S__unit_1__drawer_1",
+   "type": "drawer",
+   "object": "closet__wardrobe_S__unit_1__drawer_1",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     0.7811,
+     3.129,
+     0.1921
+    ],
+    "gltf": [
+     0.7811,
+     0.1921,
+     -3.129
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.9557,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": false,
+   "reach": 0.0457,
+   "blocked_by": [
+    "closet__shelves_2__case"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_S__unit_1__drawer_2",
+   "type": "drawer",
+   "object": "closet__wardrobe_S__unit_1__drawer_2",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     0.7811,
+     3.129,
+     0.4207
+    ],
+    "gltf": [
+     0.7811,
+     0.4207,
+     -3.129
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.9557,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": false,
+   "reach": 0.0457,
+   "blocked_by": [
+    "closet__shelves_2__case"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_S__unit_1__drawer_3",
+   "type": "drawer",
+   "object": "closet__wardrobe_S__unit_1__drawer_3",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     0.7811,
+     3.129,
+     0.6493
+    ],
+    "gltf": [
+     0.7811,
+     0.6493,
+     -3.129
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.9557,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": false,
+   "reach": 0.0457,
+   "blocked_by": [
+    "closet__shelves_2__case"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_S__unit_1__loft",
+   "type": "wardrobe_door",
+   "object": "closet__wardrobe_S__unit_1__loft",
+   "room": "closet",
+   "hinge": {
+    "blender": [
+     0.8572,
+     2.64,
+     2.4606
+    ],
+    "gltf": [
+     0.8572,
+     2.4606,
+     -2.64
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.9684,
+    "height": 0.5842,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 87.5,
+   "blocked_by": [
+    "WALL_closet_E"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_S__unit_2__door_1",
+   "type": "wardrobe_door",
+   "object": "closet__wardrobe_S__unit_2__door_1",
+   "room": "closet",
+   "hinge": {
+    "blender": [
+     0.8572,
+     3.6306,
+     0.0762
+    ],
+    "gltf": [
+     0.8572,
+     0.0762,
+     -3.6306
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.9684,
+    "height": 2.3622,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 66.5,
+   "blocked_by": [
+    "closet__island_top"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_S__unit_2__drawer_1",
+   "type": "drawer",
+   "object": "closet__wardrobe_S__unit_2__drawer_1",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     0.7811,
+     4.1148,
+     0.1921
+    ],
+    "gltf": [
+     0.7811,
+     0.1921,
+     -4.1148
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.9652,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__wardrobe_S__unit_2__drawer_2",
+   "type": "drawer",
+   "object": "closet__wardrobe_S__unit_2__drawer_2",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     0.7811,
+     4.1148,
+     0.4207
+    ],
+    "gltf": [
+     0.7811,
+     0.4207,
+     -4.1148
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.9652,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__wardrobe_S__unit_2__drawer_3",
+   "type": "drawer",
+   "object": "closet__wardrobe_S__unit_2__drawer_3",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     0.7811,
+     4.1148,
+     0.6493
+    ],
+    "gltf": [
+     0.7811,
+     0.6493,
+     -4.1148
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.9652,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__wardrobe_S__unit_2__loft",
+   "type": "wardrobe_door",
+   "object": "closet__wardrobe_S__unit_2__loft",
+   "room": "closet",
+   "hinge": {
+    "blender": [
+     0.8572,
+     3.6306,
+     2.4606
+    ],
+    "gltf": [
+     0.8572,
+     2.4606,
+     -3.6306
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.9684,
+    "height": 0.5842,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__wardrobe_S__unit_3__door_1",
+   "type": "wardrobe_door",
+   "object": "closet__wardrobe_S__unit_3__door_1",
+   "room": "closet",
+   "hinge": {
+    "blender": [
+     0.8572,
+     4.6212,
+     0.0762
+    ],
+    "gltf": [
+     0.8572,
+     0.0762,
+     -4.6212
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.9684,
+    "height": 2.3622,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 7.0,
+   "blocked_by": [
+    "BEAM_B1"
+   ]
+  },
+  {
+   "id": "closet__wardrobe_S__unit_3__drawer_1",
+   "type": "drawer",
+   "object": "closet__wardrobe_S__unit_3__drawer_1",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     0.7811,
+     5.1006,
+     0.1921
+    ],
+    "gltf": [
+     0.7811,
+     0.1921,
+     -5.1006
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.9557,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__wardrobe_S__unit_3__drawer_2",
+   "type": "drawer",
+   "object": "closet__wardrobe_S__unit_3__drawer_2",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     0.7811,
+     5.1006,
+     0.4207
+    ],
+    "gltf": [
+     0.7811,
+     0.4207,
+     -5.1006
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.9557,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__wardrobe_S__unit_3__drawer_3",
+   "type": "drawer",
+   "object": "closet__wardrobe_S__unit_3__drawer_3",
+   "room": "closet",
+   "origin": {
+    "blender": [
+     0.7811,
+     5.1006,
+     0.6493
+    ],
+    "gltf": [
+     0.7811,
+     0.6493,
+     -5.1006
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.9557,
+    "height": 0.2254,
+    "thickness": 0.562
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "closet__wardrobe_S__unit_3__loft",
+   "type": "wardrobe_door",
+   "object": "closet__wardrobe_S__unit_3__loft",
+   "room": "closet",
+   "hinge": {
+    "blender": [
+     0.8572,
+     4.6212,
+     2.4606
+    ],
+    "gltf": [
+     0.8572,
+     2.4606,
+     -4.6212
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.9684,
+    "height": 0.5842,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 7.0,
+   "blocked_by": [
+    "BEAM_B1"
+   ]
+  },
+  {
+   "id": "ctoilet__vanity__drawer_1",
+   "type": "drawer",
+   "object": "ctoilet__vanity__drawer_1",
+   "room": "ctoilet",
+   "origin": {
+    "blender": [
+     8.5725,
+     8.7376,
+     0.7112
+    ],
+    "gltf": [
+     8.5725,
+     0.7112,
+     -8.7376
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3556
+   },
+   "size": {
+    "width": 0.2146,
+    "height": 0.1969,
+    "thickness": 0.2
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "ctoilet__vanity__drawer_2",
+   "type": "drawer",
+   "object": "ctoilet__vanity__drawer_2",
+   "room": "ctoilet",
+   "origin": {
+    "blender": [
+     8.5725,
+     8.9408,
+     0.7112
+    ],
+    "gltf": [
+     8.5725,
+     0.7112,
+     -8.9408
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3556
+   },
+   "size": {
+    "width": 0.2146,
+    "height": 0.1969,
+    "thickness": 0.2
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "entry__shoe_cabinet__door_1",
+   "type": "cabinet_door",
+   "object": "entry__shoe_cabinet__door_1",
+   "room": "entry",
+   "hinge": {
+    "blender": [
+     13.3636,
+     6.2929,
+     0.0518
+    ],
+    "gltf": [
+     13.3636,
+     0.0518,
+     -6.2929
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.4524,
+    "height": 0.7945,
+    "thickness": 0.0381
+   },
+   "clearance_ok": false,
+   "reach": 98.0,
+   "blocked_by": [
+    "entry__skirting",
+    "WALL_kids_N"
+   ]
+  },
+  {
+   "id": "entry__shoe_cabinet__door_2",
+   "type": "cabinet_door",
+   "object": "entry__shoe_cabinet__door_2",
+   "room": "entry",
+   "hinge": {
+    "blender": [
+     14.2716,
+     6.2929,
+     0.0518
+    ],
+    "gltf": [
+     14.2716,
+     0.0518,
+     -6.2929
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.4524,
+    "height": 0.7945,
+    "thickness": 0.0381
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "gaming__console__drawer_1",
+   "type": "drawer",
+   "object": "gaming__console__drawer_1",
+   "room": "gaming",
+   "origin": {
+    "blender": [
+     16.764,
+     3.048,
+     0.3461
+    ],
+    "gltf": [
+     16.764,
+     0.3461,
+     -3.048
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.9112,
+    "height": 0.1778,
+    "thickness": 0.3442
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "gaming__console__drawer_2",
+   "type": "drawer",
+   "object": "gaming__console__drawer_2",
+   "room": "gaming",
+   "origin": {
+    "blender": [
+     17.6784,
+     3.048,
+     0.3461
+    ],
+    "gltf": [
+     17.6784,
+     0.3461,
+     -3.048
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.9112,
+    "height": 0.1778,
+    "thickness": 0.3442
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "gaming__pedestal_L__drawer_1",
+   "type": "drawer",
+   "object": "gaming__pedestal_L__drawer_1",
+   "room": "gaming",
+   "origin": {
+    "blender": [
+     19.8247,
+     0.9208,
+     0.118
+    ],
+    "gltf": [
+     19.8247,
+     0.118,
+     -0.9208
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5296,
+    "height": 0.2297,
+    "thickness": 0.4254
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "gaming__pedestal_L__drawer_2",
+   "type": "drawer",
+   "object": "gaming__pedestal_L__drawer_2",
+   "room": "gaming",
+   "origin": {
+    "blender": [
+     19.8247,
+     0.9208,
+     0.354
+    ],
+    "gltf": [
+     19.8247,
+     0.354,
+     -0.9208
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5296,
+    "height": 0.2297,
+    "thickness": 0.4254
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "gaming__pedestal_L__drawer_3",
+   "type": "drawer",
+   "object": "gaming__pedestal_L__drawer_3",
+   "room": "gaming",
+   "origin": {
+    "blender": [
+     19.8247,
+     0.9208,
+     0.59
+    ],
+    "gltf": [
+     19.8247,
+     0.59,
+     -0.9208
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5296,
+    "height": 0.2297,
+    "thickness": 0.4254
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "gaming__pedestal_R__drawer_1",
+   "type": "drawer",
+   "object": "gaming__pedestal_R__drawer_1",
+   "room": "gaming",
+   "origin": {
+    "blender": [
+     18.4277,
+     0.9208,
+     0.118
+    ],
+    "gltf": [
+     18.4277,
+     0.118,
+     -0.9208
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5296,
+    "height": 0.2297,
+    "thickness": 0.4254
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "gaming__pedestal_R__drawer_2",
+   "type": "drawer",
+   "object": "gaming__pedestal_R__drawer_2",
+   "room": "gaming",
+   "origin": {
+    "blender": [
+     18.4277,
+     0.9208,
+     0.354
+    ],
+    "gltf": [
+     18.4277,
+     0.354,
+     -0.9208
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5296,
+    "height": 0.2297,
+    "thickness": 0.4254
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "gaming__pedestal_R__drawer_3",
+   "type": "drawer",
+   "object": "gaming__pedestal_R__drawer_3",
+   "room": "gaming",
+   "origin": {
+    "blender": [
+     18.4277,
+     0.9208,
+     0.59
+    ],
+    "gltf": [
+     18.4277,
+     0.59,
+     -0.9208
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5296,
+    "height": 0.2297,
+    "thickness": 0.4254
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "gtoilet__vanity__drawer_1",
+   "type": "drawer",
+   "object": "gtoilet__vanity__drawer_1",
+   "room": "gtoilet",
+   "origin": {
+    "blender": [
+     17.8435,
+     7.2136,
+     0.6477
+    ],
+    "gltf": [
+     17.8435,
+     0.6477,
+     -7.2136
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3556
+   },
+   "size": {
+    "width": 0.3778,
+    "height": 0.3239,
+    "thickness": 0.3213
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "gtoilet__vanity__drawer_2",
+   "type": "drawer",
+   "object": "gtoilet__vanity__drawer_2",
+   "room": "gtoilet",
+   "origin": {
+    "blender": [
+     17.4625,
+     7.2136,
+     0.6477
+    ],
+    "gltf": [
+     17.4625,
+     0.6477,
+     -7.2136
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3556
+   },
+   "size": {
+    "width": 0.3778,
+    "height": 0.3239,
+    "thickness": 0.3213
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "guest__console__drawer_1",
+   "type": "drawer",
+   "object": "guest__console__drawer_1",
+   "room": "guest",
+   "origin": {
+    "blender": [
+     21.5646,
+     4.0894,
+     0.4731
+    ],
+    "gltf": [
+     21.5646,
+     0.4731,
+     -4.0894
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5048,
+    "height": 0.2826,
+    "thickness": 0.3365
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "guest__console__drawer_2",
+   "type": "drawer",
+   "object": "guest__console__drawer_2",
+   "room": "guest",
+   "origin": {
+    "blender": [
+     21.0566,
+     4.0894,
+     0.4731
+    ],
+    "gltf": [
+     21.0566,
+     0.4731,
+     -4.0894
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5048,
+    "height": 0.2826,
+    "thickness": 0.3365
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "guest__console__drawer_3",
+   "type": "drawer",
+   "object": "guest__console__drawer_3",
+   "room": "guest",
+   "origin": {
+    "blender": [
+     20.5486,
+     4.0894,
+     0.4731
+    ],
+    "gltf": [
+     20.5486,
+     0.4731,
+     -4.0894
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5048,
+    "height": 0.2826,
+    "thickness": 0.3365
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "guest__dresser__drawer_1",
+   "type": "drawer",
+   "object": "guest__dresser__drawer_1",
+   "room": "guest",
+   "origin": {
+    "blender": [
+     19.5834,
+     6.115,
+     0.689
+    ],
+    "gltf": [
+     19.5834,
+     0.689,
+     -6.115
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5175,
+    "height": 0.1016,
+    "thickness": 0.3975
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "guest__dresser__drawer_2",
+   "type": "drawer",
+   "object": "guest__dresser__drawer_2",
+   "room": "guest",
+   "origin": {
+    "blender": [
+     19.5834,
+     6.6357,
+     0.689
+    ],
+    "gltf": [
+     19.5834,
+     0.689,
+     -6.6357
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5175,
+    "height": 0.1016,
+    "thickness": 0.3975
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "guest__nightstand_1__drawer_1",
+   "type": "drawer",
+   "object": "guest__nightstand_1__drawer_1",
+   "room": "guest",
+   "origin": {
+    "blender": [
+     19.685,
+     7.8343,
+     0.1845
+    ],
+    "gltf": [
+     19.685,
+     0.1845,
+     -7.8343
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.4508,
+    "height": 0.2102,
+    "thickness": 0.3365
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "guest__nightstand_2__drawer_1",
+   "type": "drawer",
+   "object": "guest__nightstand_2__drawer_1",
+   "room": "guest",
+   "origin": {
+    "blender": [
+     22.4282,
+     7.8343,
+     0.1845
+    ],
+    "gltf": [
+     22.4282,
+     0.1845,
+     -7.8343
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.4509,
+    "height": 0.2102,
+    "thickness": 0.3365
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "guest__wardrobe__door_1",
+   "type": "wardrobe_door",
+   "object": "guest__wardrobe__door_1",
+   "room": "guest",
+   "hinge": {
+    "blender": [
+     22.9854,
+     4.3116,
+     0.0032
+    ],
+    "gltf": [
+     22.9854,
+     0.0032,
+     -4.3116
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.4477,
+    "height": 2.413,
+    "thickness": 0.0508
+   },
+   "clearance_ok": false,
+   "reach": 84.0,
+   "blocked_by": [
+    "WIN_guest_1__sill",
+    "WALL_guest_N"
+   ]
+  },
+  {
+   "id": "guest__wardrobe__door_2",
+   "type": "wardrobe_door",
+   "object": "guest__wardrobe__door_2",
+   "room": "guest",
+   "hinge": {
+    "blender": [
+     22.0996,
+     4.3116,
+     0.0032
+    ],
+    "gltf": [
+     22.0996,
+     0.0032,
+     -4.3116
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.4477,
+    "height": 2.413,
+    "thickness": 0.0508
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kids__nightstand_1__drawer_1",
+   "type": "drawer",
+   "object": "kids__nightstand_1__drawer_1",
+   "room": "kids",
+   "origin": {
+    "blender": [
+     12.6476,
+     8.2677,
+     0.2045
+    ],
+    "gltf": [
+     12.6476,
+     0.2045,
+     -8.2677
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.4,
+    "height": 0.1995,
+    "thickness": 0.3175
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kids__nightstand_2__drawer_1",
+   "type": "drawer",
+   "object": "kids__nightstand_2__drawer_1",
+   "room": "kids",
+   "origin": {
+    "blender": [
+     12.6476,
+     6.1341,
+     0.2045
+    ],
+    "gltf": [
+     12.6476,
+     0.2045,
+     -6.1341
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.4001,
+    "height": 0.1995,
+    "thickness": 0.3175
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kids__wardrobe__drawer_1",
+   "type": "drawer",
+   "object": "kids__wardrobe__drawer_1",
+   "room": "kids",
+   "origin": {
+    "blender": [
+     12.7492,
+     5.9182,
+     0.1905
+    ],
+    "gltf": [
+     12.7492,
+     0.1905,
+     -5.9182
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5302,
+    "height": 0.3747,
+    "thickness": 0.5271
+   },
+   "clearance_ok": false,
+   "reach": 0.0,
+   "blocked_by": [
+    "kids__nightstand_2__drawer_1",
+    "kids__grid_strips"
+   ]
+  },
+  {
+   "id": "kids__wardrobe__drawer_2",
+   "type": "drawer",
+   "object": "kids__wardrobe__drawer_2",
+   "room": "kids",
+   "origin": {
+    "blender": [
+     12.2126,
+     5.9182,
+     0.1905
+    ],
+    "gltf": [
+     12.2126,
+     0.1905,
+     -5.9182
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5302,
+    "height": 0.3747,
+    "thickness": 0.5271
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kids__wardrobe__drawer_3",
+   "type": "drawer",
+   "object": "kids__wardrobe__drawer_3",
+   "room": "kids",
+   "origin": {
+    "blender": [
+     11.6761,
+     5.9182,
+     0.1905
+    ],
+    "gltf": [
+     11.6761,
+     0.1905,
+     -5.9182
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5302,
+    "height": 0.3747,
+    "thickness": 0.5271
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kids__wardrobe__drawer_4",
+   "type": "drawer",
+   "object": "kids__wardrobe__drawer_4",
+   "room": "kids",
+   "origin": {
+    "blender": [
+     11.1395,
+     5.9182,
+     0.1905
+    ],
+    "gltf": [
+     11.1395,
+     0.1905,
+     -5.9182
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.5302,
+    "height": 0.3747,
+    "thickness": 0.5271
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kids__wardrobe__slider_1",
+   "type": "wardrobe_door",
+   "object": "kids__wardrobe__slider_1",
+   "room": "kids",
+   "origin": {
+    "blender": [
+     13.0175,
+     5.9436,
+     0.3842
+    ],
+    "gltf": [
+     13.0175,
+     0.3842,
+     -5.9436
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 1.0668
+   },
+   "size": {
+    "width": 1.0985,
+    "height": 1.8986,
+    "thickness": 0.0356
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kids__wardrobe__slider_2",
+   "type": "wardrobe_door",
+   "object": "kids__wardrobe__slider_2",
+   "room": "kids",
+   "origin": {
+    "blender": [
+     10.8712,
+     5.9131,
+     0.3842
+    ],
+    "gltf": [
+     10.8712,
+     0.3842,
+     -5.9131
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 1.0668
+   },
+   "size": {
+    "width": 1.0732,
+    "height": 1.8986,
+    "thickness": 0.0292
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__base_cab_01__drawer_1",
+   "type": "drawer",
+   "object": "kitchen__base_cab_01__drawer_1",
+   "room": "kitchen",
+   "origin": {
+    "blender": [
+     4.2418,
+     0.8191,
+     0.7346
+    ],
+    "gltf": [
+     4.2418,
+     0.7346,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.6064,
+    "height": 0.131,
+    "thickness": 0.4458
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__base_cab_01__drawer_2",
+   "type": "drawer",
+   "object": "kitchen__base_cab_01__drawer_2",
+   "room": "kitchen",
+   "origin": {
+    "blender": [
+     4.2418,
+     0.8191,
+     0.5372
+    ],
+    "gltf": [
+     4.2418,
+     0.5372,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.6064,
+    "height": 0.2099,
+    "thickness": 0.4458
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__base_cab_01__drawer_3",
+   "type": "drawer",
+   "object": "kitchen__base_cab_01__drawer_3",
+   "room": "kitchen",
+   "origin": {
+    "blender": [
+     4.2418,
+     0.8191,
+     0.2542
+    ],
+    "gltf": [
+     4.2418,
+     0.2542,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.6064,
+    "height": 0.3021,
+    "thickness": 0.4458
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__base_cab_02__drawer_1",
+   "type": "drawer",
+   "object": "kitchen__base_cab_02__drawer_1",
+   "room": "kitchen",
+   "origin": {
+    "blender": [
+     5.0038,
+     0.8191,
+     0.7346
+    ],
+    "gltf": [
+     5.0038,
+     0.7346,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.9112,
+    "height": 0.131,
+    "thickness": 0.4458
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__base_cab_02__drawer_2",
+   "type": "drawer",
+   "object": "kitchen__base_cab_02__drawer_2",
+   "room": "kitchen",
+   "origin": {
+    "blender": [
+     5.0038,
+     0.8191,
+     0.5372
+    ],
+    "gltf": [
+     5.0038,
+     0.5372,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.9112,
+    "height": 0.2099,
+    "thickness": 0.4458
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__base_cab_02__drawer_3",
+   "type": "drawer",
+   "object": "kitchen__base_cab_02__drawer_3",
+   "room": "kitchen",
+   "origin": {
+    "blender": [
+     5.0038,
+     0.8191,
+     0.2542
+    ],
+    "gltf": [
+     5.0038,
+     0.2542,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.9112,
+    "height": 0.3021,
+    "thickness": 0.4458
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__base_cab_03__drawer_1",
+   "type": "drawer",
+   "object": "kitchen__base_cab_03__drawer_1",
+   "room": "kitchen",
+   "origin": {
+    "blender": [
+     5.588,
+     0.8191,
+     0.4516
+    ],
+    "gltf": [
+     5.588,
+     0.4516,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.4458,
+    "height": 0.6969,
+    "thickness": 0.2508
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__base_cab_04__door_1",
+   "type": "cabinet_door",
+   "object": "kitchen__base_cab_04__door_1",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     5.7166,
+     0.8191,
+     0.1048
+    ],
+    "gltf": [
+     5.7166,
+     0.1048,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.454,
+    "height": 0.6953,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__base_cab_04__door_2",
+   "type": "cabinet_door",
+   "object": "kitchen__base_cab_04__door_2",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     6.6278,
+     0.8191,
+     0.1048
+    ],
+    "gltf": [
+     6.6278,
+     0.1048,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.454,
+    "height": 0.6953,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 0.0,
+   "blocked_by": [
+    "kitchen__base_carcass"
+   ]
+  },
+  {
+   "id": "kitchen__base_cab_05__drawer_1",
+   "type": "drawer",
+   "object": "kitchen__base_cab_05__drawer_1",
+   "room": "kitchen",
+   "origin": {
+    "blender": [
+     6.8326,
+     0.8191,
+     0.7346
+    ],
+    "gltf": [
+     6.8326,
+     0.7346,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.4458,
+    "height": 0.131,
+    "thickness": 0.4032
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__base_cab_05__drawer_2",
+   "type": "drawer",
+   "object": "kitchen__base_cab_05__drawer_2",
+   "room": "kitchen",
+   "origin": {
+    "blender": [
+     6.8326,
+     0.8191,
+     0.5372
+    ],
+    "gltf": [
+     6.8326,
+     0.5372,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.4458,
+    "height": 0.2099,
+    "thickness": 0.4032
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__base_cab_05__drawer_3",
+   "type": "drawer",
+   "object": "kitchen__base_cab_05__drawer_3",
+   "room": "kitchen",
+   "origin": {
+    "blender": [
+     6.8326,
+     0.8191,
+     0.2542
+    ],
+    "gltf": [
+     6.8326,
+     0.2542,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.4572
+   },
+   "size": {
+    "width": 0.4458,
+    "height": 0.3021,
+    "thickness": 0.4032
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__base_cab_06__door_1",
+   "type": "cabinet_door",
+   "object": "kitchen__base_cab_06__door_1",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     7.0358,
+     0.8191,
+     0.1016
+    ],
+    "gltf": [
+     7.0358,
+     0.1016,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.3048,
+    "height": 2.032,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 98.0,
+   "blocked_by": [
+    "kitchen__countertop"
+   ]
+  },
+  {
+   "id": "kitchen__base_cab_06__door_2",
+   "type": "cabinet_door",
+   "object": "kitchen__base_cab_06__door_2",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     7.6454,
+     0.8191,
+     0.1016
+    ],
+    "gltf": [
+     7.6454,
+     0.1016,
+     -0.8191
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.3048,
+    "height": 2.032,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 87.5,
+   "blocked_by": [
+    "WALL_kitchen_N"
+   ]
+  },
+  {
+   "id": "kitchen__loft_01__door_1",
+   "type": "cabinet_door",
+   "object": "kitchen__loft_01__door_1",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     3.9386,
+     0.5842,
+     2.1352
+    ],
+    "gltf": [
+     3.9386,
+     2.1352,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.3016,
+    "height": 0.708,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 87.5,
+   "blocked_by": [
+    "WALL_kitchen_S"
+   ]
+  },
+  {
+   "id": "kitchen__loft_01__door_2",
+   "type": "cabinet_door",
+   "object": "kitchen__loft_01__door_2",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     4.545,
+     0.5842,
+     2.1352
+    ],
+    "gltf": [
+     4.545,
+     2.1352,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.3016,
+    "height": 0.708,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__loft_02__door_1",
+   "type": "cabinet_door",
+   "object": "kitchen__loft_02__door_1",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     4.5482,
+     0.5842,
+     2.1352
+    ],
+    "gltf": [
+     4.5482,
+     2.1352,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.454,
+    "height": 0.708,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__loft_02__door_2",
+   "type": "cabinet_door",
+   "object": "kitchen__loft_02__door_2",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     5.4594,
+     0.5842,
+     2.1352
+    ],
+    "gltf": [
+     5.4594,
+     2.1352,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.454,
+    "height": 0.708,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__loft_03__door_1",
+   "type": "cabinet_door",
+   "object": "kitchen__loft_03__door_1",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     5.4626,
+     0.5842,
+     2.1352
+    ],
+    "gltf": [
+     5.4626,
+     2.1352,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.0984,
+    "height": 0.708,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__loft_04__door_1",
+   "type": "cabinet_door",
+   "object": "kitchen__loft_04__door_1",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     5.5642,
+     0.5842,
+     2.1352
+    ],
+    "gltf": [
+     5.5642,
+     2.1352,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.6064,
+    "height": 0.708,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__loft_04__door_2",
+   "type": "cabinet_door",
+   "object": "kitchen__loft_04__door_2",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     6.7802,
+     0.5842,
+     2.1352
+    ],
+    "gltf": [
+     6.7802,
+     2.1352,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.6064,
+    "height": 0.708,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__loft_05__door_1",
+   "type": "cabinet_door",
+   "object": "kitchen__loft_05__door_1",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     6.7834,
+     0.5842,
+     2.1352
+    ],
+    "gltf": [
+     6.7834,
+     2.1352,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.2508,
+    "height": 0.708,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__loft_06__door_1",
+   "type": "cabinet_door",
+   "object": "kitchen__loft_06__door_1",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     7.0374,
+     0.5842,
+     2.1352
+    ],
+    "gltf": [
+     7.0374,
+     2.1352,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.3016,
+    "height": 0.708,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__loft_06__door_2",
+   "type": "cabinet_door",
+   "object": "kitchen__loft_06__door_2",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     7.6438,
+     0.5842,
+     2.1352
+    ],
+    "gltf": [
+     7.6438,
+     2.1352,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.3016,
+    "height": 0.708,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 87.5,
+   "blocked_by": [
+    "WALL_kitchen_N"
+   ]
+  },
+  {
+   "id": "kitchen__wall_cab_01__door_1",
+   "type": "cabinet_door",
+   "object": "kitchen__wall_cab_01__door_1",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     3.937,
+     0.5842,
+     1.4224
+    ],
+    "gltf": [
+     3.937,
+     1.4224,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.3048,
+    "height": 0.7112,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 87.5,
+   "blocked_by": [
+    "WALL_kitchen_S"
+   ]
+  },
+  {
+   "id": "kitchen__wall_cab_01__door_2",
+   "type": "cabinet_door",
+   "object": "kitchen__wall_cab_01__door_2",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     4.5466,
+     0.5842,
+     1.4224
+    ],
+    "gltf": [
+     4.5466,
+     1.4224,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.3048,
+    "height": 0.7112,
+    "thickness": 0.0191
+   },
+   "clearance_ok": false,
+   "reach": 91.0,
+   "blocked_by": [
+    "kitchen__wall_cab_02__hood",
+    "kitchen__wall_cab_02__hood_glass"
+   ]
+  },
+  {
+   "id": "kitchen__wall_cab_02__door_1",
+   "type": "cabinet_door",
+   "object": "kitchen__wall_cab_02__door_1",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     4.5482,
+     0.5842,
+     1.7812
+    ],
+    "gltf": [
+     4.5482,
+     1.7812,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.454,
+    "height": 0.3508,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__wall_cab_02__door_2",
+   "type": "cabinet_door",
+   "object": "kitchen__wall_cab_02__door_2",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     5.4594,
+     0.5842,
+     1.7812
+    ],
+    "gltf": [
+     5.4594,
+     1.7812,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.454,
+    "height": 0.3508,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__wall_cab_03__door_1",
+   "type": "cabinet_door",
+   "object": "kitchen__wall_cab_03__door_1",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     5.561,
+     0.5842,
+     1.424
+    ],
+    "gltf": [
+     5.561,
+     1.424,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.0984,
+    "height": 0.708,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "kitchen__wall_cab_05__door_1",
+   "type": "cabinet_door",
+   "object": "kitchen__wall_cab_05__door_1",
+   "room": "kitchen",
+   "hinge": {
+    "blender": [
+     6.7834,
+     0.5842,
+     1.424
+    ],
+    "gltf": [
+     6.7834,
+     1.424,
+     -0.5842
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.2508,
+    "height": 0.708,
+    "thickness": 0.0191
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "living__console__drawer_1",
+   "type": "drawer",
+   "object": "living__console__drawer_1",
+   "room": "living",
+   "origin": {
+    "blender": [
+     9.8774,
+     4.6482,
+     0.3461
+    ],
+    "gltf": [
+     9.8774,
+     0.3461,
+     -4.6482
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.6255,
+    "height": 0.3334,
+    "thickness": 0.3493
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "living__console__drawer_2",
+   "type": "drawer",
+   "object": "living__console__drawer_2",
+   "room": "living",
+   "origin": {
+    "blender": [
+     10.5061,
+     4.6482,
+     0.3461
+    ],
+    "gltf": [
+     10.5061,
+     0.3461,
+     -4.6482
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.6255,
+    "height": 0.3334,
+    "thickness": 0.3493
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "living__console__drawer_3",
+   "type": "drawer",
+   "object": "living__console__drawer_3",
+   "room": "living",
+   "origin": {
+    "blender": [
+     11.1347,
+     4.6482,
+     0.3461
+    ],
+    "gltf": [
+     11.1347,
+     0.3461,
+     -4.6482
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.6255,
+    "height": 0.3334,
+    "thickness": 0.3493
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "living__console__drawer_4",
+   "type": "drawer",
+   "object": "living__console__drawer_4",
+   "room": "living",
+   "origin": {
+    "blender": [
+     11.7634,
+     4.6482,
+     0.3461
+    ],
+    "gltf": [
+     11.7634,
+     0.3461,
+     -4.6482
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.6255,
+    "height": 0.3334,
+    "thickness": 0.3493
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "master__dresser__drawer_1",
+   "type": "drawer",
+   "object": "master__dresser__drawer_1",
+   "room": "master",
+   "origin": {
+    "blender": [
+     7.6136,
+     8.6836,
+     0.1947
+    ],
+    "gltf": [
+     7.6136,
+     0.1947,
+     -8.6836
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.6001,
+    "height": 0.2339,
+    "thickness": 0.3912
+   },
+   "clearance_ok": false,
+   "reach": 0.0203,
+   "blocked_by": [
+    "master__armchair_2__frame"
+   ]
+  },
+  {
+   "id": "master__dresser__drawer_2",
+   "type": "drawer",
+   "object": "master__dresser__drawer_2",
+   "room": "master",
+   "origin": {
+    "blender": [
+     7.6136,
+     8.0804,
+     0.1947
+    ],
+    "gltf": [
+     7.6136,
+     0.1947,
+     -8.0804
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.6001,
+    "height": 0.2339,
+    "thickness": 0.3912
+   },
+   "clearance_ok": false,
+   "reach": 0.1118,
+   "blocked_by": [
+    "master__armchair_2__seat"
+   ]
+  },
+  {
+   "id": "master__dresser__drawer_3",
+   "type": "drawer",
+   "object": "master__dresser__drawer_3",
+   "room": "master",
+   "origin": {
+    "blender": [
+     7.6136,
+     8.6836,
+     0.4318
+    ],
+    "gltf": [
+     7.6136,
+     0.4318,
+     -8.6836
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.6001,
+    "height": 0.2339,
+    "thickness": 0.3912
+   },
+   "clearance_ok": false,
+   "reach": 0.0203,
+   "blocked_by": [
+    "master__armchair_2__frame"
+   ]
+  },
+  {
+   "id": "master__dresser__drawer_4",
+   "type": "drawer",
+   "object": "master__dresser__drawer_4",
+   "room": "master",
+   "origin": {
+    "blender": [
+     7.6136,
+     8.0804,
+     0.4318
+    ],
+    "gltf": [
+     7.6136,
+     0.4318,
+     -8.0804
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.6001,
+    "height": 0.2339,
+    "thickness": 0.3912
+   },
+   "clearance_ok": false,
+   "reach": 0.0813,
+   "blocked_by": [
+    "master__armchair_2__back"
+   ]
+  },
+  {
+   "id": "master__dresser__drawer_5",
+   "type": "drawer",
+   "object": "master__dresser__drawer_5",
+   "room": "master",
+   "origin": {
+    "blender": [
+     7.6136,
+     8.6836,
+     0.6689
+    ],
+    "gltf": [
+     7.6136,
+     0.6689,
+     -8.6836
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.6001,
+    "height": 0.2339,
+    "thickness": 0.3912
+   },
+   "clearance_ok": false,
+   "reach": 0.0203,
+   "blocked_by": [
+    "master__armchair_2__frame"
+   ]
+  },
+  {
+   "id": "master__dresser__drawer_6",
+   "type": "drawer",
+   "object": "master__dresser__drawer_6",
+   "room": "master",
+   "origin": {
+    "blender": [
+     7.6136,
+     8.0804,
+     0.6689
+    ],
+    "gltf": [
+     7.6136,
+     0.6689,
+     -8.0804
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.6001,
+    "height": 0.2339,
+    "thickness": 0.3912
+   },
+   "clearance_ok": false,
+   "reach": 0.0508,
+   "blocked_by": [
+    "master__armchair_2__frame"
+   ]
+  },
+  {
+   "id": "master__nightstand_1__drawer_1",
+   "type": "drawer",
+   "object": "master__nightstand_1__drawer_1",
+   "room": "master",
+   "origin": {
+    "blender": [
+     2.9353,
+     6.4389,
+     0.1791
+    ],
+    "gltf": [
+     2.9353,
+     0.1791,
+     -6.4389
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.4509,
+    "height": 0.1995,
+    "thickness": 0.3556
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "master__nightstand_2__drawer_1",
+   "type": "drawer",
+   "object": "master__nightstand_2__drawer_1",
+   "room": "master",
+   "origin": {
+    "blender": [
+     2.9353,
+     8.8773,
+     0.1791
+    ],
+    "gltf": [
+     2.9353,
+     0.1791,
+     -8.8773
+    ]
+   },
+   "axis": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3048
+   },
+   "size": {
+    "width": 0.4509,
+    "height": 0.1995,
+    "thickness": 0.3556
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "mtoilet__vanity__drawer_1",
+   "type": "drawer",
+   "object": "mtoilet__vanity__drawer_1",
+   "room": "mtoilet",
+   "origin": {
+    "blender": [
+     1.778,
+     6.6993,
+     0.6477
+    ],
+    "gltf": [
+     1.778,
+     0.6477,
+     -6.6993
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3556
+   },
+   "size": {
+    "width": 0.3905,
+    "height": 0.3239,
+    "thickness": 0.3569
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "mtoilet__vanity__drawer_2",
+   "type": "drawer",
+   "object": "mtoilet__vanity__drawer_2",
+   "room": "mtoilet",
+   "origin": {
+    "blender": [
+     1.778,
+     6.3056,
+     0.6477
+    ],
+    "gltf": [
+     1.778,
+     0.6477,
+     -6.3056
+    ]
+   },
+   "axis": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "slide",
+    "closed_m": 0,
+    "open_m": 0.3556
+   },
+   "size": {
+    "width": 0.3905,
+    "height": 0.3239,
+    "thickness": 0.3569
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "utility__store__door_1",
+   "type": "cabinet_door",
+   "object": "utility__store__door_1",
+   "room": "utility",
+   "hinge": {
+    "blender": [
+     0.8577,
+     1.3081,
+     0.0244
+    ],
+    "gltf": [
+     0.8577,
+     0.0244,
+     -1.3081
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": -1
+   },
+   "size": {
+    "width": 0.5441,
+    "height": 2.2372,
+    "thickness": 0.061
+   },
+   "clearance_ok": true
+  },
+  {
+   "id": "utility__store__door_2",
+   "type": "cabinet_door",
+   "object": "utility__store__door_2",
+   "room": "utility",
+   "hinge": {
+    "blender": [
+     0.8577,
+     2.4003,
+     0.0244
+    ],
+    "gltf": [
+     0.8577,
+     0.0244,
+     -2.4003
+    ]
+   },
+   "axis": {
+    "blender": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "travel": {
+    "kind": "rotate",
+    "closed_deg": 0,
+    "open_deg": 105.0,
+    "sign": 1
+   },
+   "size": {
+    "width": 0.5441,
+    "height": 2.2372,
+    "thickness": 0.061
+   },
+   "clearance_ok": false,
+   "reach": 98.0,
+   "blocked_by": [
+    "utility__skirting",
+    "WALL_closet_E"
+   ]
+  },
+  {
+   "id": "balcony__chair_1__seat_1",
+   "type": "seat",
+   "kind": "armchair",
+   "room": "balcony",
+   "object": "balcony__chair_1__seat_1",
+   "sit_point": {
+    "blender": [
+     21.8518,
+     2.4546,
+     0.4064
+    ],
+    "gltf": [
+     21.8518,
+     0.4064,
+     -2.4546
+    ]
+   },
+   "facing_deg": 61.0,
+   "facing": {
+    "blender": [
+     0.4848,
+     -0.8746,
+     0.0
+    ],
+    "gltf": [
+     0.4848,
+     0.0,
+     0.8746
+    ]
+   },
+   "seat_height_m": 0.4064,
+   "eye_height_m": 1.0922
+  },
+  {
+   "id": "balcony__chair_2__seat_1",
+   "type": "seat",
+   "kind": "armchair",
+   "room": "balcony",
+   "object": "balcony__chair_2__seat_1",
+   "sit_point": {
+    "blender": [
+     22.6998,
+     1.6602,
+     0.4064
+    ],
+    "gltf": [
+     22.6998,
+     0.4064,
+     -1.6602
+    ]
+   },
+   "facing_deg": 241.0,
+   "facing": {
+    "blender": [
+     -0.4848,
+     0.8746,
+     0.0
+    ],
+    "gltf": [
+     -0.4848,
+     0.0,
+     -0.8746
+    ]
+   },
+   "seat_height_m": 0.4064,
+   "eye_height_m": 1.0922
+  },
+  {
+   "id": "ctoilet__wc__seat_1",
+   "type": "seat",
+   "kind": "wc",
+   "room": "ctoilet",
+   "object": "ctoilet__wc__seat_1",
+   "sit_point": {
+    "blender": [
+     8.5865,
+     8.0772,
+     0.4064
+    ],
+    "gltf": [
+     8.5865,
+     0.4064,
+     -8.0772
+    ]
+   },
+   "facing_deg": 0.0,
+   "facing": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.4064,
+   "eye_height_m": 1.0922
+  },
+  {
+   "id": "gaming__bean_bag__seat_1",
+   "type": "seat",
+   "kind": "bean_bag",
+   "room": "gaming",
+   "object": "gaming__bean_bag__seat_1",
+   "sit_point": {
+    "blender": [
+     17.0688,
+     1.651,
+     0.3505
+    ],
+    "gltf": [
+     17.0688,
+     0.3505,
+     -1.651
+    ]
+   },
+   "facing_deg": 0.0,
+   "facing": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.3505,
+   "eye_height_m": 1.0363
+  },
+  {
+   "id": "gaming__chair__seat_1",
+   "type": "seat",
+   "kind": "gaming_chair",
+   "room": "gaming",
+   "object": "gaming__chair__seat_1",
+   "sit_point": {
+    "blender": [
+     19.1516,
+     1.3462,
+     0.4318
+    ],
+    "gltf": [
+     19.1516,
+     0.4318,
+     -1.3462
+    ]
+   },
+   "facing_deg": 90.0,
+   "facing": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "seat_height_m": 0.4318,
+   "eye_height_m": 1.1176
+  },
+  {
+   "id": "gtoilet__wc__seat_1",
+   "type": "seat",
+   "kind": "wc",
+   "room": "gtoilet",
+   "object": "gtoilet__wc__seat_1",
+   "sit_point": {
+    "blender": [
+     17.5514,
+     7.987,
+     0.4064
+    ],
+    "gltf": [
+     17.5514,
+     0.4064,
+     -7.987
+    ]
+   },
+   "facing_deg": 90.0,
+   "facing": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "seat_height_m": 0.4064,
+   "eye_height_m": 1.0922
+  },
+  {
+   "id": "guest__armchair_1__seat_1",
+   "type": "seat",
+   "kind": "armchair",
+   "room": "guest",
+   "object": "guest__armchair_1__seat_1",
+   "sit_point": {
+    "blender": [
+     22.5552,
+     5.9461,
+     0.4318
+    ],
+    "gltf": [
+     22.5552,
+     0.4318,
+     -5.9461
+    ]
+   },
+   "facing_deg": 90.0,
+   "facing": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "seat_height_m": 0.4318,
+   "eye_height_m": 1.1176
+  },
+  {
+   "id": "guest__armchair_2__seat_1",
+   "type": "seat",
+   "kind": "armchair",
+   "room": "guest",
+   "object": "guest__armchair_2__seat_1",
+   "sit_point": {
+    "blender": [
+     22.5552,
+     5.2045,
+     0.4318
+    ],
+    "gltf": [
+     22.5552,
+     0.4318,
+     -5.2045
+    ]
+   },
+   "facing_deg": 270.0,
+   "facing": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "seat_height_m": 0.4318,
+   "eye_height_m": 1.1176
+  },
+  {
+   "id": "guest__bed__seat_1",
+   "type": "seat",
+   "kind": "bed",
+   "room": "guest",
+   "object": "guest__bed__seat_1",
+   "sit_point": {
+    "blender": [
+     20.5994,
+     6.7361,
+     0.6604
+    ],
+    "gltf": [
+     20.5994,
+     0.6604,
+     -6.7361
+    ]
+   },
+   "facing_deg": 90.0,
+   "facing": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "seat_height_m": 0.6604,
+   "eye_height_m": 1.3462
+  },
+  {
+   "id": "guest__bed__seat_2",
+   "type": "seat",
+   "kind": "bed",
+   "room": "guest",
+   "object": "guest__bed__seat_2",
+   "sit_point": {
+    "blender": [
+     21.5138,
+     6.7361,
+     0.6604
+    ],
+    "gltf": [
+     21.5138,
+     0.6604,
+     -6.7361
+    ]
+   },
+   "facing_deg": 90.0,
+   "facing": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "seat_height_m": 0.6604,
+   "eye_height_m": 1.3462
+  },
+  {
+   "id": "guest__bench__seat_1",
+   "type": "seat",
+   "kind": "bench",
+   "room": "guest",
+   "object": "guest__bench__seat_1",
+   "sit_point": {
+    "blender": [
+     20.7137,
+     5.6896,
+     0.4572
+    ],
+    "gltf": [
+     20.7137,
+     0.4572,
+     -5.6896
+    ]
+   },
+   "facing_deg": 90.0,
+   "facing": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "seat_height_m": 0.4572,
+   "eye_height_m": 1.143
+  },
+  {
+   "id": "guest__bench__seat_2",
+   "type": "seat",
+   "kind": "bench",
+   "room": "guest",
+   "object": "guest__bench__seat_2",
+   "sit_point": {
+    "blender": [
+     21.3995,
+     5.6896,
+     0.4572
+    ],
+    "gltf": [
+     21.3995,
+     0.4572,
+     -5.6896
+    ]
+   },
+   "facing_deg": 90.0,
+   "facing": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "seat_height_m": 0.4572,
+   "eye_height_m": 1.143
+  },
+  {
+   "id": "guest__stool__seat_1",
+   "type": "seat",
+   "kind": "stool",
+   "room": "guest",
+   "object": "guest__stool__seat_1",
+   "sit_point": {
+    "blender": [
+     19.3319,
+     6.3754,
+     0.4064
+    ],
+    "gltf": [
+     19.3319,
+     0.4064,
+     -6.3754
+    ]
+   },
+   "facing_deg": 0.0,
+   "facing": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.4064,
+   "eye_height_m": 1.0922
+  },
+  {
+   "id": "kids__bed__seat_1",
+   "type": "seat",
+   "kind": "bed",
+   "room": "kids",
+   "object": "kids__bed__seat_1",
+   "sit_point": {
+    "blender": [
+     11.5481,
+     7.5819,
+     0.635
+    ],
+    "gltf": [
+     11.5481,
+     0.635,
+     -7.5819
+    ]
+   },
+   "facing_deg": 180.0,
+   "facing": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.635,
+   "eye_height_m": 1.3208
+  },
+  {
+   "id": "kids__bed__seat_2",
+   "type": "seat",
+   "kind": "bed",
+   "room": "kids",
+   "object": "kids__bed__seat_2",
+   "sit_point": {
+    "blender": [
+     11.5481,
+     6.8199,
+     0.635
+    ],
+    "gltf": [
+     11.5481,
+     0.635,
+     -6.8199
+    ]
+   },
+   "facing_deg": 180.0,
+   "facing": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.635,
+   "eye_height_m": 1.3208
+  },
+  {
+   "id": "kids__pouf__seat_1",
+   "type": "seat",
+   "kind": "pouf",
+   "room": "kids",
+   "object": "kids__pouf__seat_1",
+   "sit_point": {
+    "blender": [
+     10.4902,
+     8.1788,
+     0.3556
+    ],
+    "gltf": [
+     10.4902,
+     0.3556,
+     -8.1788
+    ]
+   },
+   "facing_deg": 90.0,
+   "facing": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "seat_height_m": 0.3556,
+   "eye_height_m": 1.0414
+  },
+  {
+   "id": "living__ottoman__seat_1",
+   "type": "seat",
+   "kind": "ottoman",
+   "room": "living",
+   "object": "living__ottoman__seat_1",
+   "sit_point": {
+    "blender": [
+     10.4394,
+     2.54,
+     0.4064
+    ],
+    "gltf": [
+     10.4394,
+     0.4064,
+     -2.54
+    ]
+   },
+   "facing_deg": 85.4,
+   "facing": {
+    "blender": [
+     0.0799,
+     -0.9968,
+     0.0
+    ],
+    "gltf": [
+     0.0799,
+     0.0,
+     0.9968
+    ]
+   },
+   "seat_height_m": 0.4064,
+   "eye_height_m": 1.0922
+  },
+  {
+   "id": "living__sofa_main__seat_1",
+   "type": "seat",
+   "kind": "seat",
+   "room": "living",
+   "object": "living__sofa_main__seat_1",
+   "sit_point": {
+    "blender": [
+     13.6881,
+     0.7595,
+     0.4318
+    ],
+    "gltf": [
+     13.6881,
+     0.4318,
+     -0.7595
+    ]
+   },
+   "facing_deg": 270.0,
+   "facing": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "seat_height_m": 0.4318,
+   "eye_height_m": 1.1176
+  },
+  {
+   "id": "living__sofa_main__seat_2",
+   "type": "seat",
+   "kind": "seat",
+   "room": "living",
+   "object": "living__sofa_main__seat_2",
+   "sit_point": {
+    "blender": [
+     12.921,
+     0.7595,
+     0.4318
+    ],
+    "gltf": [
+     12.921,
+     0.4318,
+     -0.7595
+    ]
+   },
+   "facing_deg": 270.0,
+   "facing": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "seat_height_m": 0.4318,
+   "eye_height_m": 1.1176
+  },
+  {
+   "id": "living__sofa_main__seat_3",
+   "type": "seat",
+   "kind": "seat",
+   "room": "living",
+   "object": "living__sofa_main__seat_3",
+   "sit_point": {
+    "blender": [
+     12.1539,
+     0.7595,
+     0.4318
+    ],
+    "gltf": [
+     12.1539,
+     0.4318,
+     -0.7595
+    ]
+   },
+   "facing_deg": 270.0,
+   "facing": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "seat_height_m": 0.4318,
+   "eye_height_m": 1.1176
+  },
+  {
+   "id": "living__sofa_main__seat_4",
+   "type": "seat",
+   "kind": "seat",
+   "room": "living",
+   "object": "living__sofa_main__seat_4",
+   "sit_point": {
+    "blender": [
+     11.3868,
+     0.7595,
+     0.4318
+    ],
+    "gltf": [
+     11.3868,
+     0.4318,
+     -0.7595
+    ]
+   },
+   "facing_deg": 270.0,
+   "facing": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "seat_height_m": 0.4318,
+   "eye_height_m": 1.1176
+  },
+  {
+   "id": "living__sofa_main__seat_5",
+   "type": "seat",
+   "kind": "seat",
+   "room": "living",
+   "object": "living__sofa_main__seat_5",
+   "sit_point": {
+    "blender": [
+     10.6197,
+     0.7595,
+     0.4318
+    ],
+    "gltf": [
+     10.6197,
+     0.4318,
+     -0.7595
+    ]
+   },
+   "facing_deg": 270.0,
+   "facing": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "seat_height_m": 0.4318,
+   "eye_height_m": 1.1176
+  },
+  {
+   "id": "living__sofa_return__seat_1",
+   "type": "seat",
+   "kind": "seat",
+   "room": "living",
+   "object": "living__sofa_return__seat_1",
+   "sit_point": {
+    "blender": [
+     13.5407,
+     2.3368,
+     0.4318
+    ],
+    "gltf": [
+     13.5407,
+     0.4318,
+     -2.3368
+    ]
+   },
+   "facing_deg": 180.0,
+   "facing": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.4318,
+   "eye_height_m": 1.1176
+  },
+  {
+   "id": "living__sofa_return__seat_2",
+   "type": "seat",
+   "kind": "seat",
+   "room": "living",
+   "object": "living__sofa_return__seat_2",
+   "sit_point": {
+    "blender": [
+     13.5407,
+     1.5748,
+     0.4318
+    ],
+    "gltf": [
+     13.5407,
+     0.4318,
+     -1.5748
+    ]
+   },
+   "facing_deg": 180.0,
+   "facing": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.4318,
+   "eye_height_m": 1.1176
+  },
+  {
+   "id": "master__armchair_1__seat_1",
+   "type": "seat",
+   "kind": "armchair",
+   "room": "master",
+   "object": "master__armchair_1__seat_1",
+   "sit_point": {
+    "blender": [
+     6.0688,
+     8.3236,
+     0.4318
+    ],
+    "gltf": [
+     6.0688,
+     0.4318,
+     -8.3236
+    ]
+   },
+   "facing_deg": 50.0,
+   "facing": {
+    "blender": [
+     0.6428,
+     -0.766,
+     0.0
+    ],
+    "gltf": [
+     0.6428,
+     0.0,
+     0.766
+    ]
+   },
+   "seat_height_m": 0.4318,
+   "eye_height_m": 1.1176
+  },
+  {
+   "id": "master__armchair_2__seat_1",
+   "type": "seat",
+   "kind": "armchair",
+   "room": "master",
+   "object": "master__armchair_2__seat_1",
+   "sit_point": {
+    "blender": [
+     7.0376,
+     8.3236,
+     0.4318
+    ],
+    "gltf": [
+     7.0376,
+     0.4318,
+     -8.3236
+    ]
+   },
+   "facing_deg": 130.0,
+   "facing": {
+    "blender": [
+     -0.6428,
+     -0.766,
+     0.0
+    ],
+    "gltf": [
+     -0.6428,
+     0.0,
+     0.766
+    ]
+   },
+   "seat_height_m": 0.4318,
+   "eye_height_m": 1.1176
+  },
+  {
+   "id": "master__bed__seat_1",
+   "type": "seat",
+   "kind": "bed",
+   "room": "master",
+   "object": "master__bed__seat_1",
+   "sit_point": {
+    "blender": [
+     3.9649,
+     7.1755,
+     0.6858
+    ],
+    "gltf": [
+     3.9649,
+     0.6858,
+     -7.1755
+    ]
+   },
+   "facing_deg": 0.0,
+   "facing": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.6858,
+   "eye_height_m": 1.3716
+  },
+  {
+   "id": "master__bed__seat_2",
+   "type": "seat",
+   "kind": "bed",
+   "room": "master",
+   "object": "master__bed__seat_2",
+   "sit_point": {
+    "blender": [
+     3.9649,
+     8.1407,
+     0.6858
+    ],
+    "gltf": [
+     3.9649,
+     0.6858,
+     -8.1407
+    ]
+   },
+   "facing_deg": 0.0,
+   "facing": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.6858,
+   "eye_height_m": 1.3716
+  },
+  {
+   "id": "master__bench__seat_1",
+   "type": "seat",
+   "kind": "bench",
+   "room": "master",
+   "object": "master__bench__seat_1",
+   "sit_point": {
+    "blender": [
+     5.0419,
+     7.3025,
+     0.4572
+    ],
+    "gltf": [
+     5.0419,
+     0.4572,
+     -7.3025
+    ]
+   },
+   "facing_deg": 0.0,
+   "facing": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.4572,
+   "eye_height_m": 1.143
+  },
+  {
+   "id": "master__bench__seat_2",
+   "type": "seat",
+   "kind": "bench",
+   "room": "master",
+   "object": "master__bench__seat_2",
+   "sit_point": {
+    "blender": [
+     5.0419,
+     8.0137,
+     0.4572
+    ],
+    "gltf": [
+     5.0419,
+     0.4572,
+     -8.0137
+    ]
+   },
+   "facing_deg": 0.0,
+   "facing": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.4572,
+   "eye_height_m": 1.143
+  },
+  {
+   "id": "mtoilet__wc__seat_1",
+   "type": "seat",
+   "kind": "wc",
+   "room": "mtoilet",
+   "object": "mtoilet__wc__seat_1",
+   "sit_point": {
+    "blender": [
+     1.9672,
+     7.493,
+     0.4064
+    ],
+    "gltf": [
+     1.9672,
+     0.4064,
+     -7.493
+    ]
+   },
+   "facing_deg": 180.0,
+   "facing": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.4064,
+   "eye_height_m": 1.0922
+  },
+  {
+   "id": "kitchen__chair_1",
+   "type": "seat",
+   "kind": "chair",
+   "room": "kitchen",
+   "object": "kitchen__chair_1",
+   "sit_point": {
+    "blender": [
+     6.4008,
+     2.8194,
+     0.4572
+    ],
+    "gltf": [
+     6.4008,
+     0.4572,
+     -2.8194
+    ]
+   },
+   "facing_deg": 0.0,
+   "facing": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.4572,
+   "eye_height_m": 1.143,
+   "pull": {
+    "axis": {
+     "blender": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "gltf": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "kitchen__chair_2",
+   "type": "seat",
+   "kind": "chair",
+   "room": "kitchen",
+   "object": "kitchen__chair_2",
+   "sit_point": {
+    "blender": [
+     6.4008,
+     3.7338,
+     0.4572
+    ],
+    "gltf": [
+     6.4008,
+     0.4572,
+     -3.7338
+    ]
+   },
+   "facing_deg": 0.0,
+   "facing": {
+    "blender": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.4572,
+   "eye_height_m": 1.143,
+   "pull": {
+    "axis": {
+     "blender": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "gltf": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "kitchen__chair_3",
+   "type": "seat",
+   "kind": "chair",
+   "room": "kitchen",
+   "object": "kitchen__chair_3",
+   "sit_point": {
+    "blender": [
+     5.0292,
+     2.8194,
+     0.4572
+    ],
+    "gltf": [
+     5.0292,
+     0.4572,
+     -2.8194
+    ]
+   },
+   "facing_deg": 180.0,
+   "facing": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.4572,
+   "eye_height_m": 1.143,
+   "pull": {
+    "axis": {
+     "blender": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "gltf": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "kitchen__chair_4",
+   "type": "seat",
+   "kind": "chair",
+   "room": "kitchen",
+   "object": "kitchen__chair_4",
+   "sit_point": {
+    "blender": [
+     5.0292,
+     3.7338,
+     0.4572
+    ],
+    "gltf": [
+     5.0292,
+     0.4572,
+     -3.7338
+    ]
+   },
+   "facing_deg": 180.0,
+   "facing": {
+    "blender": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "gltf": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seat_height_m": 0.4572,
+   "eye_height_m": 1.143,
+   "pull": {
+    "axis": {
+     "blender": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "gltf": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "kitchen__chair_5",
+   "type": "seat",
+   "kind": "chair",
+   "room": "kitchen",
+   "object": "kitchen__chair_5",
+   "sit_point": {
+    "blender": [
+     5.715,
+     2.1336,
+     0.4572
+    ],
+    "gltf": [
+     5.715,
+     0.4572,
+     -2.1336
+    ]
+   },
+   "facing_deg": 90.0,
+   "facing": {
+    "blender": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "seat_height_m": 0.4572,
+   "eye_height_m": 1.143,
+   "pull": {
+    "axis": {
+     "blender": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "gltf": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "kitchen__chair_6",
+   "type": "seat",
+   "kind": "chair",
+   "room": "kitchen",
+   "object": "kitchen__chair_6",
+   "sit_point": {
+    "blender": [
+     5.715,
+     4.4196,
+     0.4572
+    ],
+    "gltf": [
+     5.715,
+     0.4572,
+     -4.4196
+    ]
+   },
+   "facing_deg": 270.0,
+   "facing": {
+    "blender": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "seat_height_m": 0.4572,
+   "eye_height_m": 1.143,
+   "pull": {
+    "axis": {
+     "blender": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "gltf": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   }
+  }
+ ]
+}
