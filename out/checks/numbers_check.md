@@ -1,6 +1,6 @@
 # Numbers check: model vs dimensions.toml
 
-Measured from `out/blend/house.blend` (git 4810e00) by `blender/tools/check_numbers.py`. Tolerance ±1/8" (3 mm).
+Measured from `out/blend/house.blend` (git 87c1db4) by `blender/tools/check_numbers.py`. Tolerance ±1/8" (3 mm).
 
 **514 checks: 373 pass, 0 fail, 1 explained, 140 skipped** (a ray that leaves the room through a door, arch or open edge measures nothing).
 

@@ -161,8 +161,13 @@ def run(a):
 def pull(a):
     ip = need(a)
     (ROOT / "out").mkdir(parents=True, exist_ok=True)
-    # renders, top views, drawing line renders (everything under out/ but the .blend files)
-    rsync(a.region, f"{USER}@{ip}:{REMOTE}/out/", f"{ROOT}/out/", excludes=("blend/", ".DS_Store"))
+    # only what the box makes: renders, top views, drawing line renders (never pairs or checks made here);
+    # --update: a newer file on this machine is never overwritten
+    inc = ["--include", "renders/***", "--include", "topview_*", "--include", "drawings/", "--include", "drawings/elev/***",
+           "--include", "drawings/model.json", "--exclude", "*"]
+    e = f"ssh -i {shlex.quote(str(key_path(a.region)))} -o StrictHostKeyChecking=accept-new " \
+        f"-o UserKnownHostsFile={shlex.quote(str(pathlib.Path.home() / '.ssh' / f'known_hosts_{NAME}'))}"
+    subprocess.run(["rsync", "-az", "--update", "-e", e, *inc, f"{USER}@{ip}:{REMOTE}/out/", f"{ROOT}/out/"], check=True)
 
 
 def terminate(a):
