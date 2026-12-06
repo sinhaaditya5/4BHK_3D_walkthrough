@@ -71,8 +71,8 @@ def build(D, coll, lights):
         top = (n + 1 + max(k, 1)) * R + rh
         if k == 0:
             dv.box(d0, yb, 0, d1, yl, (n + 1) * R + rh, M["wall"])
-        else:
-            dv.box(d0, ya, 0, d1, yc, top, M["wall"])
+        else:                                                   # steps sit on the base block: no coplanar overlap
+            dv.box(d0, ya, (n + 1) * R + rh, d1, yc, top, M["wall"])
     dv.obj("entry__divider", coll)
     # handrails: on the north wall along the first flight, on the divider along the second
     _rail("entry__rail_1", coll, x1 - rd * 2, yb + T * 0.3, rh + R, yl, rh + (n + 1) * R, rd, M["steel"])
