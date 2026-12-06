@@ -229,12 +229,9 @@ def movers(o):
 
 
 def front_sign(o):
-    """The rotation sign that swings the leaf away from its own piece's body (carcass, shelves), or None."""
+    """The rotation sign that swings the leaf away from its own piece's carcass, or None (no carcass object)."""
     pc_ = piece_of(o.name)
-    body = [x for x in bpy.data.objects if x.type == "MESH" and (x.name == pc_ or x.name.startswith(pc_ + "__"))
-            and "hinge_axis" not in x.keys() and "slide_axis" not in x.keys() and x.parent is None
-            and not any(x.name.startswith(m.name + "__") for m in bpy.data.objects
-                        if "hinge_axis" in m.keys() or "slide_axis" in m.keys())]
+    body = [x for x in bpy.data.objects if x.type == "MESH" and x.name.startswith(pc_ + "__") and x.name.endswith("carcass")]
     if not body:
         return None
     cs = [b.matrix_world @ Vector(c) for b in body for c in b.bound_box]

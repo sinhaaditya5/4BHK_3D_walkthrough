@@ -1,7 +1,7 @@
 {
  "version": 1,
  "units": "metres",
- "source": "out/blend/house.blend (git 4810e00), blender/tools/export_interactions.py",
+ "source": "out/blend/house.blend (git 470bad9), blender/tools/export_interactions.py",
  "frames": {
   "blender": "+X north (plan right), +Y west (plan up), +Z up; origin = outer bottom-left corner, finished floor",
   "gltf": "+X north, +Y up, +Z east; gltf = (bx, bz, -by)",
@@ -3714,18 +3714,14 @@
     "kind": "rotate",
     "closed_deg": 0,
     "open_deg": 105.0,
-    "sign": 1
+    "sign": -1
    },
    "size": {
     "width": 0.454,
     "height": 0.6953,
     "thickness": 0.0191
    },
-   "clearance_ok": false,
-   "reach": 0.0,
-   "blocked_by": [
-    "kitchen__base_carcass"
-   ]
+   "clearance_ok": true
   },
   {
    "id": "kitchen__base_cab_05__drawer_1",
