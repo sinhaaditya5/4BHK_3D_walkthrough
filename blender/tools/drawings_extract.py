@@ -450,9 +450,10 @@ def elevations(D, rm, G, walls_bvh, ceiling, render):
             if side in ("E", "W") and (w.axis != "x" or abs(wl - plane) > w.thickness / 2 + 0.02):
                 continue
             a, b = sorted((o.a0, o.a1))
-            u0, u1 = sorted((abs(a - hs[0]), abs(b - hs[0])))
-            if u1 < 0 or u0 > width:
-                continue
+            sg = 1 if hs[1] >= hs[0] else -1               # image u runs from hs[0] toward hs[1]
+            u0, u1 = sorted(((a - hs[0]) * sg, (b - hs[0]) * sg))
+            if u1 <= 0.01 or u0 >= width - 0.01:
+                continue                                    # on a shared wall, but outside this room
             ops.append({"id": o.id, "kind": o.kind, "u0": r4(max(u0, 0)), "u1": r4(min(u1, width)),
                         "sill": r4(o.sill), "head": r4(o.head)})
         # furniture against this wall: its top height
