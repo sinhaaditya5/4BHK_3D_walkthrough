@@ -1,7 +1,7 @@
 {
  "version": 1,
  "units": "metres",
- "source": "out/blend/house.blend (git 87c1db4), blender/tools/export_interactions.py",
+ "source": "out/blend/house.blend (git 0a5cdbe), blender/tools/export_interactions.py",
  "frames": {
   "blender": "+X north (plan right), +Y west (plan up), +Z up; origin = outer bottom-left corner, finished floor",
   "gltf": "+X north, +Y up, +Z east; gltf = (bx, bz, -by)",

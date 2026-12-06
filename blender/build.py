@@ -48,7 +48,7 @@ def furnish(D, room_id, colls):
 PLANTS = ("fern", "pachira", "anthurium", "calathea", "potted_plant", "shrub")
 
 
-def trim_plants(colls):
+def trim_plants(D, colls):
     """CC0 plants are wider than some niches and shelves: fronds that a straight line from the plant's base can
     only reach THROUGH a wall would show in the next room. Drop those faces (leaves through arches and doors stay)."""
     import bmesh
@@ -71,7 +71,7 @@ def trim_plants(colls):
             root = o
             while root.parent is not None:
                 root = root.parent
-            base = root.matrix_world.translation + Vector((0, 0, 0.02))
+            base = root.matrix_world.translation + Vector((0, 0, D.build.sample_offset))
             if o.data.users > 1:
                 o.data = o.data.copy()
             mw = o.matrix_world
@@ -82,7 +82,7 @@ def trim_plants(colls):
                 p = mw @ f.calc_center_median()
                 d = p - base
                 L = d.length
-                if L > 1e-4:
+                if L > D.build.gap_tolerance:
                     hit = bvh.ray_cast(base, d / L, L)
                     if hit[0] is not None:
                         bad.append(f)
@@ -127,7 +127,7 @@ def main():
             if rid not in D.room:
                 raise SystemExit(f"unknown room id {rid!r}; ids: {', '.join(D.room)}")
             furnish(D, rid, colls)
-        trim_plants(colls)
+        trim_plants(D, colls)
 
     common.setup_cycles()
     out = pathlib.Path(args.save)
