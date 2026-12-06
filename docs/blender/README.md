@@ -1,6 +1,6 @@
 # Blender house: plan in 4 phases
 
-**Status: Phase 1 executed (6 Dec 2026): the kitchen is waiting for the owner's approval. Phases 2–4 run only when the owner says "execute phase N".**
+**Status: Phase 1 done and approved by the owner (6 Dec 2026). Phases 2–4 run only when the owner says "execute phase N".**
 
 Each phase file is an enhanced prompt. When the owner asks for a phase, it is executed exactly as written there.
 
