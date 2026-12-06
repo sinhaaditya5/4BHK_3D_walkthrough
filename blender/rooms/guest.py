@@ -135,7 +135,7 @@ def _tv_wall(D, K, M, coll, F, u_axis, z_top, led):
     w0, w1, wd, wh = K.wardrobe
     mwid, mproj, minset = K.wardrobe_moulding
     rd, rb = K.wardrobe_ring
-    MB().box(w0, -wd + ft, 0, w1, 0, wh, M["interior"]).box(w0, -wd, wh - ft, w1, 0, wh, M["lacquer"]).box(
+    MB().box(w0 + ft, -ft, 0, w1 - ft, 0, wh, M["interior"]).box(w0, -wd, wh - ft, w1, 0, wh, M["lacquer"]).box(
         w0, -wd, 0, w0 + ft, 0, wh, M["lacquer"]).box(w1 - ft, -wd, 0, w1, 0, wh, M["lacquer"]).obj("guest__wardrobe_carcass", coll, F)
     G = D.furniture("closet").wardrobe.garment
     pc.garments("guest__wardrobe_clothes", coll, F, w0 + ft, w1 - ft, -wd * 0.5, wh * 0.82, G,
