@@ -667,6 +667,7 @@ polygon = [["27'-2½\"", "17'-10\""], ["31'-2½\"", "17'-10\""], ["31'-2½\"", "
 floor = "marble_floor"
 wall = "paint_warm"
 ceiling = "10'-0\""
+cove = { width = "1'-0\"", drop = "6\"", lip = "2\"" }   # ASSUMED (a slim LED cove, matching the home)
 
 [[room]]
 id = "kitchen"
@@ -704,6 +705,7 @@ polygon = [["9\"", "18'-9\""], ["3'-4\"", "18'-9\""], ["3'-4\"", "18'-4½\""], [
 floor = "bath_floor"
 wall = "tile_bath"
 ceiling = "10'-0\""
+cove = { width = "9\"", drop = "4\"", lip = "2\"" }   # ASSUMED (the bathroom references show a lit cove at the ceiling edge)
 
 [[room]]
 id = "master"
@@ -713,6 +715,7 @@ polygon = [["7'-9½\"", "18'-9\""], ["26'-5½\"", "18'-9\""], ["26'-5½\"", "30'
 floor = "wood_floor"
 wall = "paint_master"
 ceiling = "10'-0\""
+cove = { width = "1'-6\"", drop = "8\"", lip = "3\"" }   # ASSUMED (master references show a perimeter LED cove)
 
 [[room]]
 id = "ctoilet"
@@ -722,6 +725,7 @@ polygon = [["27'-2½\"", "23'-4\""], ["31'-2½\"", "23'-4\""], ["31'-2½\"", "31
 floor = "bath_floor"
 wall = "tile_bath"
 ceiling = "10'-0\""
+cove = { width = "9\"", drop = "4\"", lip = "2\"" }   # ASSUMED (the bathroom references show a lit cove at the ceiling edge)
 
 [[room]]
 id = "kids"
@@ -740,6 +744,7 @@ polygon = [["46'-11\"", "12'-1\""], ["62'-0\"", "12'-1\""], ["62'-0\"", "16'-10\
 floor = "marble_floor"
 wall = "paint_warm"
 ceiling = "10'-0\""
+cove = { width = "1'-0\"", drop = "6\"", lip = "2\"" }   # ASSUMED (a slim LED cove, matching the home)
 
 [[room]]
 id = "niche"
@@ -758,6 +763,7 @@ polygon = [["52'-5\"", "22'-3\""], ["62'-0\"", "22'-3\""], ["62'-0\"", "27'-2\""
 floor = "bath_floor"
 wall = "tile_bath"
 ceiling = "10'-0\""
+cove = { width = "9\"", drop = "4\"", lip = "2\"" }   # ASSUMED (the bathroom references show a lit cove at the ceiling edge)
 
 [[room]]
 id = "guest"
@@ -767,6 +773,7 @@ polygon = [["62'-9\"", "12'-1\""], ["75'-5\"", "12'-1\""], ["75'-5\"", "27'-2\""
 floor = "wood_floor"
 wall = "paint_guest"
 ceiling = "10'-0\""
+cove = { width = "1'-6\"", drop = "8\"", lip = "3\"" }   # ASSUMED (guest references show a perimeter LED cove)
 
 [[room]]
 id = "gaming"
@@ -942,6 +949,472 @@ pot_size = ["10\"", "5\""]               # ASSUMED (red Dutch oven: diameter, he
 board_size = ["9\"", "1'-4\"", "¾\""]    # ASSUMED (cutting boards)
 
 # -----------------------------------------------------------------------------
+# Living room furniture (Phase 2, room 1). Every size is ASSUMED: the plan only
+# draws the walls. Layout = the approved defaults (docs/ASSUMPTIONS.md §F): TV on
+# the wall backing onto the kids' room, L-sofa on the east wall and the gaming-
+# room wall. Finishes and mood follow source/references/living_room/.
+# TV wall = the kids_E face (y = 16'-8"), from the lobby corner (x = 31'-2½") to
+# the main-door recess (x = 43'-6½"): 12'-4". Offsets along it start at the lobby corner.
+# -----------------------------------------------------------------------------
+[furniture.living]
+tv_wall_marble = ["0\"", "2'-2\""]          # ASSUMED (black marble panel: offset from the lobby corner, width)
+tv_wall_panel = ["2'-2\"", "8'-0\""]        # ASSUMED (beige panel block: offset, width; 2'-2" + 4'-0" = 6'-2" = the wall's centre)
+panel_joints = ["2'-9\"", "6'-9\""]         # ASSUMED (horizontal joints of the panel grid)
+panel_columns = 3                           # ASSUMED
+panel_thickness = "1\""                     # ASSUMED
+panel_groove = "⅜\""                        # ASSUMED
+marble_thickness = "1\""                    # ASSUMED (cladding)
+led_slot = ["2'-4\"", "1½\"", "1½\""]       # ASSUMED (LED ledge on the panels: underside height, height, projection)
+tv_size = ["4'-9\"", "2'-8½\"", "1\""]      # ASSUMED (65" class: width, height, depth)
+tv_centre = ["6'-2\"", "4'-9\""]            # ASSUMED (offset along the wall = its centre; height)
+tv_bezel = "⅜\""                            # ASSUMED
+console = ["2\"", "10'-0\"", "1'-4\""]      # ASSUMED (floating TV unit: offset, length, depth)
+console_z = ["7\"", "1'-9\""]               # ASSUMED (underside, top)
+console_bay = "1'-9\""                      # ASSUMED (open bay at the north end, subwoofer on the floor)
+console_drawers = 4                         # ASSUMED
+console_drawer_depth = "1'-1\""             # ASSUMED
+console_drawer_travel = "1'-0\""            # ASSUMED
+front_gap = "⅛\""                           # ASSUMED
+front_thickness = "¾\""                     # ASSUMED
+subwoofer = ["1'-1\"", "1'-1\"", "1'-3\""]  # ASSUMED (width, depth, height)
+soundbar = ["3'-2\"", "4\"", "3\""]         # ASSUMED (width, depth, height)
+shelves = ["4'-1\"", "5'-5\""]              # ASSUMED (floating shelves on the black marble: top heights)
+wash_offset = "1'-0\""                      # ASSUMED (TV-wall washers: from the wall face, one per panel column; middle of the cove band)
+wash_tilt_deg = 20                          # ASSUMED (aimed at the panels)
+shelf_size = ["1'-10\"", "9\"", "1½\""]     # ASSUMED (length, depth, thickness)
+led_strip = "½\""                           # ASSUMED (LED profile width)
+sofa_main_start = "33'-0\""                 # ASSUMED (south end of the main run on the east wall; it runs to the gaming wall at 46'-2")
+sofa_return_end = "9'-6\""                  # ASSUMED (west end of the return on the gaming wall; 2'-7" short of the corridor arch)
+sofa_depth = "3'-2\""                       # ASSUMED
+sofa_seat_height = "1'-5\""                 # ASSUMED
+sofa_back_height = "2'-6\""                 # ASSUMED (below the 3'-0" window sill)
+sofa_back_thickness = "8\""                 # ASSUMED
+sofa_arm_width = "7\""                      # ASSUMED
+sofa_arm_height = "1'-11\""                 # ASSUMED
+sofa_plinth_height = "3\""                  # ASSUMED (recessed dark plinth)
+sofa_seat_cushion = "6\""                   # ASSUMED (seat cushion thickness)
+sofa_seat_cushion_width = "2'-7\""          # ASSUMED (cushion module)
+pillow = ["1'-8\"", "6\""]                  # ASSUMED (throw pillow: size, thickness)
+throw = ["2'-2\"", "1'-6\"", "1\""]         # ASSUMED (knit throw over the return's arm: width, fall, thickness)
+coffee_large = ["3'-0\"", "1'-3\"", "1½\""] # ASSUMED (round, black marble top, brass band: diameter, height, top)
+coffee_large_centre = ["37'-4½\"", "6'-9\""]   # ASSUMED (on the TV axis, 1'-4" in front of the sofa)
+coffee_small = ["1'-10\"", "1'-6\"", "1¼\""]   # ASSUMED (round, white marble, brass pedestal)
+coffee_small_centre = ["39'-7\"", "7'-11\""]   # ASSUMED
+ottoman = ["2'-0\"", "2'-0\"", "1'-4\""]    # ASSUMED (boucle pouf: width, depth, height)
+ottoman_centre = ["34'-3\"", "8'-4\""]      # ASSUMED
+rug = ["10'-0\"", "7'-6\"", "¾\""]          # ASSUMED (shaggy rug: along x, along y, thickness)
+rug_centre = ["37'-4½\"", "6'-10\""]        # ASSUMED
+chandelier_centre = ["37'-4½\"", "9'-7\""]   # ASSUMED (on the TV axis, centred between the sofa front 3'-11" and the TV unit front 15'-3")
+chandelier_ring_height = "8'-2\""           # ASSUMED (ring centre)
+chandelier = { ring_d = "2'-8\"", ring_tube = "¾\"", rods = 44, rod_d = "⅝\"", rod_short = "7\"", rod_long = "1'-1\"", canopy_d = "8\"", canopy_h = "2\"", wire_d = "⅛\"", wires = 4, bulbs = 16, lights = 6 }   # ASSUMED (gold ring chandelier as in the references)
+fan_centres = [["32'-1½\"", "9'-7\""], ["42'-7½\"", "9'-7\""]]   # ASSUMED (5'-3" either side of the TV axis, in line with the chandelier)
+fan_diameter = "4'-4\""                     # ASSUMED (52" sweep)
+fan_blade_height = "8'-9\""                 # ASSUMED (blade plane, 7" below the 9'-4" cove underside)
+fan = { canopy_d = "6\"", canopy_h = "3\"", motor_d = "8\"", motor_h = "4½\"", rod_d = "1\"", blade_root_w = "5\"", blade_tip_w = "3½\"", blade_t = "½\"", blade_pitch_deg = 10 }   # ASSUMED (3-blade fan: black motor, wooden blades)
+art_size = ["4'-6\"", "2'-10\""]            # ASSUMED (framed print on the gaming wall, above the sofa return)
+art_centre = ["5'-11\"", "5'-1\""]          # ASSUMED (distance from the east wall face along the gaming wall; height)
+art_frame = ["1¼\"", "1½\""]                # ASSUMED (frame width, depth)
+moulding = ["1¼\"", "¾\""]                  # ASSUMED (wall moulding profile: width, projection)
+moulding_frames = [["2'-6\"", "3'-0\"", "9'-4\"", "7'-6\""]]   # ASSUMED (moulding rectangle on the gaming wall: from-east-wall start, bottom, end, top)
+ac_grille = ["3'-6\"", "5\"", "1½\""]       # ASSUMED (linear AC grille on the gaming wall: length, height, projection)
+ac_grille_at = ["5'-11\"", "8'-8\""]        # ASSUMED (centre from the east wall; height)
+curtain = { rod_d = "1\"", rod_offset = "4\"", drape_width = "1'-8\"", fold_depth = "2\"", fold_pitch = "6\"", fabric_t = "⅛\"" }   # ASSUMED
+curtain_rod_height = "8'-6\""               # ASSUMED
+curtain_overhang = "1'-0\""                 # ASSUMED (rod past each side of W6)
+curtain_hem = "2'-10\""                     # ASSUMED (sill-length: the sofa stands in front of W6)
+plant_tall = ["26'-11\"", "1'-11\"", "5'-6\""]   # ASSUMED (pachira in the south-east corner: x, y, height)
+vase_height = "1'-0\""                      # ASSUMED
+sculpture_height = "10\""                   # ASSUMED (gold ring sculpture on the console)
+candle = ["3\"", "4\""]                     # ASSUMED (diameter, height)
+book = ["11\"", "8\"", "1\""]               # ASSUMED (coffee-table book: width, depth, thickness)
+
+# -----------------------------------------------------------------------------
+# Master bedroom furniture (Phase 2, room 2). Every size is ASSUMED. Layout =
+# the approved defaults (docs/ASSUMPTIONS.md §F): bed against the toilet wall
+# (the south wall, x = 7'-9½"), armchairs by the window W2. The bed axis sits
+# 8½" west of the room's middle (as in the web walkthrough), leaving a 1'-6"
+# strip beside the east nightstand for the closet door D2.
+# Headboard-wall offsets run from the east corner (y = 18'-9") westward.
+# -----------------------------------------------------------------------------
+[furniture.master]
+bed_axis = "25'-1½\""                       # ASSUMED (y of the bed's centre line)
+hw_centre = "4'-8\""                        # ASSUMED (plain cream panels behind the bed, centred on the bed)
+hw_fluted = "1'-2\""                        # ASSUMED (fluted panel each side of them; floral marble from there to the corners)
+hw_panel_t = "1\""                          # ASSUMED (panel and marble cladding thickness)
+hw_flute = "1¼\""                           # ASSUMED (flute width)
+headboard_outer = ["9'-8\"", "0\"", "4'-6\"", "4\""]   # ASSUMED (wide upholstered panel: width, bottom, top, depth)
+headboard_inner = ["6'-8\"", "1'-8\"", "4'-1\"", "3\""]   # ASSUMED (channel-tufted panel: width, bottom, top, depth)
+headboard_channels = 8                      # ASSUMED
+bed = { width = "6'-4\"", length = "7'-0\"", base_top = "1'-6\"", plinth = "3\"", mattress = "9\"", inset = "1\"", duvet_t = "1½\"", overhang = "9\"", fold = "2'-0\"", runner = "1'-6\"", sleep_pillow = ["2'-6\"", "1'-8\"", "5\""], pillow_gap = "1\"", euro = ["2'-2\"", "6\""], cushion = ["1'-7\"", "5\""], lumbar = ["1'-8\"", "11\"", "5\""] }   # ASSUMED (king bed 6'-4" x 6'-8" mattress on an upholstered base)
+nightstand = { size = ["1'-6\"", "1'-5\"", "1'-10\""], plinth = "3\"", gap = "⅛\"", knob = "1\"" }   # ASSUMED (cream lacquer, one drawer)
+nightstand_offset = "4'-0\""                # ASSUMED (centre from the bed axis)
+drawer_travel = "1'-0\""                    # ASSUMED
+pendant = { globe_low = "9\"", globe_high = "7\"", gap = "2\"", rod_d = "⅜\"", canopy_d = "4\"", canopy_h = "1\"" }   # ASSUMED (stacked milky globes over each nightstand)
+pendant_bottom = "4'-0\""                   # ASSUMED
+pendant_from_wall = "1'-0\""                # ASSUMED
+bench = ["4'-8\"", "1'-6\"", "1'-6\""]      # ASSUMED (boucle bench at the foot of the bed: width, depth, height)
+bench_leg = "4\""                           # ASSUMED
+bench_gap = "4\""                           # ASSUMED (from the bed's foot)
+rug = ["9'-0\"", "8'-6\"", "½\""]           # ASSUMED (along x, along y, thickness)
+rug_centre_x = "13'-0\""                    # ASSUMED (under the lower two-thirds of the bed and the bench)
+armchair = { width = "2'-5\"", depth = "2'-6\"", seat = "1'-5\"", back = "2'-6\"", arm = "1'-11\"", frame = "1¼\"", leg = "5\"" }   # ASSUMED (boucle lounge chair in a walnut frame)
+armchairs = [["19'-9\"", "27'-6\"", -50], ["23'-3\"", "27'-6\"", -130]]   # ASSUMED (x, y, facing in degrees CCW from +X: turned toward each other and the room)
+side_table = ["1'-9\"", "1'-11\"", "1¼\""]  # ASSUMED (round: diameter, height, top)
+side_table_centre = ["21'-6\"", "28'-4\""]  # ASSUMED
+dresser = { size = ["4'-0\"", "1'-6\"", "2'-8\""], plinth = "3\"", gap = "⅛\"", top = "1\"", rows = 3, cols = 2, pull = ["4\"", "½\"", "¾\""] }   # ASSUMED (cream chest of drawers on the north wall)
+dresser_centre_y = "27'-6\""                # ASSUMED (on the north wall, clear of D1's swing)
+ledge = ["5'-6\"", "1'-0\"", "3\"", "2'-6\""]   # ASSUMED (floating ledge on the east wall: length, depth, thickness, top height)
+ledge_centre_x = "18'-3\""                  # ASSUMED
+mirror = ["1'-6\"", "3'-6\"", "1¼\"", "1¼\""]   # ASSUMED (oval mirror: width, height, frame width, depth)
+mirror_spacing = "2'-0\""                   # ASSUMED (centre to centre)
+mirror_centre_z = "4'-9\""                  # ASSUMED
+ac = ["3'-0\"", "11\"", "9\""]              # ASSUMED (split AC: width, height, depth)
+ac_at = ["12'-9\"", "8'-0\""]               # ASSUMED (centre x on the east wall, height; just past D2's architrave)
+art = ["1'-10\"", "2'-6\""]                 # ASSUMED (landscape print with a white mat, west wall north of W2)
+art_at = ["25'-3\"", "5'-6\""]              # ASSUMED (centre x, height)
+art_frame = ["1\"", "1¼\"", "3\""]          # ASSUMED (frame width, depth, mat width)
+fan_centre = ["17'-1\"", "24'-5\""]         # ASSUMED (middle of the room)
+fan_diameter = "4'-4\""                     # ASSUMED (52")
+fan_blade_height = "8'-9\""                 # ASSUMED
+slots = [["18'-6\"", "26'-9\"", "24'-6\"", "26'-9\""], ["18'-6\"", "27'-9\"", "24'-6\"", "27'-9\""]]   # ASSUMED (linear slot lights by the window: x0, y0, x1, y1)
+slot_width = "2\""                          # ASSUMED
+curtain_rod_height = "9'-1\""               # ASSUMED (just under the 9'-4" cove)
+curtain_overhang = "1'-0\""                 # ASSUMED
+curtain_hem = "½\""                         # ASSUMED (floor length)
+vase_height = "10\""                        # ASSUMED
+
+# -----------------------------------------------------------------------------
+# Walk-in closet furniture (Phase 2, room 3). Every size is ASSUMED. Layout as in
+# the web walkthrough: glass wardrobes on the south wall and on the kitchen-side
+# wall (stopping short of D2's swing), the back (east) wall with a lit mirror
+# between fluted panels and open shelves either side, and the approved
+# 3'-1" x 1'-7" island (smaller than in the references so D2 opens fully and the
+# way to the toilet entrance stays clear). Beam B2 crosses the room at 7'-11".
+# -----------------------------------------------------------------------------
+[furniture.closet]
+wardrobe = { depth = "2'-0\"", top = "10'-0\"", door_top = "8'-0\"", plinth = "3\"", panel = "¾\"", frame = "1\"", gap = "⅛\"", door_width = "3'-3\"", pairs = false, led = "½\"", rod = "6'-2\"", rod_d = "1\"", drawers = 3, drawer_top = "2'-6\"", swing_deg = 105, garment = { width = "1'-5\"", thickness = "1½\"", short = "2'-3\"", long = "3'-4\"", spacing = "2½\"", hook = "3\"" } }   # ASSUMED (walnut carcass to the ceiling, bronze-glass doors to 8', solid loft above)
+wardrobe_south = ["8'-7½\"", "18'-4½\""]    # ASSUMED (south wall run: y from the back wall to the toilet-entrance strip)
+wardrobe_north = ["8'-7½\"", "14'-1\""]     # ASSUMED (kitchen-side run: stops short of D2's swing, which reaches y = 14'-7")
+drawer_travel = "1'-6\""                    # ASSUMED
+back_mirror = ["1'-6\"", "6'-4\"", "10\""]  # ASSUMED (full-height mirror: width, height, bottom)
+back_mirror_x = "6'-5\""                    # ASSUMED (centre; on the island's axis)
+mirror_halo = "1½\""                        # ASSUMED (backlit LED margin around the mirror)
+back_fluted = "1'-2\""                      # ASSUMED (fluted panel each side of the mirror)
+flute = "1½\""                              # ASSUMED
+back_fluted_top = "8'-0\""                  # ASSUMED
+shelves = { depth = "1'-0\"", bottom = "3\"", top = "8'-0\"", count = 5, t = "1\"" }   # ASSUMED (open walnut shelves each side of the fluted panels)
+island = ["3'-1\"", "1'-7\"", "2'-10\""]    # ASSUMED (approved: 3'-1" x 1'-7", so D2 clears; height)
+island_centre = ["6'-5\"", "12'-0\""]       # ASSUMED (on the mirror's axis)
+island_top = ["1¼\"", "1½\""]               # ASSUMED (marble top thickness, overhang)
+island_drawers = 2                          # ASSUMED (per long side)
+led_lines = [["3'-8\"", "9'-0\"", "3'-8\"", "17'-4\""], ["9'-4\"", "9'-0\"", "9'-4\"", "17'-4\""]]   # ASSUMED (linear ceiling lights over the two aisles)
+led_line_width = "2\""                      # ASSUMED
+bag = ["1'-0\"", "5\"", "9\""]              # ASSUMED (handbag: width, depth, height)
+box_size = ["1'-2\"", "10\"", "7\""]        # ASSUMED (storage box)
+towel_stack = ["1'-2\"", "10\"", "6\""]     # ASSUMED
+vase_height = "10\""                        # ASSUMED
+
+# -----------------------------------------------------------------------------
+# Toilets (Phase 2, rooms 4, 6, 8). source/references/bathroom/ is used for all
+# three (docs/ASSUMPTIONS.md §F). Every size is ASSUMED. [furniture.bath] holds
+# the fixture sizes they share; each toilet's table holds its layout. Positions
+# "u" run along a wall as each room script states; screens, drains and lights
+# are plan [x, y]. Layouts follow the web walkthrough.
+# -----------------------------------------------------------------------------
+[furniture.bath]
+leaf_tile = "3'-0\""                        # ASSUMED (one leaf-pattern picture tile)
+feature_t = "¼\""                           # ASSUMED (leaf feature tile on the wall)
+pipe = "1\""                                # ASSUMED (fitting size unit)
+rain_head = ["10\"", "½\""]                 # ASSUMED (square ceiling-hung rain head: size, thickness)
+rain_height = "7'-6\""                      # ASSUMED (head underside)
+hand_len = "10\""                           # ASSUMED (hand shower)
+hose_drop = "1'-6\""                        # ASSUMED (hose loop)
+holder_z = "4'-0\""                         # ASSUMED
+mixer_plate = "5\""                         # ASSUMED (square mixer plate)
+mixer_z = "3'-9\""                          # ASSUMED
+screen_top = "7'-0\""                       # ASSUMED (fixed glass screen)
+glass = "⅜\""                               # ASSUMED (10 mm toughened)
+profile = "1\""                             # ASSUMED (black top profile)
+drain = "3\""                               # ASSUMED (linear drain width)
+wc = ["1'-2\"", "1'-9\"", "1'-4\""]         # ASSUMED (wall-hung WC: width, projection, seat top)
+wc_height = "1'-1\""                        # ASSUMED (bowl height)
+seat_t = "1\""                              # ASSUMED
+flush_plate = ["9\"", "6\""]                # ASSUMED
+flush_z = "3'-6\""                          # ASSUMED (plate centre)
+faucet_offset = "1'-3\""                    # ASSUMED (health faucet from the WC axis)
+faucet_z = "2'-0\""                         # ASSUMED
+paper_offset = "1'-3\""                     # ASSUMED
+paper_z = "2'-3\""                          # ASSUMED
+paper_roll = "4½\""                         # ASSUMED
+niche_z = "4'-3\""                          # ASSUMED (niche sill height)
+niche_frame = "1½\""                        # ASSUMED
+led = "½\""                                 # ASSUMED (LED profile)
+vanity = ["2'-7\"", "1'-7\"", "2'-9\"", "1'-2\""]   # ASSUMED (floating vanity: width, depth, top height, body height)
+vanity_top = "1\""                          # ASSUMED (marble top)
+front = "¾\""                               # ASSUMED
+gap = "⅛\""                                 # ASSUMED
+basin = ["1'-6\"", "1'-1\"", "5\""]         # ASSUMED (vessel basin)
+tap_h = "9\""                               # ASSUMED
+tap_reach = "6\""                           # ASSUMED
+mirror = ["2'-0\"", "2'-10\""]              # ASSUMED (backlit mirror)
+mirror_z = "5'-6\""                         # ASSUMED (centre)
+mirror_depth = "1\""                        # ASSUMED
+halo = "1½\""                               # ASSUMED (lit margin)
+plant_small = "9\""                         # ASSUMED
+bottle = "7\""                              # ASSUMED
+mat = ["2'-6\"", "1'-6\"", "½\""]           # ASSUMED (bath mat)
+hook_spacing = "6\""                        # ASSUMED
+towel = ["1'-4\"", "2'-0\"", "1\""]         # ASSUMED (hanging towel: width, drop, thickness)
+drawer_travel = "1'-2\""                    # ASSUMED
+
+# Master toilet: everything on the north wall (partition to the master bedroom);
+# u runs east from the west wall (y = 30'-1"), so y = 30'-1" - u.
+[furniture.mtoilet]
+shower = ["0\"", "3'-6\""]                  # ASSUMED (shower zone along the north wall, at the vent end)
+hand_u = "1'-0\""                           # ASSUMED
+mixer_u = "2'-4\""                          # ASSUMED
+rain = ["1'-9\"", "1'-8\""]                 # ASSUMED (u, distance from the wall)
+screen = ["7'-5\"", "26'-7\"", "3'-5\"", "26'-7\""]   # ASSUMED (fixed glass from the north wall, 4'-0" long; 2'-8" passage left)
+drain = ["3'-8\"", "26'-10\"", "7'-2\"", "26'-10\""]  # ASSUMED (linear drain inside the screen)
+wc_u = "5'-6\""                             # ASSUMED
+niche = ["2'-2\"", "11\"", "5\""]           # ASSUMED (width, height, depth)
+vanity_u = "8'-9\""                         # ASSUMED (by the entrance)
+downlights = [["4'-1\"", "28'-4\""], ["4'-1\"", "24'-6\""], ["4'-1\"", "20'-9\""]]   # ASSUMED
+towel_hooks = ["2'-0\"", "18'-9\"", 0, 1, "5'-6\""]   # ASSUMED (on the partition beside the entrance: x, y, facing, height)
+
+# Common toilet: WC and the compact basin on the x = 27'-2½" wall (u runs west
+# from y = 23'-4"), outside both door swings; no glass screen (D5 and D6 both
+# swing in, as approved); the shower in the alcove, controls on its end wall
+# (u runs north from x = 27'-2½").
+[furniture.ctoilet]
+hand_u = "2'-8\""                           # ASSUMED (on the alcove's end wall)
+mixer_u = "1'-6\""                          # ASSUMED
+rain = ["2'-0\"", "1'-4\""]                 # ASSUMED (u on the end wall, distance from it)
+screen = []                                 # approved: no glass screen
+drain = ["27'-6\"", "30'-2\"", "30'-11\"", "30'-2\""]  # ASSUMED (linear drain across the alcove)
+wc_u = "3'-2\""                             # ASSUMED
+niche = ["1'-6\"", "11\"", "5\""]           # ASSUMED
+vanity_u = "5'-8\""                         # ASSUMED
+vanity = ["1'-4\"", "11\"", "2'-9\"", "9\""]   # ASSUMED (compact: clears D6's leaf, which reaches 11" from this wall)
+basin = ["1'-1\"", "9\"", "4\""]            # ASSUMED
+mirror = ["1'-3\"", "2'-1\""]               # ASSUMED
+downlights = [["29'-2½\"", "30'-5\""], ["29'-2½\"", "26'-6\""]]   # ASSUMED
+towel_hooks = ["31'-2½\"", "25'-6\"", -1, 0, "5'-6\""]   # ASSUMED (east wall, between D5 and D6)
+
+# Guest toilet: WC and niche on the west (outer) wall (u runs north from
+# x = 52'-5"); the shower at the south end with the leaf tile on its end wall
+# (u runs west from y = 22'-3"); the vanity on the east partition, opposite
+# (u runs south from x = 62'-0"), clear of D10's swing.
+[furniture.gtoilet]
+hand_u = "2'-0\""                           # ASSUMED (on the shower's end wall)
+mixer_u = "3'-2\""                          # ASSUMED
+rain = ["2'-5\"", "1'-9\""]                 # ASSUMED
+screen = ["55'-11\"", "27'-2\"", "55'-11\"", "24'-0\""]   # ASSUMED (fixed glass from the west wall, 3'-2" long)
+drain = ["55'-8\"", "22'-6\"", "55'-8\"", "27'-0\""]      # ASSUMED
+wc_u = "5'-2\""                             # ASSUMED
+niche = ["1'-10\"", "11\"", "5\""]          # ASSUMED
+vanity_u = "4'-1\""                         # ASSUMED
+vanity = ["2'-6\"", "1'-5\"", "2'-9\"", "1'-2\""]   # ASSUMED
+downlights = [["54'-2\"", "24'-8\""], ["58'-6\"", "24'-8\""], ["60'-9\"", "24'-8\""]]   # ASSUMED
+towel_hooks = ["62'-0\"", "23'-3\"", -1, 0, "5'-6\""]   # ASSUMED (east wall, beside D10)
+
+# -----------------------------------------------------------------------------
+# Kids' room furniture (Phase 2, room 5). Every size is ASSUMED. Layout = the
+# approved defaults (docs/ASSUMPTIONS.md §F, as in the web walkthrough): bed
+# against the stair-hall wall (north, x = 42'-9½"), wardrobe on the living-room
+# side (east wall), clear of D4's swing; the French window W3 on the west wall.
+# Bed-wall offsets "u" run east from the west wall (y = 30'-1"); wardrobe
+# offsets run south from the bed wall (x = 42'-9½").
+# -----------------------------------------------------------------------------
+[furniture.kids]
+wallpaper = ["0\"", "2'-8\""]               # ASSUMED (planet wallpaper on the bed wall: u0, u1)
+grid_panel = ["2'-8\"", "10'-8\""]          # ASSUMED (blue grid panel: u0, u1; the wardrobe's 2' depth fills the rest)
+grid_top = "9'-4\""                         # ASSUMED (to the cloud ceiling's band)
+grid_cells = ["2'-0\"", "2'-2\""]           # ASSUMED (grid spacing: across, up)
+grid_strip = ["1¼\"", "¾\""]                # ASSUMED (moulding: width, projection)
+panel_t = "½\""                             # ASSUMED
+wallpaper_tile = "2'-8\""                   # ASSUMED (one wallpaper picture = 2'-8" x 6'-8")
+bed_axis = "23'-7½\""                       # ASSUMED (y of the bed's centre line, as in the web walkthrough)
+bed = { width = "5'-0\"", length = "6'-7\"", base_top = "1'-5\"", plinth = "2\"", mattress = "8\"", inset = "1\"", duvet_t = "1½\"", overhang = "8\"", fold = "1'-9\"", runner = "1'-10\"", sleep_pillow = ["2'-2\"", "1'-6\"", "5\""], pillow_gap = "1\"", euro = ["1'-10\"", "6\""], cushion = ["1'-4\"", "5\""], lumbar = ["1'-6\"", "10\"", "5\""] }   # ASSUMED (5' x 6'-6" bed on a pink velvet base)
+headboard_outer = ["5'-7\"", "0\"", "3'-10\"", "5\""]   # ASSUMED (pink channel headboard: width, bottom, top, depth)
+headboard_inner = ["5'-1\"", "1'-6\"", "3'-7\"", "2\""]  # ASSUMED (channels)
+headboard_channels = 10                     # ASSUMED
+nightstand = { size = ["1'-4\"", "1'-3\"", "1'-11\""], plinth = "4\"", gap = "⅛\"", knob = "1\"" }   # ASSUMED (taupe, floating, LED under)
+nightstand_offset = "3'-6\""                # ASSUMED (centre from the bed axis)
+drawer_travel = "1'-0\""                    # ASSUMED
+wardrobe = ["7'-2½\"", "2'-0\"", "7'-7\""]  # ASSUMED (east wall, from the bed wall: length, depth, height)
+wardrobe_drawers = ["1'-3\"", 4]            # ASSUMED (drawer row height, count)
+wardrobe_panel_t = "1\""                    # ASSUMED (sliding door thickness)
+wardrobe_travel = "3'-6\""                  # ASSUMED (each sliding door)
+rug = ["6'-7\"", "7'-2\"", "½\""]           # ASSUMED (along x, along y, thickness)
+rug_centre = ["37'-7\"", "23'-7½\""]        # ASSUMED
+pouf = ["1'-8\"", "1'-2\""]                 # ASSUMED (round knit pouf: diameter, height)
+pouf_centre = ["34'-5\"", "26'-10\""]       # ASSUMED
+cloud = { band = "1'-6\"", wave = "6\"", waves = 3, drop = "8\"", lip = "3\"", t = "¾\"" }   # ASSUMED (cloud ceiling: mean band width, wave depth, waves per side, drop, lip, board)
+fan_centre = ["37'-4½\"", "23'-9\""]        # ASSUMED (middle of the room)
+fan_diameter = "4'-0\""                     # ASSUMED (48")
+fan_blade_height = "8'-6\""                 # ASSUMED
+curtain_rod_height = "9'-0\""               # ASSUMED
+curtain_overhang = "1'-0\""                 # ASSUMED
+curtain_hem = "½\""                         # ASSUMED
+decor = "8\""                               # ASSUMED (bedside figurine height)
+
+# -----------------------------------------------------------------------------
+# Guest bedroom furniture (Phase 2, room 7). Every size is ASSUMED. Layout = the
+# approved defaults (docs/ASSUMPTIONS.md §F, as in the web walkthrough): bed on
+# the west wall, TV on the gaming-room (east) wall with a wardrobe in the window
+# corner and open shelves by D9, the dressing table between D9 and D10 with the
+# stool tucked in (approved), armchairs by the window W1.
+# Bed-wall offsets "u" run north from x = 62'-9"; TV-wall offsets run south from
+# x = 75'-5"; dressing-table offsets are plan y.
+# -----------------------------------------------------------------------------
+[furniture.guest]
+bed_axis = "69'-1\""                        # ASSUMED (x of the bed's centre line)
+hw_fluted_centre = "5'-6\""                 # ASSUMED (fluted panel behind the bed)
+hw_marble = "1'-8\""                        # ASSUMED (warm marble panel each side; fluting again to the corners)
+hw_t = "1\""                                # ASSUMED
+flute = "1¼\""                              # ASSUMED
+headboard_outer = ["6'-8\"", "0\"", "4'-0\"", "4\""]   # ASSUMED
+headboard_inner = ["6'-2\"", "1'-7\"", "3'-9\"", "2\""]  # ASSUMED
+headboard_channels = 11                     # ASSUMED
+bed = { width = "6'-0\"", length = "6'-10\"", base_top = "1'-5\"", plinth = "3\"", mattress = "9\"", inset = "1\"", duvet_t = "1½\"", overhang = "9\"", fold = "2'-0\"", runner = "1'-6\"", sleep_pillow = ["2'-4\"", "1'-7\"", "5\""], pillow_gap = "1\"", euro = ["2'-0\"", "6\""], cushion = ["1'-6\"", "5\""], lumbar = ["1'-8\"", "11\"", "5\""] }   # ASSUMED (queen bed on an upholstered base)
+nightstand = { size = ["1'-6\"", "1'-4\"", "1'-11\""], plinth = "3\"", gap = "⅛\"", knob = "1\"" }   # ASSUMED
+nightstand_offset = "4'-6\""                # ASSUMED (centre from the bed axis)
+drawer_travel = "1'-0\""                    # ASSUMED
+pendant = { globe_low = "8\"", globe_high = "6\"", gap = "2\"", rod_d = "⅜\"", canopy_d = "4\"", canopy_h = "1\"" }   # ASSUMED (globe pendants by the bed)
+pendant_bottom = "4'-3\""                   # ASSUMED
+pendant_from_wall = "1'-0\""                # ASSUMED
+bench = ["4'-6\"", "1'-5\"", "1'-6\""]      # ASSUMED
+bench_leg = "4\""                           # ASSUMED
+bench_gap = "4\""                           # ASSUMED
+rug = ["8'-2\"", "9'-6\"", "½\""]           # ASSUMED (along x, along y, thickness)
+rug_centre_y = "21'-10\""                   # ASSUMED
+tv_marble = ["3'-7\"", "9'-1\""]            # ASSUMED (rust marble on the TV wall: u0, u1, centred on the bed axis)
+tv_size = ["4'-0\"", "2'-3½\"", "1\""]      # ASSUMED (55" class)
+tv_centre_z = "5'-0\""                      # ASSUMED
+console = ["5'-0\"", "1'-3\"", "1'-1\"", "2'-1\""]   # ASSUMED (floating TV unit: length, depth, underside, top)
+console_drawers = 3                         # ASSUMED
+wardrobe = ["0\"", "2'-11\"", "2'-0\"", "8'-0\""]   # ASSUMED (in the window corner: u0, u1, depth, height)
+wardrobe_moulding = ["1\"", "½\"", "4\""]   # ASSUMED (door panel moulding: width, projection, inset)
+wardrobe_ring = ["4\"", "½\""]              # ASSUMED (round gold handle: diameter, bar)
+shelves_u = ["9'-2\"", "11'-8\""]           # ASSUMED (open lit shelves by D9: u0, u1)
+shelves = { depth = "1'-0\"", bottom = "3\"", top = "8'-0\"", count = 5, t = "1\"" }   # ASSUMED
+dresser_y = "20'-11\""                      # ASSUMED (dressing table centre on the south wall, between D9 and D10)
+dresser = ["3'-5\"", "1'-6\"", "2'-6\"", "5\""]   # ASSUMED (floating dressing table: width, depth, top height, apron)
+arch_mirror = ["1'-3\"", "3'-6\"", "4'-9\"", "1'-6\""]   # ASSUMED (two arched mirrors: width, height, centre z, spacing)
+stool = ["1'-3\"", "1'-4\""]                # ASSUMED (round stool tucked under: diameter, height)
+armchair = { width = "2'-4\"", depth = "2'-5\"", seat = "1'-5\"", back = "2'-5\"", arm = "1'-10\"", frame = "1¼\"", leg = "5\"" }   # ASSUMED
+armchairs = [["74'-0\"", "19'-9\"", -90], ["74'-0\"", "16'-10\"", 90]]   # ASSUMED (x, y, facing deg: facing each other along the window)
+side_table = ["1'-6\"", "1'-9\"", "1\""]    # ASSUMED
+side_table_centre = ["74'-1\"", "18'-3½\""] # ASSUMED
+fan_centre = ["69'-1\"", "19'-8\""]         # ASSUMED
+fan_diameter = "4'-4\""                     # ASSUMED
+fan_blade_height = "8'-9\""                 # ASSUMED
+curtain_rod_height = "9'-1\""               # ASSUMED
+curtain_overhang = "1'-0\""                 # ASSUMED
+curtain_hem = "½\""                         # ASSUMED
+vase_height = "10\""                        # ASSUMED
+
+# -----------------------------------------------------------------------------
+# Gaming room furniture (Phase 2, room 9). Every size is ASSUMED. Layout = the
+# approved defaults (docs/ASSUMPTIONS.md §F, as in the web walkthrough): TV on
+# the long inner (west) wall, the desk on the east wall near the balcony slider
+# D11, neon art instead of the references' superhero posters (owner's rule).
+# TV-wall offsets "u" run north from x = 46'-11"; desk-wall offsets run south
+# from x = 66'-0"; art offsets are plan x.
+# -----------------------------------------------------------------------------
+[furniture.gaming]
+acoustic = ["5'-7\"", "13'-7\"", "10\"", "8'-2\"", "1½\""]   # ASSUMED (fabric acoustic panel on the TV wall: u0, u1, bottom, top, thickness)
+acoustic_strip = ["3\"", "35"]              # ASSUMED (diagonal accent strip: width, tilt in degrees)
+tv_size = ["5'-4\"", "3'-0\"", "1\""]       # ASSUMED (75" class)
+tv_centre = ["9'-7\"", "5'-0\""]            # ASSUMED (u, height)
+console = ["6'-0\"", "1'-4\"", "10\"", "1'-6\""]   # ASSUMED (floating: length, depth, underside, top)
+side_shelf = ["14'-2\"", "1'-0\"", "1'-0\"", "8'-0\""]   # ASSUMED (lit oak shelf tower: u centre, width, depth, height)
+desk = ["6'-0\"", "2'-4\"", "2'-5\""]       # ASSUMED (width, depth, top height)
+desk_u = "3'-3\""                           # ASSUMED (desk centre from x = 66'-0": clear of D11's slide)
+pedestal = ["1'-5\"", "3"]                  # ASSUMED (navy drawer pedestals: width, drawers)
+monitor = ["2'-10\"", "1'-3\""]             # ASSUMED (curved-look wide monitor: width, height)
+tower = ["8\"", "1'-6\"", "1'-6\""]         # ASSUMED (RGB PC: width, depth, height)
+desk_shelves = ["4'-8\"", "10\"", "1½\"", "5'-0\"", "6'-4\""]   # ASSUMED (floating shelves over the desk: length, depth, thickness, heights)
+chair = ["2'-2\"", "1'-5\"", "4'-4\""]      # ASSUMED (gaming chair: width, seat height, back top)
+chair_at = ["62'-10\"", "4'-5\""]           # ASSUMED (facing the desk)
+bean_bag = ["3'-0\"", "1'-11\""]            # ASSUMED (diameter, height)
+bean_bag_at = ["56'-0\"", "5'-5\""]         # ASSUMED
+rug = ["8'-7\"", "5'-7\"", "½\""]           # ASSUMED
+rug_centre = ["56'-6\"", "5'-10\""]         # ASSUMED
+side_table = ["1'-2\"", "1'-6\"", "¾\""]    # ASSUMED
+side_table_centre = ["58'-8\"", "4'-5\""]   # ASSUMED
+neon = ["1'-5\"", "1'-11\"", "5'-6\""]      # ASSUMED (three neon pieces on the east wall: width, height, centre height)
+neon_x = ["50'-6\"", "52'-4\"", "54'-2\""]  # ASSUMED (centres)
+led_lines = [["48'-6\"", "3'-6\"", "64'-6\"", "3'-6\""], ["48'-6\"", "8'-6\"", "64'-6\"", "8'-6\""]]   # ASSUMED (linear ceiling lights)
+fan_centre = ["56'-6\"", "6'-0\""]          # ASSUMED
+fan_diameter = "4'-4\""                     # ASSUMED
+fan_blade_height = "8'-9\""                 # ASSUMED
+plant = ["65'-0\"", "10'-4\"", "4'-6\""]    # ASSUMED (tall plant by the slider: x, y, height)
+downlights = [["50'-0\"", "6'-0\""], ["61'-0\"", "6'-0\""]]   # ASSUMED
+vase_height = "10\""                        # ASSUMED
+
+# -----------------------------------------------------------------------------
+# Balcony, corridor, niche, lobby, utility and entry (Phase 2, rooms 10-11). No
+# reference images: styled to match the home (docs/ASSUMPTIONS.md §F), laid out
+# as in the web walkthrough. Every size is ASSUMED except the planter's 2'-8" x
+# 2'-10" (given on the plan).
+# -----------------------------------------------------------------------------
+[furniture.balcony]
+planter = ["75'-8\"", "9\"", "78'-4\"", "3'-7\"", "2'-0\""]   # 2'-8" x 2'-10" given; corner position as drawn; 2'-0" high ASSUMED
+planter_wall = "2\""                        # ASSUMED (planter wall thickness)
+chairs = [["71'-7\"", "8'-3\"", -61], ["74'-7\"", "5'-3\"", 119]]   # ASSUMED (x, y, facing deg)
+armchair = { width = "2'-3\"", depth = "2'-3\"", seat = "1'-4\"", back = "2'-4\"", arm = "1'-9\"", frame = "1¼\"", leg = "5\"" }   # ASSUMED
+table = ["1'-8\"", "1'-6\"", "1\""]         # ASSUMED (round outdoor table)
+table_centre = ["73'-1\"", "6'-9\""]        # ASSUMED
+plants = [["77'-4\"", "10'-7\"", "3'-0\""], ["77'-4\"", "8'-3\"", "2'-3\""], ["67'-6\"", "1'-6\"", "3'-6\""]]   # ASSUMED (x, y, height)
+downlights = [["70'-0\"", "8'-0\""], ["74'-0\"", "4'-0\""]]   # ASSUMED
+
+[furniture.corridor]
+console = ["4'-6\"", "1'-0\"", "2'-9\""]    # ASSUMED (wall console on the east side, facing the niche shutters)
+console_x = "55'-3\""                       # ASSUMED (centre)
+art = ["3'-2\"", "2'-2\"", "5'-6\""]        # ASSUMED (print over the console: width, height, centre z)
+vase_height = "1'-2\""                      # ASSUMED
+
+[furniture.niche]
+shelves = { depth = "1'-4\"", bottom = "3\"", top = "8'-0\"", count = 6, t = "1\"" }   # ASSUMED (oak shelving on the back wall)
+bay = "3'-2\""                              # ASSUMED (shelf bay width)
+box_size = ["1'-2\"", "10\"", "9\""]        # ASSUMED (storage boxes)
+shoe = ["4\"", "10\"", "4\""]               # ASSUMED (shoes on the bottom shelf: width, length, height)
+
+[furniture.lobby]
+art = ["1'-8\"", "2'-4\"", "5'-3\""]        # ASSUMED (small print on the pier beside D1)
+
+[furniture.utility]
+counter = ["9\"", "8'-1\"", "2'-0\"", "2'-10\""]   # ASSUMED (along the east wall: x0, x1, depth, height)
+sink = ["1'-10\"", "1'-4\"", "8\""]         # ASSUMED (utility sink under W4)
+sink_x = "5'-0\""                           # ASSUMED (centre, under the window)
+washer = ["2'-2\"", "2'-0\"", "2'-9\""]     # ASSUMED (front loader: width, depth, height)
+washer_x = "10'-1\""                        # ASSUMED (centre, against the east wall)
+store = ["3'-7\"", "2'-0\"", "7'-6\""]      # ASSUMED (tall store cabinet on the south wall: width, depth, height)
+store_y = "6'-1\""                          # ASSUMED (centre)
+rack = ["4'-6\"", "2'-6\"", "7'-4\""]       # ASSUMED (ceiling drying rack: length, width, height)
+rack_centre = ["4'-4\"", "5'-0\""]          # ASSUMED
+downlight = ["9'-6\"", "4'-6\""]           # ASSUMED (clear of beam B3)
+
+[furniture.entry]
+divider = ["47'-2\"", "47'-9\""]            # ASSUMED (wall between the flights, as drawn)
+flight_start_y = "21'-8½\""                 # ASSUMED (flights start/end, measured off the drawing)
+landing_y = "28'-5½\""                      # ASSUMED (mid landing from here to the west wall, ≈ 2' as drawn)
+treads = 7                                  # ASSUMED (per flight, as drawn)
+risers = 16                                 # ASSUMED (10'-0" ceiling + 5" slab = 16 x ≈ 7.8")
+nosing = ["1½\"", "⅜\""]                    # ASSUMED (dark nosing strip: depth, height)
+rail = ["3'-0\"", "1¾\""]                   # ASSUMED (steel handrail: height, diameter)
+glass_rail = "3'-2\""                       # ASSUMED (upper landing guard)
+upper_storey = "10'-0\""                    # ASSUMED (storey above, for the stairwell; not modelled beyond the landing)
+upper_door = ["0\"", "3'-0\"", "7'-0\""]    # ASSUMED (closed door at the top, above D7: offset, width, height)
+shoe_cabinet = ["3'-0\"", "1'-0\"", "2'-10\""]   # ASSUMED (in front of the stair mass)
+shoe_cabinet_at = ["45'-4\"", "21'-2\""]    # ASSUMED (centre)
+mat = ["2'-7\"", "1'-7\""]                  # ASSUMED (door mat at D7)
+downlights = [["47'-7\"", "19'-8\""], ["45'-0\"", "19'-8\""]]   # ASSUMED
+vase_height = "1'-0\""                      # ASSUMED
+
+# -----------------------------------------------------------------------------
 # FINISHES: colours are linear RGB; texture = a CC0 set in assets/ (fetched by
 # assets/fetch.py). size = real-world size of one texture tile (UVs at true scale).
 # -----------------------------------------------------------------------------
@@ -996,8 +1469,12 @@ tint = [0.7, 0.66, 0.62]
 roughness = 0.4
 
 [finishes.bath_floor]
-color = [0.55, 0.5, 0.44]
-roughness = 0.3
+texture = "marble_warm"
+size = "4'-0\""                          # ASSUMED
+tile = ["2'-0\"", "2'-0\""]              # ASSUMED (2' x 2' floor tiles)
+joint = "1/16\""                         # ASSUMED
+tint = [0.9, 0.84, 0.76]
+roughness = 0.15
 
 [finishes.util_tile]
 color = [0.5, 0.48, 0.45]
@@ -1018,19 +1495,19 @@ color = [0.66, 0.62, 0.56]
 roughness = 0.8
 
 [finishes.paint_master]
-color = [0.7, 0.6, 0.52]
+color = [0.76, 0.69, 0.60]
 roughness = 0.75
 
 [finishes.paint_kids]
-color = [0.78, 0.62, 0.6]
+color = [0.80, 0.72, 0.64]
 roughness = 0.75
 
 [finishes.paint_guest]
-color = [0.7, 0.6, 0.5]
+color = [0.78, 0.71, 0.62]
 roughness = 0.75
 
 [finishes.paint_gaming]
-color = [0.4, 0.42, 0.48]
+color = [0.76, 0.72, 0.66]
 roughness = 0.75
 
 [finishes.paint_closet]
@@ -1054,8 +1531,10 @@ color = [0.76, 0.7, 0.62]
 roughness = 0.75
 
 [finishes.tile_bath]
-color = [0.62, 0.56, 0.48]
-roughness = 0.25
+texture = "marble_warm"
+size = "4'-0\""                          # ASSUMED (large warm beige marble slabs, as in the references)
+tint = [1.05, 1.0, 0.92]
+roughness = 0.12
 
 [finishes.skirting]
 texture = "marble_beige"
@@ -1203,6 +1682,306 @@ translucent = 0.2
 color = [0.45, 0.33, 0.24]
 roughness = 0.7
 
+[finishes.marble_black]
+texture = "marble_black"
+size = "4'-0\""                          # ASSUMED (one texture tile)
+tint = [1.0, 0.8, 0.5]                   # the white veins read gold, as in the references
+roughness = 0.08
+
+[finishes.panel_beige]
+color = [0.44, 0.36, 0.27]
+roughness = 0.42
+coat = 0.1
+
+[finishes.marble_console]
+texture = "marble_white"
+size = "4'-0\""                          # ASSUMED
+tint = [1.08, 1.02, 0.93]
+roughness = 0.1
+
+[finishes.boucle_cream]
+texture = "boucle"
+color_map = false                        # the CC0 boucle is a plaid: only its weave (normal, roughness) is used
+color = [0.70, 0.63, 0.53]
+size = "10\""                            # ASSUMED
+roughness = 0.9
+sheen = 0.5
+normal_strength = 1.0
+
+[finishes.fabric_taupe]
+texture = "boucle"
+color_map = false
+color = [0.36, 0.29, 0.22]
+size = "10\""                            # ASSUMED
+roughness = 0.85
+sheen = 0.4
+
+[finishes.fabric_brown]
+texture = "boucle"
+color_map = false
+color = [0.12, 0.085, 0.065]
+size = "10\""                            # ASSUMED
+roughness = 0.8
+sheen = 0.4
+
+[finishes.knit_throw]
+texture = "jute"
+color_map = false
+color = [0.42, 0.35, 0.28]
+size = "8\""                             # ASSUMED
+roughness = 0.95
+sheen = 0.5
+normal_strength = 1.2
+
+[finishes.rug_shag]
+texture = "teddy"
+size = "1'-6\""                          # ASSUMED
+tint = [0.78, 0.72, 0.64]
+roughness = 0.95
+normal_strength = 1.2
+
+[finishes.gold]
+color = [0.8, 0.5, 0.14]
+metallic = 1.0
+roughness = 0.3
+
+[finishes.black_matte]
+color = [0.015, 0.015, 0.015]
+roughness = 0.45
+
+[finishes.wood_blade]
+texture = "walnut"
+size = "3'-0\""                          # ASSUMED
+tint = [0.6, 0.44, 0.3]
+roughness = 0.45
+
+[finishes.linen_sheer]
+texture = "linen"
+color_map = false
+color = [0.86, 0.82, 0.74]
+size = "1'-0\""                          # ASSUMED
+roughness = 0.9
+translucent = 0.6
+
+[finishes.linen_drape]
+texture = "linen"
+color_map = false
+color = [0.46, 0.38, 0.30]
+size = "1'-0\""                          # ASSUMED
+roughness = 0.9
+translucent = 0.15
+
+[finishes.wax]
+color = [0.9, 0.86, 0.78]
+roughness = 0.4
+translucent = 0.3
+
+[finishes.marble_floral]
+texture = "marble_floral"
+size = "4'-0\""                          # ASSUMED
+tint = [1.05, 1.08, 1.2]                 # cooled: under 2800 K light the CC0 marble reads rust-red, the references read beige-grey
+roughness = 0.12
+
+[finishes.lacquer_cream]
+color = [0.72, 0.66, 0.56]
+roughness = 0.3
+coat = 0.3
+
+[finishes.fabric_greige]
+texture = "velvet"
+color_map = false                        # the CC0 velvet is red: only its pile (normal, roughness) is used
+color = [0.40, 0.34, 0.27]
+size = "8\""                             # ASSUMED
+roughness = 0.75
+sheen = 0.6
+normal_strength = 0.5
+
+[finishes.linen_white]
+texture = "linen"
+color_map = false
+color = [0.80, 0.77, 0.71]
+size = "1'-0\""                          # ASSUMED
+roughness = 0.85
+sheen = 0.3
+
+[finishes.velvet_brown]
+texture = "velvet"
+color_map = false
+color = [0.16, 0.10, 0.065]
+size = "8\""                             # ASSUMED
+roughness = 0.6
+sheen = 0.8
+
+[finishes.velvet_rust]
+texture = "velvet"
+color_map = false
+color = [0.42, 0.12, 0.04]
+size = "8\""                             # ASSUMED
+roughness = 0.6
+sheen = 0.8
+
+[finishes.fabric_sage]
+texture = "linen"
+color_map = false
+color = [0.24, 0.23, 0.15]
+size = "1'-0\""                          # ASSUMED
+roughness = 0.8
+sheen = 0.4
+
+[finishes.rug_greige]
+texture = "teddy"
+size = "1'-6\""                          # ASSUMED
+tint = [0.56, 0.51, 0.46]
+roughness = 0.95
+normal_strength = 1.2
+
+[finishes.mirror]
+color = [0.92, 0.92, 0.9]
+metallic = 1.0
+roughness = 0.02
+
+[finishes.glass_milk]
+color = [0.95, 0.93, 0.9]
+roughness = 0.4
+translucent = 0.85
+
+[finishes.wood_walnut]
+texture = "walnut"
+size = "3'-0\""                          # ASSUMED
+tint = [0.42, 0.26, 0.16]
+roughness = 0.4
+
+[finishes.walnut]
+texture = "walnut"
+size = "4'-0\""                          # ASSUMED
+tint = [0.48, 0.32, 0.21]
+roughness = 0.35
+coat = 0.15
+
+[finishes.glass_bronze]
+glass = true
+color = [0.55, 0.42, 0.30]
+ior = 1.5
+roughness = 0.02
+
+[finishes.cloth_white]
+color = [0.78, 0.76, 0.72]
+roughness = 0.85
+sheen = 0.4
+
+[finishes.cloth_beige]
+color = [0.55, 0.46, 0.36]
+roughness = 0.85
+sheen = 0.4
+
+[finishes.cloth_grey]
+color = [0.22, 0.22, 0.22]
+roughness = 0.85
+sheen = 0.4
+
+[finishes.cloth_black]
+color = [0.03, 0.03, 0.035]
+roughness = 0.8
+sheen = 0.4
+
+[finishes.leather_tan]
+color = [0.42, 0.25, 0.12]
+roughness = 0.45
+coat = 0.3
+
+[finishes.leather_cream]
+color = [0.72, 0.64, 0.52]
+roughness = 0.45
+coat = 0.3
+
+[finishes.vanity_taupe]
+color = [0.30, 0.26, 0.22]
+roughness = 0.45
+coat = 0.1
+
+[finishes.towel_cream]
+texture = "teddy"
+size = "6\""                             # ASSUMED
+tint = [0.86, 0.78, 0.64]
+roughness = 0.95
+
+[finishes.niche_back]
+color = [0.50, 0.36, 0.20]
+roughness = 0.4
+
+[finishes.velvet_pink]
+texture = "velvet"
+color_map = false
+color = [0.62, 0.30, 0.26]
+size = "8\""                             # ASSUMED
+roughness = 0.65
+sheen = 0.8
+
+[finishes.paint_blue]
+color = [0.32, 0.40, 0.52]
+roughness = 0.6
+
+[finishes.lacquer_taupe]
+color = [0.30, 0.27, 0.24]
+roughness = 0.35
+coat = 0.2
+
+[finishes.fabric_grey]
+texture = "jute"
+color_map = false
+color = [0.20, 0.19, 0.18]
+size = "8\""                             # ASSUMED
+roughness = 0.9
+sheen = 0.5
+
+[finishes.knit_cream]
+texture = "jute"
+color_map = false
+color = [0.62, 0.56, 0.48]
+size = "6\""                             # ASSUMED
+roughness = 0.95
+normal_strength = 1.4
+
+[finishes.marble_rust_wall]
+texture = "marble_rust"
+size = "4'-0\""                          # ASSUMED
+tint = [0.95, 0.85, 0.78]
+roughness = 0.1
+
+[finishes.acoustic]
+texture = "jute"
+color_map = false
+color = [0.40, 0.36, 0.31]
+size = "1'-0\""                          # ASSUMED
+roughness = 0.95
+normal_strength = 0.6
+
+[finishes.oak]
+texture = "walnut"
+size = "4'-0\""                          # ASSUMED
+tint = [0.85, 0.62, 0.42]
+roughness = 0.4
+
+[finishes.navy]
+color = [0.035, 0.05, 0.09]
+roughness = 0.45
+
+[finishes.navy_fabric]
+texture = "velvet"
+color_map = false
+color = [0.035, 0.06, 0.12]
+size = "8\""                             # ASSUMED
+roughness = 0.6
+sheen = 0.6
+
+[finishes.stone_planter]
+color = [0.42, 0.40, 0.37]
+roughness = 0.8
+
+[finishes.soil]
+color = [0.06, 0.045, 0.035]
+roughness = 1.0
+
 [finishes.led]
 emission = [1.0, 0.75, 0.45]            # colour set from [lighting] kelvin
 color = [0.9, 0.9, 0.9]
@@ -1257,6 +2036,20 @@ cove_led_width = "½\""                   # ASSUMED (LED strip on top of the cov
 downlight_spacing = "4'-0\""             # ASSUMED (recessed in the cove band)
 downlight_diameter = "3½\""              # ASSUMED
 downlight_trim = "¼\""                   # ASSUMED (lens recess below the band)
+chandelier_power = 60.0                  # W in total (point lights in the ring)
+chandelier_bulb_strength = 80.0
+chandelier_kelvin = 2400
+shelf_led_power_per_m = 6.0              # floating-shelf and TV-wall LED ledge
+console_led_power_per_m = 6.0            # glow under floating units
+tv_strength = 1.6 
+screen_kelvin = 3000                     # screens are pre-warmed to the views' white balance
+wash_power = 70.0                        # W, TV-wall washers
+wash_beam_deg = 36
+                       # TV picture brightness (emission)
+candle_strength = 40.0
+bedside_pendant_power = 6.0              # W per globe
+fan_light_strength = 25.0                # LED disc under a fan motor
+slot_led_strength = 60.0
 
 # -----------------------------------------------------------------------------
 # OUTSIDE (generic placeholders; low poly)

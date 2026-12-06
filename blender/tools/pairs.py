@@ -42,7 +42,9 @@ def caption_lines(room, name, v, meta):
     pos = meta["position"]
     cam = (f"camera VIEW_{name}: x {pos[0]}, y {pos[1]}, eye {pos[2]}, heading {meta['heading_deg']:.0f}°, "
            f"lens {meta['lens_mm']:.1f} mm (36 mm sensor), shift x {meta['shift_x']:.3f} y {meta['shift_y']:.3f}, level camera")
-    rend = (f"Cycles (Metal GPU): adaptive, noise {meta['noise_threshold']:.3g}, max {meta['max_samples']} samples, "
+    dev = meta.get("device", "METAL Apple GPU").split(" ", 1)
+    dev_txt = {"OPTIX": "OptiX", "METAL": "Metal", "CUDA": "CUDA", "CPU": "CPU"}.get(dev[0], dev[0]) + (f" {dev[1]}" if len(dev) > 1 else "")
+    rend = (f"Cycles ({dev_txt}): adaptive, noise {meta['noise_threshold']:.3g}, max {meta['max_samples']} samples, "
             f"OIDN; {meta['resolution'][0]}x{meta['resolution'][1]}; {meta['seconds']:.0f} s")
     out = [(f"{room.upper()}  ·  reference: {pathlib.Path(v['ref']).name}", True),
            (cam, False), (rend, False)]
@@ -103,6 +105,8 @@ def main():
         meta_p = ren.with_suffix(".json")
         if not ren.exists() or not meta_p.exists():
             print(f"  missing render for {stem}")
+            continue
+        if not (ROOT / v["ref"]).exists():          # rooms with no reference image: renders only
             continue
         meta = json.loads(meta_p.read_text())
         img = make_pair(ROOT / v["ref"], ren, caption_lines(args.room, name, v, meta), odir / f"{stem}.png")

@@ -6,7 +6,7 @@ Every number below is **not stated on the plan**: it was measured off the drawin
 you approved that overrides a label, or it is a furniture or detail size. Change a number in
 `dimensions.toml` and run the script again; the build reads only the TOML.
 
-**210 assumed numbers.**
+**608 assumed numbers.**
 
 | Section | Count |
 |---|---:|
@@ -15,10 +15,10 @@ you approved that overrides a label, or it is a furniture or detail size. Change
 | [opening](#opening) | 52 |
 | [doors](#doors) | 19 |
 | [windows](#windows) | 14 |
-| [room](#room) | 12 |
+| [room](#room) | 19 |
 | [roof](#roof) | 2 |
-| [furniture](#furniture) | 60 |
-| [finishes](#finishes) | 19 |
+| [furniture](#furniture) | 420 |
+| [finishes](#finishes) | 50 |
 | [lighting](#lighting) | 6 |
 | [exterior](#exterior) | 4 |
 
@@ -162,127 +162,525 @@ you approved that overrides a label, or it is a furniture or detail size. Change
 | 2 | room living | `size` | `15'-11" deep` | label 16'-2" does not close the 29'-4" overall | 656 |
 | 3 | room living | `cove` | `width 2'-0", drop 8", lip 3"` | living references show a perimeter LED cove; 9'-4" underside clears the 9'-3" arches | 660 |
 | 4 | room lobby | `size` | `5'-1½" long` | measured | 666 |
-| 5 | room kitchen | `cove` | `width 2'-0", drop 8", lip 3"` | kitchen references show a perimeter LED cove; 9'-4" underside clears the 9'-3" arch | 679 |
-| 6 | room utility | `size` | `7'-6" deep` | measured | 685 |
-| 7 | room closet | `size` | `9'-9" deep` | measured | 694 |
-| 8 | room corridor | `size` | `15'-1" x 4'-9"` | labels say 14'-11" x 4'-5"; built to the labelled rooms around it | 739 |
-| 9 | room niche | `size` | `4'-3½" deep` | label 4'-3"; the ½" closes 26'-5" | 748 |
-| 10 | room gtoilet | `size` | `9'-7" wide` | approved: label 8'-5" is wrong | 757 |
-| 11 | room gaming | `size` | `19'-1" wide` | approved: label 15'-3" treated as a typo | 775 |
-| 12 | room balcony | `size` | `10'-7" deep` | approved: label 13' is wrong | 784 |
+| 5 | room lobby | `cove` | `width 1'-0", drop 6", lip 2"` | a slim LED cove, matching the home | 670 |
+| 6 | room kitchen | `cove` | `width 2'-0", drop 8", lip 3"` | kitchen references show a perimeter LED cove; 9'-4" underside clears the 9'-3" arch | 680 |
+| 7 | room utility | `size` | `7'-6" deep` | measured | 686 |
+| 8 | room closet | `size` | `9'-9" deep` | measured | 695 |
+| 9 | room mtoilet | `cove` | `width 9", drop 4", lip 2"` | the bathroom references show a lit cove at the ceiling edge | 708 |
+| 10 | room master | `cove` | `width 1'-6", drop 8", lip 3"` | master references show a perimeter LED cove | 718 |
+| 11 | room ctoilet | `cove` | `width 9", drop 4", lip 2"` | the bathroom references show a lit cove at the ceiling edge | 728 |
+| 12 | room corridor | `size` | `15'-1" x 4'-9"` | labels say 14'-11" x 4'-5"; built to the labelled rooms around it | 743 |
+| 13 | room corridor | `cove` | `width 1'-0", drop 6", lip 2"` | a slim LED cove, matching the home | 747 |
+| 14 | room niche | `size` | `4'-3½" deep` | label 4'-3"; the ½" closes 26'-5" | 753 |
+| 15 | room gtoilet | `size` | `9'-7" wide` | approved: label 8'-5" is wrong | 762 |
+| 16 | room gtoilet | `cove` | `width 9", drop 4", lip 2"` | the bathroom references show a lit cove at the ceiling edge | 766 |
+| 17 | room guest | `cove` | `width 1'-6", drop 8", lip 3"` | guest references show a perimeter LED cove | 776 |
+| 18 | room gaming | `size` | `19'-1" wide` | approved: label 15'-3" treated as a typo | 782 |
+| 19 | room balcony | `size` | `10'-7" deep` | approved: label 13' is wrong | 791 |
 
 ## roof
 
 | # | Where | Key | Value | Why | Line |
 |---:|---|---|---|---|---:|
-| 1 | roof | `east_projection` | `1'-0"` | dashed line measured ≈ 1'-0" past the east wall | 795 |
-| 2 | roof | `west_edge_main` | `32'-6"` | dashed line meets the alcove's outer face; label 1'-6" reads ≈ 1'-8" there | 797 |
+| 1 | roof | `east_projection` | `1'-0"` | dashed line measured ≈ 1'-0" past the east wall | 802 |
+| 2 | roof | `west_edge_main` | `32'-6"` | dashed line meets the alcove's outer face; label 1'-6" reads ≈ 1'-8" there | 804 |
 
 ## furniture
 
 | # | Where | Key | Value | Why | Line |
 |---:|---|---|---|---|---:|
-| 1 | furniture.kitchen | `counter_depth` | `2'-0"` | counter line drawn ≈ 2'-0" off the east wall | 869 |
-| 2 | furniture.kitchen | `counter_height` | `2'-10"` | standard Indian counter | 870 |
-| 3 | furniture.kitchen | `counter_top_thickness` | `1½"` | marble, 40 mm | 871 |
-| 4 | furniture.kitchen | `counter_overhang` | `¾"` | top past the fronts | 872 |
-| 5 | furniture.kitchen | `toe_kick_height` | `4"` |  | 873 |
-| 6 | furniture.kitchen | `toe_kick_recess` | `3"` |  | 874 |
-| 7 | furniture.kitchen | `front_thickness` | `¾"` | 18 mm shutters | 875 |
-| 8 | furniture.kitchen | `front_gap` | `⅛"` | reveal between fronts | 876 |
-| 9 | furniture.kitchen | `groove_height` | `1"` | handle-less groove pull | 877 |
-| 10 | furniture.kitchen | `groove_depth` | `¾"` |  | 878 |
-| 11 | furniture.kitchen | `base_run` | `drawers3 x 2'-0"; hob x 3'-0"; pullout x 10"; sink x 3'-0"; drawers3 x 1'-4"; tall_glass x 2'-0"` | layout: hob and sink as in the references | 879 |
-| 12 | furniture.kitchen | `wall_run` | `glass x 2'-0"; hood x 3'-0"; filler x 4"; window x 4'-0"; solid x 10"; tall x 2'-0"` | same module grid as the base run | 887 |
-| 13 | furniture.kitchen | `wall_cab_bottom` | `4'-8"` | 1'-10" above the counter | 895 |
-| 14 | furniture.kitchen | `wall_cab_top` | `7'-0"` | lines up with the window head | 896 |
-| 15 | furniture.kitchen | `wall_cab_depth` | `1'-2"` |  | 897 |
-| 16 | furniture.kitchen | `loft_top` | `9'-4"` | references run cabinets up to the false ceiling | 898 |
-| 17 | furniture.kitchen | `tall_top` | `7'-0"` | glass display unit; loft above | 899 |
-| 18 | furniture.kitchen | `drawer_heights` | `6" x 9" x 1'-0½"` | top to bottom, 3-drawer stack | 900 |
-| 19 | furniture.kitchen | `drawer_travel` | `1'-6"` | full-extension runners | 901 |
-| 20 | furniture.kitchen | `door_swing_deg` | `105` |  | 902 |
-| 21 | furniture.kitchen | `glass_frame` | `1½"` | dark bronze profile | 903 |
-| 22 | furniture.kitchen | `glass_shelves` | `4` | inside each glass cabinet | 904 |
-| 23 | furniture.kitchen | `shelf_thickness` | `½"` | glass shelves | 905 |
-| 24 | furniture.kitchen | `backsplash_thickness` | `¾"` | marble slab, full height counter -> wall cabinets | 906 |
-| 25 | furniture.kitchen | `led_strip_width` | `½"` | under-cabinet / cabinet LED profile | 907 |
-| 26 | furniture.kitchen | `sink_bowl` | `2'-0" x 1'-4" x 9"` | width, depth, bowl depth | 908 |
-| 27 | furniture.kitchen | `tap_height` | `1'-2"` | gooseneck above the counter | 909 |
-| 28 | furniture.kitchen | `tap_reach` | `8"` |  | 910 |
-| 29 | furniture.kitchen | `hob_size` | `2'-6" x 1'-8"` | 4-burner glass hob | 911 |
-| 30 | furniture.kitchen | `hob_thickness` | `¼"` |  | 912 |
-| 31 | furniture.kitchen | `burner_diameter` | `4"` |  | 913 |
-| 32 | furniture.kitchen | `hood_bottom` | `5'-4"` | 2'-6" above the hob | 914 |
-| 33 | furniture.kitchen | `hood_height` | `6"` | slim hood under a short cabinet | 915 |
-| 34 | furniture.kitchen | `hood_depth` | `1'-4"` | slim hood, a little deeper than the 1'-2\" cabinets | 916 |
-| 35 | furniture.kitchen | `table_centre` | `18'-9" x 10'-9"` | centred across the room, 3'-9" passage in front of the counter | 917 |
-| 36 | furniture.kitchen | `table_size` | `3'-0" x 6'-0"` | x, y: long side runs east-west | 918 |
-| 37 | furniture.kitchen | `table_height` | `2'-6"` |  | 919 |
-| 38 | furniture.kitchen | `table_top_thickness` | `1¼"` | white marble | 920 |
-| 39 | furniture.kitchen | `table_corner_radius` | `6"` | soft rectangle as in the references | 921 |
-| 40 | furniture.kitchen | `pedestal_size` | `1'-0" x 3'-6"` | dark wood oval pedestal | 922 |
-| 41 | furniture.kitchen | `pedestal_plate` | `1'-6" x 4'-2" x 1"` | foot plate | 923 |
-| 42 | furniture.kitchen | `chair_seat_height` | `1'-6"` |  | 924 |
-| 43 | furniture.kitchen | `chair_width` | `1'-9"` |  | 925 |
-| 44 | furniture.kitchen | `chair_depth` | `1'-9"` |  | 926 |
-| 45 | furniture.kitchen | `chair_back_height` | `2'-9"` | top of the tub back | 927 |
-| 46 | furniture.kitchen | `chair_seat_thickness` | `3"` |  | 928 |
-| 47 | furniture.kitchen | `chair_leg` | `1¼"` | dark wood legs | 929 |
-| 48 | furniture.kitchen | `chair_pull_out` | `9"` | seat centre past the table edge | 930 |
-| 49 | furniture.kitchen | `chair_side_spacing` | `3'-0"` | two chairs per long side | 931 |
-| 50 | furniture.kitchen | `pendant_count` | `3` | references | 932 |
-| 51 | furniture.kitchen | `pendant_spacing` | `1'-6"` |  | 933 |
-| 52 | furniture.kitchen | `pendant_globe` | `10"` | amber glass globe diameter | 934 |
-| 53 | furniture.kitchen | `pendant_drop_above_table` | `2'-6"` | globe bottom above the table top | 935 |
-| 54 | furniture.kitchen | `pendant_bar` | `2" x 4'-0" x 1½"` | linear canopy: width, length, height | 936 |
-| 55 | furniture.kitchen | `pendant_cord` | `⅛"` |  | 937 |
-| 56 | furniture.kitchen | `plant_height` | `1'-8"` | counter plant | 938 |
-| 57 | furniture.kitchen | `vase_height` | `10"` |  | 939 |
-| 58 | furniture.kitchen | `fruit_bowl` | `10" x 3½"` | diameter, height | 940 |
-| 59 | furniture.kitchen | `pot_size` | `10" x 5"` | red Dutch oven: diameter, height | 941 |
-| 60 | furniture.kitchen | `board_size` | `9" x 1'-4" x ¾"` | cutting boards | 942 |
+| 1 | furniture.kitchen | `counter_depth` | `2'-0"` | counter line drawn ≈ 2'-0" off the east wall | 876 |
+| 2 | furniture.kitchen | `counter_height` | `2'-10"` | standard Indian counter | 877 |
+| 3 | furniture.kitchen | `counter_top_thickness` | `1½"` | marble, 40 mm | 878 |
+| 4 | furniture.kitchen | `counter_overhang` | `¾"` | top past the fronts | 879 |
+| 5 | furniture.kitchen | `toe_kick_height` | `4"` |  | 880 |
+| 6 | furniture.kitchen | `toe_kick_recess` | `3"` |  | 881 |
+| 7 | furniture.kitchen | `front_thickness` | `¾"` | 18 mm shutters | 882 |
+| 8 | furniture.kitchen | `front_gap` | `⅛"` | reveal between fronts | 883 |
+| 9 | furniture.kitchen | `groove_height` | `1"` | handle-less groove pull | 884 |
+| 10 | furniture.kitchen | `groove_depth` | `¾"` |  | 885 |
+| 11 | furniture.kitchen | `base_run` | `drawers3 x 2'-0"; hob x 3'-0"; pullout x 10"; sink x 3'-0"; drawers3 x 1'-4"; tall_glass x 2'-0"` | layout: hob and sink as in the references | 886 |
+| 12 | furniture.kitchen | `wall_run` | `glass x 2'-0"; hood x 3'-0"; filler x 4"; window x 4'-0"; solid x 10"; tall x 2'-0"` | same module grid as the base run | 894 |
+| 13 | furniture.kitchen | `wall_cab_bottom` | `4'-8"` | 1'-10" above the counter | 902 |
+| 14 | furniture.kitchen | `wall_cab_top` | `7'-0"` | lines up with the window head | 903 |
+| 15 | furniture.kitchen | `wall_cab_depth` | `1'-2"` |  | 904 |
+| 16 | furniture.kitchen | `loft_top` | `9'-4"` | references run cabinets up to the false ceiling | 905 |
+| 17 | furniture.kitchen | `tall_top` | `7'-0"` | glass display unit; loft above | 906 |
+| 18 | furniture.kitchen | `drawer_heights` | `6" x 9" x 1'-0½"` | top to bottom, 3-drawer stack | 907 |
+| 19 | furniture.kitchen | `drawer_travel` | `1'-6"` | full-extension runners | 908 |
+| 20 | furniture.kitchen | `door_swing_deg` | `105` |  | 909 |
+| 21 | furniture.kitchen | `glass_frame` | `1½"` | dark bronze profile | 910 |
+| 22 | furniture.kitchen | `glass_shelves` | `4` | inside each glass cabinet | 911 |
+| 23 | furniture.kitchen | `shelf_thickness` | `½"` | glass shelves | 912 |
+| 24 | furniture.kitchen | `backsplash_thickness` | `¾"` | marble slab, full height counter -> wall cabinets | 913 |
+| 25 | furniture.kitchen | `led_strip_width` | `½"` | under-cabinet / cabinet LED profile | 914 |
+| 26 | furniture.kitchen | `sink_bowl` | `2'-0" x 1'-4" x 9"` | width, depth, bowl depth | 915 |
+| 27 | furniture.kitchen | `tap_height` | `1'-2"` | gooseneck above the counter | 916 |
+| 28 | furniture.kitchen | `tap_reach` | `8"` |  | 917 |
+| 29 | furniture.kitchen | `hob_size` | `2'-6" x 1'-8"` | 4-burner glass hob | 918 |
+| 30 | furniture.kitchen | `hob_thickness` | `¼"` |  | 919 |
+| 31 | furniture.kitchen | `burner_diameter` | `4"` |  | 920 |
+| 32 | furniture.kitchen | `hood_bottom` | `5'-4"` | 2'-6" above the hob | 921 |
+| 33 | furniture.kitchen | `hood_height` | `6"` | slim hood under a short cabinet | 922 |
+| 34 | furniture.kitchen | `hood_depth` | `1'-4"` | slim hood, a little deeper than the 1'-2\" cabinets | 923 |
+| 35 | furniture.kitchen | `table_centre` | `18'-9" x 10'-9"` | centred across the room, 3'-9" passage in front of the counter | 924 |
+| 36 | furniture.kitchen | `table_size` | `3'-0" x 6'-0"` | x, y: long side runs east-west | 925 |
+| 37 | furniture.kitchen | `table_height` | `2'-6"` |  | 926 |
+| 38 | furniture.kitchen | `table_top_thickness` | `1¼"` | white marble | 927 |
+| 39 | furniture.kitchen | `table_corner_radius` | `6"` | soft rectangle as in the references | 928 |
+| 40 | furniture.kitchen | `pedestal_size` | `1'-0" x 3'-6"` | dark wood oval pedestal | 929 |
+| 41 | furniture.kitchen | `pedestal_plate` | `1'-6" x 4'-2" x 1"` | foot plate | 930 |
+| 42 | furniture.kitchen | `chair_seat_height` | `1'-6"` |  | 931 |
+| 43 | furniture.kitchen | `chair_width` | `1'-9"` |  | 932 |
+| 44 | furniture.kitchen | `chair_depth` | `1'-9"` |  | 933 |
+| 45 | furniture.kitchen | `chair_back_height` | `2'-9"` | top of the tub back | 934 |
+| 46 | furniture.kitchen | `chair_seat_thickness` | `3"` |  | 935 |
+| 47 | furniture.kitchen | `chair_leg` | `1¼"` | dark wood legs | 936 |
+| 48 | furniture.kitchen | `chair_pull_out` | `9"` | seat centre past the table edge | 937 |
+| 49 | furniture.kitchen | `chair_side_spacing` | `3'-0"` | two chairs per long side | 938 |
+| 50 | furniture.kitchen | `pendant_count` | `3` | references | 939 |
+| 51 | furniture.kitchen | `pendant_spacing` | `1'-6"` |  | 940 |
+| 52 | furniture.kitchen | `pendant_globe` | `10"` | amber glass globe diameter | 941 |
+| 53 | furniture.kitchen | `pendant_drop_above_table` | `2'-6"` | globe bottom above the table top | 942 |
+| 54 | furniture.kitchen | `pendant_bar` | `2" x 4'-0" x 1½"` | linear canopy: width, length, height | 943 |
+| 55 | furniture.kitchen | `pendant_cord` | `⅛"` |  | 944 |
+| 56 | furniture.kitchen | `plant_height` | `1'-8"` | counter plant | 945 |
+| 57 | furniture.kitchen | `vase_height` | `10"` |  | 946 |
+| 58 | furniture.kitchen | `fruit_bowl` | `10" x 3½"` | diameter, height | 947 |
+| 59 | furniture.kitchen | `pot_size` | `10" x 5"` | red Dutch oven: diameter, height | 948 |
+| 60 | furniture.kitchen | `board_size` | `9" x 1'-4" x ¾"` | cutting boards | 949 |
+| 61 | furniture.living | `tv_wall_marble` | `0" x 2'-2"` | black marble panel: offset from the lobby corner, width | 960 |
+| 62 | furniture.living | `tv_wall_panel` | `2'-2" x 8'-0"` | beige panel block: offset, width; 2'-2" + 4'-0" = 6'-2" = the wall's centre | 961 |
+| 63 | furniture.living | `panel_joints` | `2'-9" x 6'-9"` | horizontal joints of the panel grid | 962 |
+| 64 | furniture.living | `panel_columns` | `3` |  | 963 |
+| 65 | furniture.living | `panel_thickness` | `1"` |  | 964 |
+| 66 | furniture.living | `panel_groove` | `⅜"` |  | 965 |
+| 67 | furniture.living | `marble_thickness` | `1"` | cladding | 966 |
+| 68 | furniture.living | `led_slot` | `2'-4" x 1½" x 1½"` | LED ledge on the panels: underside height, height, projection | 967 |
+| 69 | furniture.living | `tv_size` | `4'-9" x 2'-8½" x 1"` | 65" class: width, height, depth | 968 |
+| 70 | furniture.living | `tv_centre` | `6'-2" x 4'-9"` | offset along the wall = its centre; height | 969 |
+| 71 | furniture.living | `tv_bezel` | `⅜"` |  | 970 |
+| 72 | furniture.living | `console` | `2" x 10'-0" x 1'-4"` | floating TV unit: offset, length, depth | 971 |
+| 73 | furniture.living | `console_z` | `7" x 1'-9"` | underside, top | 972 |
+| 74 | furniture.living | `console_bay` | `1'-9"` | open bay at the north end, subwoofer on the floor | 973 |
+| 75 | furniture.living | `console_drawers` | `4` |  | 974 |
+| 76 | furniture.living | `console_drawer_depth` | `1'-1"` |  | 975 |
+| 77 | furniture.living | `console_drawer_travel` | `1'-0"` |  | 976 |
+| 78 | furniture.living | `front_gap` | `⅛"` |  | 977 |
+| 79 | furniture.living | `front_thickness` | `¾"` |  | 978 |
+| 80 | furniture.living | `subwoofer` | `1'-1" x 1'-1" x 1'-3"` | width, depth, height | 979 |
+| 81 | furniture.living | `soundbar` | `3'-2" x 4" x 3"` | width, depth, height | 980 |
+| 82 | furniture.living | `shelves` | `4'-1" x 5'-5"` | floating shelves on the black marble: top heights | 981 |
+| 83 | furniture.living | `wash_offset` | `1'-0"` | TV-wall washers: from the wall face, one per panel column; middle of the cove band | 982 |
+| 84 | furniture.living | `wash_tilt_deg` | `20` | aimed at the panels | 983 |
+| 85 | furniture.living | `shelf_size` | `1'-10" x 9" x 1½"` | length, depth, thickness | 984 |
+| 86 | furniture.living | `led_strip` | `½"` | LED profile width | 985 |
+| 87 | furniture.living | `sofa_main_start` | `33'-0"` | south end of the main run on the east wall; it runs to the gaming wall at 46'-2" | 986 |
+| 88 | furniture.living | `sofa_return_end` | `9'-6"` | west end of the return on the gaming wall; 2'-7" short of the corridor arch | 987 |
+| 89 | furniture.living | `sofa_depth` | `3'-2"` |  | 988 |
+| 90 | furniture.living | `sofa_seat_height` | `1'-5"` |  | 989 |
+| 91 | furniture.living | `sofa_back_height` | `2'-6"` | below the 3'-0" window sill | 990 |
+| 92 | furniture.living | `sofa_back_thickness` | `8"` |  | 991 |
+| 93 | furniture.living | `sofa_arm_width` | `7"` |  | 992 |
+| 94 | furniture.living | `sofa_arm_height` | `1'-11"` |  | 993 |
+| 95 | furniture.living | `sofa_plinth_height` | `3"` | recessed dark plinth | 994 |
+| 96 | furniture.living | `sofa_seat_cushion` | `6"` | seat cushion thickness | 995 |
+| 97 | furniture.living | `sofa_seat_cushion_width` | `2'-7"` | cushion module | 996 |
+| 98 | furniture.living | `pillow` | `1'-8" x 6"` | throw pillow: size, thickness | 997 |
+| 99 | furniture.living | `throw` | `2'-2" x 1'-6" x 1"` | knit throw over the return's arm: width, fall, thickness | 998 |
+| 100 | furniture.living | `coffee_large` | `3'-0" x 1'-3" x 1½"` | round, black marble top, brass band: diameter, height, top | 999 |
+| 101 | furniture.living | `coffee_large_centre` | `37'-4½" x 6'-9"` | on the TV axis, 1'-4" in front of the sofa | 1000 |
+| 102 | furniture.living | `coffee_small` | `1'-10" x 1'-6" x 1¼"` | round, white marble, brass pedestal | 1001 |
+| 103 | furniture.living | `coffee_small_centre` | `39'-7" x 7'-11"` |  | 1002 |
+| 104 | furniture.living | `ottoman` | `2'-0" x 2'-0" x 1'-4"` | boucle pouf: width, depth, height | 1003 |
+| 105 | furniture.living | `ottoman_centre` | `34'-3" x 8'-4"` |  | 1004 |
+| 106 | furniture.living | `rug` | `10'-0" x 7'-6" x ¾"` | shaggy rug: along x, along y, thickness | 1005 |
+| 107 | furniture.living | `rug_centre` | `37'-4½" x 6'-10"` |  | 1006 |
+| 108 | furniture.living | `chandelier_centre` | `37'-4½" x 9'-7"` | on the TV axis, centred between the sofa front 3'-11" and the TV unit front 15'-3" | 1007 |
+| 109 | furniture.living | `chandelier_ring_height` | `8'-2"` | ring centre | 1008 |
+| 110 | furniture.living | `chandelier` | `ring_d 2'-8", ring_tube ¾", rods 44, rod_d ⅝", rod_short 7", rod_long 1'-1", canopy_d 8", canopy_h 2", wire_d ⅛", wires 4, bulbs 16, lights 6` | gold ring chandelier as in the references | 1009 |
+| 111 | furniture.living | `fan_centres` | `32'-1½" x 9'-7"; 42'-7½" x 9'-7"` | 5'-3" either side of the TV axis, in line with the chandelier | 1010 |
+| 112 | furniture.living | `fan_diameter` | `4'-4"` | 52" sweep | 1011 |
+| 113 | furniture.living | `fan_blade_height` | `8'-9"` | blade plane, 7" below the 9'-4" cove underside | 1012 |
+| 114 | furniture.living | `fan` | `canopy_d 6", canopy_h 3", motor_d 8", motor_h 4½", rod_d 1", blade_root_w 5", blade_tip_w 3½", blade_t ½", blade_pitch_deg 10` | 3-blade fan: black motor, wooden blades | 1013 |
+| 115 | furniture.living | `art_size` | `4'-6" x 2'-10"` | framed print on the gaming wall, above the sofa return | 1014 |
+| 116 | furniture.living | `art_centre` | `5'-11" x 5'-1"` | distance from the east wall face along the gaming wall; height | 1015 |
+| 117 | furniture.living | `art_frame` | `1¼" x 1½"` | frame width, depth | 1016 |
+| 118 | furniture.living | `moulding` | `1¼" x ¾"` | wall moulding profile: width, projection | 1017 |
+| 119 | furniture.living | `moulding_frames` | `2'-6" x 3'-0" x 9'-4" x 7'-6"` | moulding rectangle on the gaming wall: from-east-wall start, bottom, end, top | 1018 |
+| 120 | furniture.living | `ac_grille` | `3'-6" x 5" x 1½"` | linear AC grille on the gaming wall: length, height, projection | 1019 |
+| 121 | furniture.living | `ac_grille_at` | `5'-11" x 8'-8"` | centre from the east wall; height | 1020 |
+| 122 | furniture.living | `curtain` | `rod_d 1", rod_offset 4", drape_width 1'-8", fold_depth 2", fold_pitch 6", fabric_t ⅛"` |  | 1021 |
+| 123 | furniture.living | `curtain_rod_height` | `8'-6"` |  | 1022 |
+| 124 | furniture.living | `curtain_overhang` | `1'-0"` | rod past each side of W6 | 1023 |
+| 125 | furniture.living | `curtain_hem` | `2'-10"` | sill-length: the sofa stands in front of W6 | 1024 |
+| 126 | furniture.living | `plant_tall` | `26'-11" x 1'-11" x 5'-6"` | pachira in the south-east corner: x, y, height | 1025 |
+| 127 | furniture.living | `vase_height` | `1'-0"` |  | 1026 |
+| 128 | furniture.living | `sculpture_height` | `10"` | gold ring sculpture on the console | 1027 |
+| 129 | furniture.living | `candle` | `3" x 4"` | diameter, height | 1028 |
+| 130 | furniture.living | `book` | `11" x 8" x 1"` | coffee-table book: width, depth, thickness | 1029 |
+| 131 | furniture.master | `bed_axis` | `25'-1½"` | y of the bed's centre line | 1040 |
+| 132 | furniture.master | `hw_centre` | `4'-8"` | plain cream panels behind the bed, centred on the bed | 1041 |
+| 133 | furniture.master | `hw_fluted` | `1'-2"` | fluted panel each side of them; floral marble from there to the corners | 1042 |
+| 134 | furniture.master | `hw_panel_t` | `1"` | panel and marble cladding thickness | 1043 |
+| 135 | furniture.master | `hw_flute` | `1¼"` | flute width | 1044 |
+| 136 | furniture.master | `headboard_outer` | `9'-8" x 0" x 4'-6" x 4"` | wide upholstered panel: width, bottom, top, depth | 1045 |
+| 137 | furniture.master | `headboard_inner` | `6'-8" x 1'-8" x 4'-1" x 3"` | channel-tufted panel: width, bottom, top, depth | 1046 |
+| 138 | furniture.master | `headboard_channels` | `8` |  | 1047 |
+| 139 | furniture.master | `bed` | `width 6'-4", length 7'-0", base_top 1'-6", plinth 3", mattress 9", inset 1", duvet_t 1½", overhang 9", fold 2'-0", runner 1'-6", sleep_pillow 2'-6" x 1'-8" x 5", pillow_gap 1", euro 2'-2" x 6", cushion 1'-7" x 5", lumbar 1'-8" x 11" x 5"` | king bed 6'-4" x 6'-8" mattress on an upholstered base | 1048 |
+| 140 | furniture.master | `nightstand` | `size 1'-6" x 1'-5" x 1'-10", plinth 3", gap ⅛", knob 1"` | cream lacquer, one drawer | 1049 |
+| 141 | furniture.master | `nightstand_offset` | `4'-0"` | centre from the bed axis | 1050 |
+| 142 | furniture.master | `drawer_travel` | `1'-0"` |  | 1051 |
+| 143 | furniture.master | `pendant` | `globe_low 9", globe_high 7", gap 2", rod_d ⅜", canopy_d 4", canopy_h 1"` | stacked milky globes over each nightstand | 1052 |
+| 144 | furniture.master | `pendant_bottom` | `4'-0"` |  | 1053 |
+| 145 | furniture.master | `pendant_from_wall` | `1'-0"` |  | 1054 |
+| 146 | furniture.master | `bench` | `4'-8" x 1'-6" x 1'-6"` | boucle bench at the foot of the bed: width, depth, height | 1055 |
+| 147 | furniture.master | `bench_leg` | `4"` |  | 1056 |
+| 148 | furniture.master | `bench_gap` | `4"` | from the bed's foot | 1057 |
+| 149 | furniture.master | `rug` | `9'-0" x 8'-6" x ½"` | along x, along y, thickness | 1058 |
+| 150 | furniture.master | `rug_centre_x` | `13'-0"` | under the lower two-thirds of the bed and the bench | 1059 |
+| 151 | furniture.master | `armchair` | `width 2'-5", depth 2'-6", seat 1'-5", back 2'-6", arm 1'-11", frame 1¼", leg 5"` | boucle lounge chair in a walnut frame | 1060 |
+| 152 | furniture.master | `armchairs` | `19'-9" x 27'-6" x -50; 23'-3" x 27'-6" x -130` | x, y, facing in degrees CCW from +X: turned toward each other and the room | 1061 |
+| 153 | furniture.master | `side_table` | `1'-9" x 1'-11" x 1¼"` | round: diameter, height, top | 1062 |
+| 154 | furniture.master | `side_table_centre` | `21'-6" x 28'-4"` |  | 1063 |
+| 155 | furniture.master | `dresser` | `size 4'-0" x 1'-6" x 2'-8", plinth 3", gap ⅛", top 1", rows 3, cols 2, pull 4" x ½" x ¾"` | cream chest of drawers on the north wall | 1064 |
+| 156 | furniture.master | `dresser_centre_y` | `27'-6"` | on the north wall, clear of D1's swing | 1065 |
+| 157 | furniture.master | `ledge` | `5'-6" x 1'-0" x 3" x 2'-6"` | floating ledge on the east wall: length, depth, thickness, top height | 1066 |
+| 158 | furniture.master | `ledge_centre_x` | `18'-3"` |  | 1067 |
+| 159 | furniture.master | `mirror` | `1'-6" x 3'-6" x 1¼" x 1¼"` | oval mirror: width, height, frame width, depth | 1068 |
+| 160 | furniture.master | `mirror_spacing` | `2'-0"` | centre to centre | 1069 |
+| 161 | furniture.master | `mirror_centre_z` | `4'-9"` |  | 1070 |
+| 162 | furniture.master | `ac` | `3'-0" x 11" x 9"` | split AC: width, height, depth | 1071 |
+| 163 | furniture.master | `ac_at` | `12'-9" x 8'-0"` | centre x on the east wall, height; just past D2's architrave | 1072 |
+| 164 | furniture.master | `art` | `1'-10" x 2'-6"` | landscape print with a white mat, west wall north of W2 | 1073 |
+| 165 | furniture.master | `art_at` | `25'-3" x 5'-6"` | centre x, height | 1074 |
+| 166 | furniture.master | `art_frame` | `1" x 1¼" x 3"` | frame width, depth, mat width | 1075 |
+| 167 | furniture.master | `fan_centre` | `17'-1" x 24'-5"` | middle of the room | 1076 |
+| 168 | furniture.master | `fan_diameter` | `4'-4"` | 52" | 1077 |
+| 169 | furniture.master | `fan_blade_height` | `8'-9"` |  | 1078 |
+| 170 | furniture.master | `slots` | `18'-6" x 26'-9" x 24'-6" x 26'-9"; 18'-6" x 27'-9" x 24'-6" x 27'-9"` | linear slot lights by the window: x0, y0, x1, y1 | 1079 |
+| 171 | furniture.master | `slot_width` | `2"` |  | 1080 |
+| 172 | furniture.master | `curtain_rod_height` | `9'-1"` | just under the 9'-4" cove | 1081 |
+| 173 | furniture.master | `curtain_overhang` | `1'-0"` |  | 1082 |
+| 174 | furniture.master | `curtain_hem` | `½"` | floor length | 1083 |
+| 175 | furniture.master | `vase_height` | `10"` |  | 1084 |
+| 176 | furniture.closet | `wardrobe` | `depth 2'-0", top 10'-0", door_top 8'-0", plinth 3", panel ¾", frame 1", gap ⅛", door_width 3'-3", pairs False, led ½", rod 6'-2", rod_d 1", drawers 3, drawer_top 2'-6", swing_deg 105, garment width 1'-5", thickness 1½", short 2'-3", long 3'-4", spacing 2½", hook 3"` | walnut carcass to the ceiling, bronze-glass doors to 8', solid loft above | 1095 |
+| 177 | furniture.closet | `wardrobe_south` | `8'-7½" x 18'-4½"` | south wall run: y from the back wall to the toilet-entrance strip | 1096 |
+| 178 | furniture.closet | `wardrobe_north` | `8'-7½" x 14'-1"` | kitchen-side run: stops short of D2's swing, which reaches y = 14'-7" | 1097 |
+| 179 | furniture.closet | `drawer_travel` | `1'-6"` |  | 1098 |
+| 180 | furniture.closet | `back_mirror` | `1'-6" x 6'-4" x 10"` | full-height mirror: width, height, bottom | 1099 |
+| 181 | furniture.closet | `back_mirror_x` | `6'-5"` | centre; on the island's axis | 1100 |
+| 182 | furniture.closet | `mirror_halo` | `1½"` | backlit LED margin around the mirror | 1101 |
+| 183 | furniture.closet | `back_fluted` | `1'-2"` | fluted panel each side of the mirror | 1102 |
+| 184 | furniture.closet | `flute` | `1½"` |  | 1103 |
+| 185 | furniture.closet | `back_fluted_top` | `8'-0"` |  | 1104 |
+| 186 | furniture.closet | `shelves` | `depth 1'-0", bottom 3", top 8'-0", count 5, t 1"` | open walnut shelves each side of the fluted panels | 1105 |
+| 187 | furniture.closet | `island` | `3'-1" x 1'-7" x 2'-10"` | approved: 3'-1" x 1'-7", so D2 clears; height | 1106 |
+| 188 | furniture.closet | `island_centre` | `6'-5" x 12'-0"` | on the mirror's axis | 1107 |
+| 189 | furniture.closet | `island_top` | `1¼" x 1½"` | marble top thickness, overhang | 1108 |
+| 190 | furniture.closet | `island_drawers` | `2` | per long side | 1109 |
+| 191 | furniture.closet | `led_lines` | `3'-8" x 9'-0" x 3'-8" x 17'-4"; 9'-4" x 9'-0" x 9'-4" x 17'-4"` | linear ceiling lights over the two aisles | 1110 |
+| 192 | furniture.closet | `led_line_width` | `2"` |  | 1111 |
+| 193 | furniture.closet | `bag` | `1'-0" x 5" x 9"` | handbag: width, depth, height | 1112 |
+| 194 | furniture.closet | `box_size` | `1'-2" x 10" x 7"` | storage box | 1113 |
+| 195 | furniture.closet | `towel_stack` | `1'-2" x 10" x 6"` |  | 1114 |
+| 196 | furniture.closet | `vase_height` | `10"` |  | 1115 |
+| 197 | furniture.bath | `leaf_tile` | `3'-0"` | one leaf-pattern picture tile | 1125 |
+| 198 | furniture.bath | `feature_t` | `¼"` | leaf feature tile on the wall | 1126 |
+| 199 | furniture.bath | `pipe` | `1"` | fitting size unit | 1127 |
+| 200 | furniture.bath | `rain_head` | `10" x ½"` | square ceiling-hung rain head: size, thickness | 1128 |
+| 201 | furniture.bath | `rain_height` | `7'-6"` | head underside | 1129 |
+| 202 | furniture.bath | `hand_len` | `10"` | hand shower | 1130 |
+| 203 | furniture.bath | `hose_drop` | `1'-6"` | hose loop | 1131 |
+| 204 | furniture.bath | `holder_z` | `4'-0"` |  | 1132 |
+| 205 | furniture.bath | `mixer_plate` | `5"` | square mixer plate | 1133 |
+| 206 | furniture.bath | `mixer_z` | `3'-9"` |  | 1134 |
+| 207 | furniture.bath | `screen_top` | `7'-0"` | fixed glass screen | 1135 |
+| 208 | furniture.bath | `glass` | `⅜"` | 10 mm toughened | 1136 |
+| 209 | furniture.bath | `profile` | `1"` | black top profile | 1137 |
+| 210 | furniture.bath | `drain` | `3"` | linear drain width | 1138 |
+| 211 | furniture.bath | `wc` | `1'-2" x 1'-9" x 1'-4"` | wall-hung WC: width, projection, seat top | 1139 |
+| 212 | furniture.bath | `wc_height` | `1'-1"` | bowl height | 1140 |
+| 213 | furniture.bath | `seat_t` | `1"` |  | 1141 |
+| 214 | furniture.bath | `flush_plate` | `9" x 6"` |  | 1142 |
+| 215 | furniture.bath | `flush_z` | `3'-6"` | plate centre | 1143 |
+| 216 | furniture.bath | `faucet_offset` | `1'-3"` | health faucet from the WC axis | 1144 |
+| 217 | furniture.bath | `faucet_z` | `2'-0"` |  | 1145 |
+| 218 | furniture.bath | `paper_offset` | `1'-3"` |  | 1146 |
+| 219 | furniture.bath | `paper_z` | `2'-3"` |  | 1147 |
+| 220 | furniture.bath | `paper_roll` | `4½"` |  | 1148 |
+| 221 | furniture.bath | `niche_z` | `4'-3"` | niche sill height | 1149 |
+| 222 | furniture.bath | `niche_frame` | `1½"` |  | 1150 |
+| 223 | furniture.bath | `led` | `½"` | LED profile | 1151 |
+| 224 | furniture.bath | `vanity` | `2'-7" x 1'-7" x 2'-9" x 1'-2"` | floating vanity: width, depth, top height, body height | 1152 |
+| 225 | furniture.bath | `vanity_top` | `1"` | marble top | 1153 |
+| 226 | furniture.bath | `front` | `¾"` |  | 1154 |
+| 227 | furniture.bath | `gap` | `⅛"` |  | 1155 |
+| 228 | furniture.bath | `basin` | `1'-6" x 1'-1" x 5"` | vessel basin | 1156 |
+| 229 | furniture.bath | `tap_h` | `9"` |  | 1157 |
+| 230 | furniture.bath | `tap_reach` | `6"` |  | 1158 |
+| 231 | furniture.bath | `mirror` | `2'-0" x 2'-10"` | backlit mirror | 1159 |
+| 232 | furniture.bath | `mirror_z` | `5'-6"` | centre | 1160 |
+| 233 | furniture.bath | `mirror_depth` | `1"` |  | 1161 |
+| 234 | furniture.bath | `halo` | `1½"` | lit margin | 1162 |
+| 235 | furniture.bath | `plant_small` | `9"` |  | 1163 |
+| 236 | furniture.bath | `bottle` | `7"` |  | 1164 |
+| 237 | furniture.bath | `mat` | `2'-6" x 1'-6" x ½"` | bath mat | 1165 |
+| 238 | furniture.bath | `hook_spacing` | `6"` |  | 1166 |
+| 239 | furniture.bath | `towel` | `1'-4" x 2'-0" x 1"` | hanging towel: width, drop, thickness | 1167 |
+| 240 | furniture.bath | `drawer_travel` | `1'-2"` |  | 1168 |
+| 241 | furniture.mtoilet | `shower` | `0" x 3'-6"` | shower zone along the north wall, at the vent end | 1173 |
+| 242 | furniture.mtoilet | `hand_u` | `1'-0"` |  | 1174 |
+| 243 | furniture.mtoilet | `mixer_u` | `2'-4"` |  | 1175 |
+| 244 | furniture.mtoilet | `rain` | `1'-9" x 1'-8"` | u, distance from the wall | 1176 |
+| 245 | furniture.mtoilet | `screen` | `7'-5" x 26'-7" x 3'-5" x 26'-7"` | fixed glass from the north wall, 4'-0" long; 2'-8" passage left | 1177 |
+| 246 | furniture.mtoilet | `drain` | `3'-8" x 26'-10" x 7'-2" x 26'-10"` | linear drain inside the screen | 1178 |
+| 247 | furniture.mtoilet | `wc_u` | `5'-6"` |  | 1179 |
+| 248 | furniture.mtoilet | `niche` | `2'-2" x 11" x 5"` | width, height, depth | 1180 |
+| 249 | furniture.mtoilet | `vanity_u` | `8'-9"` | by the entrance | 1181 |
+| 250 | furniture.mtoilet | `downlights` | `4'-1" x 28'-4"; 4'-1" x 24'-6"; 4'-1" x 20'-9"` |  | 1182 |
+| 251 | furniture.mtoilet | `towel_hooks` | `2'-0"; 18'-9"; 0; 1; 5'-6"` | on the partition beside the entrance: x, y, facing, height | 1183 |
+| 252 | furniture.ctoilet | `hand_u` | `2'-8"` | on the alcove's end wall | 1190 |
+| 253 | furniture.ctoilet | `mixer_u` | `1'-6"` |  | 1191 |
+| 254 | furniture.ctoilet | `rain` | `2'-0" x 1'-4"` | u on the end wall, distance from it | 1192 |
+| 255 | furniture.ctoilet | `drain` | `27'-6" x 30'-2" x 30'-11" x 30'-2"` | linear drain across the alcove | 1194 |
+| 256 | furniture.ctoilet | `wc_u` | `3'-2"` |  | 1195 |
+| 257 | furniture.ctoilet | `niche` | `1'-6" x 11" x 5"` |  | 1196 |
+| 258 | furniture.ctoilet | `vanity_u` | `5'-8"` |  | 1197 |
+| 259 | furniture.ctoilet | `vanity` | `1'-4" x 11" x 2'-9" x 9"` | compact: clears D6's leaf, which reaches 11" from this wall | 1198 |
+| 260 | furniture.ctoilet | `basin` | `1'-1" x 9" x 4"` |  | 1199 |
+| 261 | furniture.ctoilet | `mirror` | `1'-3" x 2'-1"` |  | 1200 |
+| 262 | furniture.ctoilet | `downlights` | `29'-2½" x 30'-5"; 29'-2½" x 26'-6"` |  | 1201 |
+| 263 | furniture.ctoilet | `towel_hooks` | `31'-2½"; 25'-6"; -1; 0; 5'-6"` | east wall, between D5 and D6 | 1202 |
+| 264 | furniture.gtoilet | `hand_u` | `2'-0"` | on the shower's end wall | 1209 |
+| 265 | furniture.gtoilet | `mixer_u` | `3'-2"` |  | 1210 |
+| 266 | furniture.gtoilet | `rain` | `2'-5" x 1'-9"` |  | 1211 |
+| 267 | furniture.gtoilet | `screen` | `55'-11" x 27'-2" x 55'-11" x 24'-0"` | fixed glass from the west wall, 3'-2" long | 1212 |
+| 268 | furniture.gtoilet | `drain` | `55'-8" x 22'-6" x 55'-8" x 27'-0"` |  | 1213 |
+| 269 | furniture.gtoilet | `wc_u` | `5'-2"` |  | 1214 |
+| 270 | furniture.gtoilet | `niche` | `1'-10" x 11" x 5"` |  | 1215 |
+| 271 | furniture.gtoilet | `vanity_u` | `4'-1"` |  | 1216 |
+| 272 | furniture.gtoilet | `vanity` | `2'-6" x 1'-5" x 2'-9" x 1'-2"` |  | 1217 |
+| 273 | furniture.gtoilet | `downlights` | `54'-2" x 24'-8"; 58'-6" x 24'-8"; 60'-9" x 24'-8"` |  | 1218 |
+| 274 | furniture.gtoilet | `towel_hooks` | `62'-0"; 23'-3"; -1; 0; 5'-6"` | east wall, beside D10 | 1219 |
+| 275 | furniture.kids | `wallpaper` | `0" x 2'-8"` | planet wallpaper on the bed wall: u0, u1 | 1230 |
+| 276 | furniture.kids | `grid_panel` | `2'-8" x 10'-8"` | blue grid panel: u0, u1; the wardrobe's 2' depth fills the rest | 1231 |
+| 277 | furniture.kids | `grid_top` | `9'-4"` | to the cloud ceiling's band | 1232 |
+| 278 | furniture.kids | `grid_cells` | `2'-0" x 2'-2"` | grid spacing: across, up | 1233 |
+| 279 | furniture.kids | `grid_strip` | `1¼" x ¾"` | moulding: width, projection | 1234 |
+| 280 | furniture.kids | `panel_t` | `½"` |  | 1235 |
+| 281 | furniture.kids | `wallpaper_tile` | `2'-8"` | one wallpaper picture = 2'-8" x 6'-8" | 1236 |
+| 282 | furniture.kids | `bed_axis` | `23'-7½"` | y of the bed's centre line, as in the web walkthrough | 1237 |
+| 283 | furniture.kids | `bed` | `width 5'-0", length 6'-7", base_top 1'-5", plinth 2", mattress 8", inset 1", duvet_t 1½", overhang 8", fold 1'-9", runner 1'-10", sleep_pillow 2'-2" x 1'-6" x 5", pillow_gap 1", euro 1'-10" x 6", cushion 1'-4" x 5", lumbar 1'-6" x 10" x 5"` | 5' x 6'-6" bed on a pink velvet base | 1238 |
+| 284 | furniture.kids | `headboard_outer` | `5'-7" x 0" x 3'-10" x 5"` | pink channel headboard: width, bottom, top, depth | 1239 |
+| 285 | furniture.kids | `headboard_inner` | `5'-1" x 1'-6" x 3'-7" x 2"` | channels | 1240 |
+| 286 | furniture.kids | `headboard_channels` | `10` |  | 1241 |
+| 287 | furniture.kids | `nightstand` | `size 1'-4" x 1'-3" x 1'-11", plinth 4", gap ⅛", knob 1"` | taupe, floating, LED under | 1242 |
+| 288 | furniture.kids | `nightstand_offset` | `3'-6"` | centre from the bed axis | 1243 |
+| 289 | furniture.kids | `drawer_travel` | `1'-0"` |  | 1244 |
+| 290 | furniture.kids | `wardrobe` | `7'-2½" x 2'-0" x 7'-7"` | east wall, from the bed wall: length, depth, height | 1245 |
+| 291 | furniture.kids | `wardrobe_drawers` | `1'-3" x 4` | drawer row height, count | 1246 |
+| 292 | furniture.kids | `wardrobe_panel_t` | `1"` | sliding door thickness | 1247 |
+| 293 | furniture.kids | `wardrobe_travel` | `3'-6"` | each sliding door | 1248 |
+| 294 | furniture.kids | `rug` | `6'-7" x 7'-2" x ½"` | along x, along y, thickness | 1249 |
+| 295 | furniture.kids | `rug_centre` | `37'-7" x 23'-7½"` |  | 1250 |
+| 296 | furniture.kids | `pouf` | `1'-8" x 1'-2"` | round knit pouf: diameter, height | 1251 |
+| 297 | furniture.kids | `pouf_centre` | `34'-5" x 26'-10"` |  | 1252 |
+| 298 | furniture.kids | `cloud` | `band 1'-6", wave 6", waves 3, drop 8", lip 3", t ¾"` | cloud ceiling: mean band width, wave depth, waves per side, drop, lip, board | 1253 |
+| 299 | furniture.kids | `fan_centre` | `37'-4½" x 23'-9"` | middle of the room | 1254 |
+| 300 | furniture.kids | `fan_diameter` | `4'-0"` | 48" | 1255 |
+| 301 | furniture.kids | `fan_blade_height` | `8'-6"` |  | 1256 |
+| 302 | furniture.kids | `curtain_rod_height` | `9'-0"` |  | 1257 |
+| 303 | furniture.kids | `curtain_overhang` | `1'-0"` |  | 1258 |
+| 304 | furniture.kids | `curtain_hem` | `½"` |  | 1259 |
+| 305 | furniture.kids | `decor` | `8"` | bedside figurine height | 1260 |
+| 306 | furniture.guest | `bed_axis` | `69'-1"` | x of the bed's centre line | 1272 |
+| 307 | furniture.guest | `hw_fluted_centre` | `5'-6"` | fluted panel behind the bed | 1273 |
+| 308 | furniture.guest | `hw_marble` | `1'-8"` | warm marble panel each side; fluting again to the corners | 1274 |
+| 309 | furniture.guest | `hw_t` | `1"` |  | 1275 |
+| 310 | furniture.guest | `flute` | `1¼"` |  | 1276 |
+| 311 | furniture.guest | `headboard_outer` | `6'-8" x 0" x 4'-0" x 4"` |  | 1277 |
+| 312 | furniture.guest | `headboard_inner` | `6'-2" x 1'-7" x 3'-9" x 2"` |  | 1278 |
+| 313 | furniture.guest | `headboard_channels` | `11` |  | 1279 |
+| 314 | furniture.guest | `bed` | `width 6'-0", length 6'-10", base_top 1'-5", plinth 3", mattress 9", inset 1", duvet_t 1½", overhang 9", fold 2'-0", runner 1'-6", sleep_pillow 2'-4" x 1'-7" x 5", pillow_gap 1", euro 2'-0" x 6", cushion 1'-6" x 5", lumbar 1'-8" x 11" x 5"` | queen bed on an upholstered base | 1280 |
+| 315 | furniture.guest | `nightstand` | `size 1'-6" x 1'-4" x 1'-11", plinth 3", gap ⅛", knob 1"` |  | 1281 |
+| 316 | furniture.guest | `nightstand_offset` | `4'-6"` | centre from the bed axis | 1282 |
+| 317 | furniture.guest | `drawer_travel` | `1'-0"` |  | 1283 |
+| 318 | furniture.guest | `pendant` | `globe_low 8", globe_high 6", gap 2", rod_d ⅜", canopy_d 4", canopy_h 1"` | globe pendants by the bed | 1284 |
+| 319 | furniture.guest | `pendant_bottom` | `4'-3"` |  | 1285 |
+| 320 | furniture.guest | `pendant_from_wall` | `1'-0"` |  | 1286 |
+| 321 | furniture.guest | `bench` | `4'-6" x 1'-5" x 1'-6"` |  | 1287 |
+| 322 | furniture.guest | `bench_leg` | `4"` |  | 1288 |
+| 323 | furniture.guest | `bench_gap` | `4"` |  | 1289 |
+| 324 | furniture.guest | `rug` | `8'-2" x 9'-6" x ½"` | along x, along y, thickness | 1290 |
+| 325 | furniture.guest | `rug_centre_y` | `21'-10"` |  | 1291 |
+| 326 | furniture.guest | `tv_marble` | `3'-7" x 9'-1"` | rust marble on the TV wall: u0, u1, centred on the bed axis | 1292 |
+| 327 | furniture.guest | `tv_size` | `4'-0" x 2'-3½" x 1"` | 55" class | 1293 |
+| 328 | furniture.guest | `tv_centre_z` | `5'-0"` |  | 1294 |
+| 329 | furniture.guest | `console` | `5'-0" x 1'-3" x 1'-1" x 2'-1"` | floating TV unit: length, depth, underside, top | 1295 |
+| 330 | furniture.guest | `console_drawers` | `3` |  | 1296 |
+| 331 | furniture.guest | `wardrobe` | `0" x 2'-11" x 2'-0" x 8'-0"` | in the window corner: u0, u1, depth, height | 1297 |
+| 332 | furniture.guest | `wardrobe_moulding` | `1" x ½" x 4"` | door panel moulding: width, projection, inset | 1298 |
+| 333 | furniture.guest | `wardrobe_ring` | `4" x ½"` | round gold handle: diameter, bar | 1299 |
+| 334 | furniture.guest | `shelves_u` | `9'-2" x 11'-8"` | open lit shelves by D9: u0, u1 | 1300 |
+| 335 | furniture.guest | `shelves` | `depth 1'-0", bottom 3", top 8'-0", count 5, t 1"` |  | 1301 |
+| 336 | furniture.guest | `dresser_y` | `20'-11"` | dressing table centre on the south wall, between D9 and D10 | 1302 |
+| 337 | furniture.guest | `dresser` | `3'-5" x 1'-6" x 2'-6" x 5"` | floating dressing table: width, depth, top height, apron | 1303 |
+| 338 | furniture.guest | `arch_mirror` | `1'-3" x 3'-6" x 4'-9" x 1'-6"` | two arched mirrors: width, height, centre z, spacing | 1304 |
+| 339 | furniture.guest | `stool` | `1'-3" x 1'-4"` | round stool tucked under: diameter, height | 1305 |
+| 340 | furniture.guest | `armchair` | `width 2'-4", depth 2'-5", seat 1'-5", back 2'-5", arm 1'-10", frame 1¼", leg 5"` |  | 1306 |
+| 341 | furniture.guest | `armchairs` | `74'-0" x 19'-9" x -90; 74'-0" x 16'-10" x 90` | x, y, facing deg: facing each other along the window | 1307 |
+| 342 | furniture.guest | `side_table` | `1'-6" x 1'-9" x 1"` |  | 1308 |
+| 343 | furniture.guest | `side_table_centre` | `74'-1" x 18'-3½"` |  | 1309 |
+| 344 | furniture.guest | `fan_centre` | `69'-1" x 19'-8"` |  | 1310 |
+| 345 | furniture.guest | `fan_diameter` | `4'-4"` |  | 1311 |
+| 346 | furniture.guest | `fan_blade_height` | `8'-9"` |  | 1312 |
+| 347 | furniture.guest | `curtain_rod_height` | `9'-1"` |  | 1313 |
+| 348 | furniture.guest | `curtain_overhang` | `1'-0"` |  | 1314 |
+| 349 | furniture.guest | `curtain_hem` | `½"` |  | 1315 |
+| 350 | furniture.guest | `vase_height` | `10"` |  | 1316 |
+| 351 | furniture.gaming | `acoustic` | `5'-7"; 13'-7"; 10"; 8'-2"; 1½"` | fabric acoustic panel on the TV wall: u0, u1, bottom, top, thickness | 1327 |
+| 352 | furniture.gaming | `acoustic_strip` | `3" x 35` | diagonal accent strip: width, tilt in degrees | 1328 |
+| 353 | furniture.gaming | `tv_size` | `5'-4" x 3'-0" x 1"` | 75" class | 1329 |
+| 354 | furniture.gaming | `tv_centre` | `9'-7" x 5'-0"` | u, height | 1330 |
+| 355 | furniture.gaming | `console` | `6'-0" x 1'-4" x 10" x 1'-6"` | floating: length, depth, underside, top | 1331 |
+| 356 | furniture.gaming | `side_shelf` | `14'-2" x 1'-0" x 1'-0" x 8'-0"` | lit oak shelf tower: u centre, width, depth, height | 1332 |
+| 357 | furniture.gaming | `desk` | `6'-0" x 2'-4" x 2'-5"` | width, depth, top height | 1333 |
+| 358 | furniture.gaming | `desk_u` | `3'-3"` | desk centre from x = 66'-0": clear of D11's slide | 1334 |
+| 359 | furniture.gaming | `pedestal` | `1'-5" x 3` | navy drawer pedestals: width, drawers | 1335 |
+| 360 | furniture.gaming | `monitor` | `2'-10" x 1'-3"` | curved-look wide monitor: width, height | 1336 |
+| 361 | furniture.gaming | `tower` | `8" x 1'-6" x 1'-6"` | RGB PC: width, depth, height | 1337 |
+| 362 | furniture.gaming | `desk_shelves` | `4'-8"; 10"; 1½"; 5'-0"; 6'-4"` | floating shelves over the desk: length, depth, thickness, heights | 1338 |
+| 363 | furniture.gaming | `chair` | `2'-2" x 1'-5" x 4'-4"` | gaming chair: width, seat height, back top | 1339 |
+| 364 | furniture.gaming | `chair_at` | `62'-10" x 4'-5"` | facing the desk | 1340 |
+| 365 | furniture.gaming | `bean_bag` | `3'-0" x 1'-11"` | diameter, height | 1341 |
+| 366 | furniture.gaming | `bean_bag_at` | `56'-0" x 5'-5"` |  | 1342 |
+| 367 | furniture.gaming | `rug` | `8'-7" x 5'-7" x ½"` |  | 1343 |
+| 368 | furniture.gaming | `rug_centre` | `56'-6" x 5'-10"` |  | 1344 |
+| 369 | furniture.gaming | `side_table` | `1'-2" x 1'-6" x ¾"` |  | 1345 |
+| 370 | furniture.gaming | `side_table_centre` | `58'-8" x 4'-5"` |  | 1346 |
+| 371 | furniture.gaming | `neon` | `1'-5" x 1'-11" x 5'-6"` | three neon pieces on the east wall: width, height, centre height | 1347 |
+| 372 | furniture.gaming | `neon_x` | `50'-6" x 52'-4" x 54'-2"` | centres | 1348 |
+| 373 | furniture.gaming | `led_lines` | `48'-6" x 3'-6" x 64'-6" x 3'-6"; 48'-6" x 8'-6" x 64'-6" x 8'-6"` | linear ceiling lights | 1349 |
+| 374 | furniture.gaming | `fan_centre` | `56'-6" x 6'-0"` |  | 1350 |
+| 375 | furniture.gaming | `fan_diameter` | `4'-4"` |  | 1351 |
+| 376 | furniture.gaming | `fan_blade_height` | `8'-9"` |  | 1352 |
+| 377 | furniture.gaming | `plant` | `65'-0" x 10'-4" x 4'-6"` | tall plant by the slider: x, y, height | 1353 |
+| 378 | furniture.gaming | `downlights` | `50'-0" x 6'-0"; 61'-0" x 6'-0"` |  | 1354 |
+| 379 | furniture.gaming | `vase_height` | `10"` |  | 1355 |
+| 380 | furniture.balcony | `planter_wall` | `2"` | planter wall thickness | 1365 |
+| 381 | furniture.balcony | `chairs` | `71'-7" x 8'-3" x -61; 74'-7" x 5'-3" x 119` | x, y, facing deg | 1366 |
+| 382 | furniture.balcony | `armchair` | `width 2'-3", depth 2'-3", seat 1'-4", back 2'-4", arm 1'-9", frame 1¼", leg 5"` |  | 1367 |
+| 383 | furniture.balcony | `table` | `1'-8" x 1'-6" x 1"` | round outdoor table | 1368 |
+| 384 | furniture.balcony | `table_centre` | `73'-1" x 6'-9"` |  | 1369 |
+| 385 | furniture.balcony | `plants` | `77'-4" x 10'-7" x 3'-0"; 77'-4" x 8'-3" x 2'-3"; 67'-6" x 1'-6" x 3'-6"` | x, y, height | 1370 |
+| 386 | furniture.balcony | `downlights` | `70'-0" x 8'-0"; 74'-0" x 4'-0"` |  | 1371 |
+| 387 | furniture.corridor | `console` | `4'-6" x 1'-0" x 2'-9"` | wall console on the east side, facing the niche shutters | 1374 |
+| 388 | furniture.corridor | `console_x` | `55'-3"` | centre | 1375 |
+| 389 | furniture.corridor | `art` | `3'-2" x 2'-2" x 5'-6"` | print over the console: width, height, centre z | 1376 |
+| 390 | furniture.corridor | `vase_height` | `1'-2"` |  | 1377 |
+| 391 | furniture.niche | `shelves` | `depth 1'-4", bottom 3", top 8'-0", count 6, t 1"` | oak shelving on the back wall | 1380 |
+| 392 | furniture.niche | `bay` | `3'-2"` | shelf bay width | 1381 |
+| 393 | furniture.niche | `box_size` | `1'-2" x 10" x 9"` | storage boxes | 1382 |
+| 394 | furniture.niche | `shoe` | `4" x 10" x 4"` | shoes on the bottom shelf: width, length, height | 1383 |
+| 395 | furniture.lobby | `art` | `1'-8" x 2'-4" x 5'-3"` | small print on the pier beside D1 | 1386 |
+| 396 | furniture.utility | `counter` | `9" x 8'-1" x 2'-0" x 2'-10"` | along the east wall: x0, x1, depth, height | 1389 |
+| 397 | furniture.utility | `sink` | `1'-10" x 1'-4" x 8"` | utility sink under W4 | 1390 |
+| 398 | furniture.utility | `sink_x` | `5'-0"` | centre, under the window | 1391 |
+| 399 | furniture.utility | `washer` | `2'-2" x 2'-0" x 2'-9"` | front loader: width, depth, height | 1392 |
+| 400 | furniture.utility | `washer_x` | `10'-1"` | centre, against the east wall | 1393 |
+| 401 | furniture.utility | `store` | `3'-7" x 2'-0" x 7'-6"` | tall store cabinet on the south wall: width, depth, height | 1394 |
+| 402 | furniture.utility | `store_y` | `6'-1"` | centre | 1395 |
+| 403 | furniture.utility | `rack` | `4'-6" x 2'-6" x 7'-4"` | ceiling drying rack: length, width, height | 1396 |
+| 404 | furniture.utility | `rack_centre` | `4'-4" x 5'-0"` |  | 1397 |
+| 405 | furniture.utility | `downlight` | `9'-6" x 4'-6"` | clear of beam B3 | 1398 |
+| 406 | furniture.entry | `divider` | `47'-2" x 47'-9"` | wall between the flights, as drawn | 1401 |
+| 407 | furniture.entry | `flight_start_y` | `21'-8½"` | flights start/end, measured off the drawing | 1402 |
+| 408 | furniture.entry | `landing_y` | `28'-5½"` | mid landing from here to the west wall, ≈ 2' as drawn | 1403 |
+| 409 | furniture.entry | `treads` | `7` | per flight, as drawn | 1404 |
+| 410 | furniture.entry | `risers` | `16` | 10'-0" ceiling + 5" slab = 16 x ≈ 7.8" | 1405 |
+| 411 | furniture.entry | `nosing` | `1½" x ⅜"` | dark nosing strip: depth, height | 1406 |
+| 412 | furniture.entry | `rail` | `3'-0" x 1¾"` | steel handrail: height, diameter | 1407 |
+| 413 | furniture.entry | `glass_rail` | `3'-2"` | upper landing guard | 1408 |
+| 414 | furniture.entry | `upper_storey` | `10'-0"` | storey above, for the stairwell; not modelled beyond the landing | 1409 |
+| 415 | furniture.entry | `upper_door` | `0" x 3'-0" x 7'-0"` | closed door at the top, above D7: offset, width, height | 1410 |
+| 416 | furniture.entry | `shoe_cabinet` | `3'-0" x 1'-0" x 2'-10"` | in front of the stair mass | 1411 |
+| 417 | furniture.entry | `shoe_cabinet_at` | `45'-4" x 21'-2"` | centre | 1412 |
+| 418 | furniture.entry | `mat` | `2'-7" x 1'-7"` | door mat at D7 | 1413 |
+| 419 | furniture.entry | `downlights` | `47'-7" x 19'-8"; 45'-0" x 19'-8"` |  | 1414 |
+| 420 | furniture.entry | `vase_height` | `1'-0"` |  | 1415 |
 
 ## finishes
 
 | # | Where | Key | Value | Why | Line |
 |---:|---|---|---|---|---:|
-| 1 | finishes.marble_floor | `size` | `6'-6"` | one texture tile ≈ 2 m | 950 |
-| 2 | finishes.marble_floor | `tile` | `4'-0" x 2'-0"` | 2' x 4' marble slabs | 951 |
-| 3 | finishes.marble_floor | `joint` | `1/16"` |  | 952 |
-| 4 | finishes.marble_floor_light | `size` | `6'-6"` |  | 958 |
-| 5 | finishes.marble_floor_light | `tile` | `2'-0" x 2'-0"` |  | 959 |
-| 6 | finishes.marble_floor_light | `joint` | `1/16"` |  | 960 |
-| 7 | finishes.marble_counter | `size` | `4'-0"` |  | 966 |
-| 8 | finishes.marble_backsplash | `size` | `5'-0"` |  | 972 |
-| 9 | finishes.marble_table | `size` | `3'-0"` |  | 978 |
-| 10 | finishes.wood_floor | `size` | `6'-6"` |  | 988 |
-| 11 | finishes.wood_floor_2 | `size` | `6'-6"` |  | 994 |
-| 12 | finishes.deck | `size` | `6'-6"` |  | 1008 |
-| 13 | finishes.skirting | `size` | `3'-0"` |  | 1062 |
-| 14 | finishes.threshold | `size` | `3'-0"` |  | 1068 |
-| 15 | finishes.fabric_cream | `size` | `8"` |  | 1113 |
-| 16 | finishes.wood_dark | `size` | `3'-0"` |  | 1120 |
-| 17 | finishes.door_room | `size` | `4'-0"` |  | 1126 |
-| 18 | finishes.door_main | `size` | `4'-0"` |  | 1132 |
-| 19 | finishes.wood_board | `size` | `2'-0"` |  | 1180 |
+| 1 | finishes.marble_floor | `size` | `6'-6"` | one texture tile ≈ 2 m | 1423 |
+| 2 | finishes.marble_floor | `tile` | `4'-0" x 2'-0"` | 2' x 4' marble slabs | 1424 |
+| 3 | finishes.marble_floor | `joint` | `1/16"` |  | 1425 |
+| 4 | finishes.marble_floor_light | `size` | `6'-6"` |  | 1431 |
+| 5 | finishes.marble_floor_light | `tile` | `2'-0" x 2'-0"` |  | 1432 |
+| 6 | finishes.marble_floor_light | `joint` | `1/16"` |  | 1433 |
+| 7 | finishes.marble_counter | `size` | `4'-0"` |  | 1439 |
+| 8 | finishes.marble_backsplash | `size` | `5'-0"` |  | 1445 |
+| 9 | finishes.marble_table | `size` | `3'-0"` |  | 1451 |
+| 10 | finishes.wood_floor | `size` | `6'-6"` |  | 1461 |
+| 11 | finishes.wood_floor_2 | `size` | `6'-6"` |  | 1467 |
+| 12 | finishes.bath_floor | `size` | `4'-0"` |  | 1473 |
+| 13 | finishes.bath_floor | `tile` | `2'-0" x 2'-0"` | 2' x 2' floor tiles | 1474 |
+| 14 | finishes.bath_floor | `joint` | `1/16"` |  | 1475 |
+| 15 | finishes.deck | `size` | `6'-6"` |  | 1485 |
+| 16 | finishes.tile_bath | `size` | `4'-0"` | large warm beige marble slabs, as in the references | 1535 |
+| 17 | finishes.skirting | `size` | `3'-0"` |  | 1541 |
+| 18 | finishes.threshold | `size` | `3'-0"` |  | 1547 |
+| 19 | finishes.fabric_cream | `size` | `8"` |  | 1592 |
+| 20 | finishes.wood_dark | `size` | `3'-0"` |  | 1599 |
+| 21 | finishes.door_room | `size` | `4'-0"` |  | 1605 |
+| 22 | finishes.door_main | `size` | `4'-0"` |  | 1611 |
+| 23 | finishes.wood_board | `size` | `2'-0"` |  | 1659 |
+| 24 | finishes.marble_black | `size` | `4'-0"` | one texture tile | 1687 |
+| 25 | finishes.marble_console | `size` | `4'-0"` |  | 1698 |
+| 26 | finishes.boucle_cream | `size` | `10"` |  | 1706 |
+| 27 | finishes.fabric_taupe | `size` | `10"` |  | 1715 |
+| 28 | finishes.fabric_brown | `size` | `10"` |  | 1723 |
+| 29 | finishes.knit_throw | `size` | `8"` |  | 1731 |
+| 30 | finishes.rug_shag | `size` | `1'-6"` |  | 1738 |
+| 31 | finishes.wood_blade | `size` | `3'-0"` |  | 1754 |
+| 32 | finishes.linen_sheer | `size` | `1'-0"` |  | 1762 |
+| 33 | finishes.linen_drape | `size` | `1'-0"` |  | 1770 |
+| 34 | finishes.marble_floral | `size` | `4'-0"` |  | 1781 |
+| 35 | finishes.fabric_greige | `size` | `8"` |  | 1794 |
+| 36 | finishes.linen_white | `size` | `1'-0"` |  | 1803 |
+| 37 | finishes.velvet_brown | `size` | `8"` |  | 1811 |
+| 38 | finishes.velvet_rust | `size` | `8"` |  | 1819 |
+| 39 | finishes.fabric_sage | `size` | `1'-0"` |  | 1827 |
+| 40 | finishes.rug_greige | `size` | `1'-6"` |  | 1833 |
+| 41 | finishes.wood_walnut | `size` | `3'-0"` |  | 1850 |
+| 42 | finishes.walnut | `size` | `4'-0"` |  | 1856 |
+| 43 | finishes.towel_cream | `size` | `6"` |  | 1904 |
+| 44 | finishes.velvet_pink | `size` | `8"` |  | 1916 |
+| 45 | finishes.fabric_grey | `size` | `8"` |  | 1933 |
+| 46 | finishes.knit_cream | `size` | `6"` |  | 1941 |
+| 47 | finishes.marble_rust_wall | `size` | `4'-0"` |  | 1947 |
+| 48 | finishes.acoustic | `size` | `1'-0"` |  | 1955 |
+| 49 | finishes.oak | `size` | `4'-0"` |  | 1961 |
+| 50 | finishes.navy_fabric | `size` | `8"` |  | 1973 |
 
 ## lighting
 
 | # | Where | Key | Value | Why | Line |
 |---:|---|---|---|---|---:|
-| 1 | lighting | `downlight_radius` | `1"` | soft source size | 1251 |
-| 2 | lighting | `portal_padding` | `1"` | portal larger than the glass | 1255 |
-| 3 | lighting | `cove_led_width` | `½"` | LED strip on top of the cove band | 1256 |
-| 4 | lighting | `downlight_spacing` | `4'-0"` | recessed in the cove band | 1257 |
-| 5 | lighting | `downlight_diameter` | `3½"` |  | 1258 |
-| 6 | lighting | `downlight_trim` | `¼"` | lens recess below the band | 1259 |
+| 1 | lighting | `downlight_radius` | `1"` | soft source size | 2030 |
+| 2 | lighting | `portal_padding` | `1"` | portal larger than the glass | 2034 |
+| 3 | lighting | `cove_led_width` | `½"` | LED strip on top of the cove band | 2035 |
+| 4 | lighting | `downlight_spacing` | `4'-0"` | recessed in the cove band | 2036 |
+| 5 | lighting | `downlight_diameter` | `3½"` |  | 2037 |
+| 6 | lighting | `downlight_trim` | `¼"` | lens recess below the band | 2038 |
 
 ## exterior
 
 | # | Where | Key | Value | Why | Line |
 |---:|---|---|---|---|---:|
-| 1 | exterior | `ground_size` | `600'-0"` | ground plane edge | 1265 |
-| 2 | exterior | `building_below_inset` | `4"` | floors below set in a little | 1266 |
-| 3 | exterior | `trees` | `8'-0" x -22'-0" x 38'-0" x 11'-0"; 24'-0" x -28'-0" x 42'-0" x 13'-0"; 40'-0" x -20'-0" x 36'-0" x 10'-0"; 58'-0" x -26'-0" x 40'-0" x 12'-0"; 76'-0" x -21'-0" x 37'-0" x 10'-0"; 98'-0" x 6'-0" x 41'-0" x 13'-0"; 96'-0" x 26'-0" x 36'-0" x 11'-0"; -20'-0" x 8'-0" x 39'-0" x 12'-0"; -22'-0" x 28'-0" x 35'-0" x 10'-0"; 30'-0" x 56'-0" x 40'-0" x 13'-0"; 60'-0" x 54'-0" x 38'-0" x 12'-0"; 14'-0" x -48'-0" x 44'-0" x 15'-0"; 50'-0" x -50'-0" x 42'-0" x 14'-0"; 86'-0" x -44'-0" x 40'-0" x 13'-0"` | generic tree masses: x, y, total height, canopy radius; canopy tops near floor level = treetop views | 1267 |
-| 4 | exterior | `trunk_radius` | `9"` |  | 1283 |
+| 1 | exterior | `ground_size` | `600'-0"` | ground plane edge | 2058 |
+| 2 | exterior | `building_below_inset` | `4"` | floors below set in a little | 2059 |
+| 3 | exterior | `trees` | `8'-0" x -22'-0" x 38'-0" x 11'-0"; 24'-0" x -28'-0" x 42'-0" x 13'-0"; 40'-0" x -20'-0" x 36'-0" x 10'-0"; 58'-0" x -26'-0" x 40'-0" x 12'-0"; 76'-0" x -21'-0" x 37'-0" x 10'-0"; 98'-0" x 6'-0" x 41'-0" x 13'-0"; 96'-0" x 26'-0" x 36'-0" x 11'-0"; -20'-0" x 8'-0" x 39'-0" x 12'-0"; -22'-0" x 28'-0" x 35'-0" x 10'-0"; 30'-0" x 56'-0" x 40'-0" x 13'-0"; 60'-0" x 54'-0" x 38'-0" x 12'-0"; 14'-0" x -48'-0" x 44'-0" x 15'-0"; 50'-0" x -50'-0" x 42'-0" x 14'-0"; 86'-0" x -44'-0" x 40'-0" x 13'-0"` | generic tree masses: x, y, total height, canopy radius; canopy tops near floor level = treetop views | 2060 |
+| 4 | exterior | `trunk_radius` | `9"` |  | 2076 |

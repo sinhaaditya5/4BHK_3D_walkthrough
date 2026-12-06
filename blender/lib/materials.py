@@ -87,7 +87,7 @@ def get(D, fid: str) -> bpy.types.Material:
         links.new(coord.outputs["Object"], mapping.inputs["Vector"])
         vec = mapping.outputs["Vector"]
         tint = tuple(getattr(f, "tint", (1, 1, 1))) + (1.0,)
-        if col:
+        if col and getattr(f, "color_map", True):          # color_map = false: weave only (normal/roughness)
             tc = _tex(nt, vec, col, -900, 300)
             mul = nt.nodes.new("ShaderNodeMix"); mul.data_type = "RGBA"; mul.blend_type = "MULTIPLY"
             mul.location = (-500, 300)

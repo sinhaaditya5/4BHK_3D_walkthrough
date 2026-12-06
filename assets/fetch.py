@@ -29,6 +29,17 @@ TEXTURES = {
     "wood_dark": ("polyhaven", "dark_wood", "2k"),      # doors, pedestal, legs (tinted per finish)
     "wood_floor": ("polyhaven", "laminate_floor_02", "2k"),
     "fabric": ("polyhaven", "cotton_jersey", "1k"),     # chair upholstery
+    # Phase 2
+    "marble_black": ("ambientcg", "Marble016", "2K"),   # black with white veins (tinted gold): TV wall, side panels
+    "marble_rust": ("ambientcg", "Marble022", "2K"),    # rust-brown with white veins: guest TV wall
+    "marble_warm": ("ambientcg", "Marble020", "2K"),    # warm beige, fine veins: bathroom walls
+    "marble_floral": ("ambientcg", "Marble008", "2K"),  # beige with brown blotches: master headboard-wall side panels
+    "boucle": ("polyhaven", "wool_boucle", "1k"),       # sofa, armchairs, bench
+    "teddy": ("polyhaven", "curly_teddy_natural", "1k"),  # shaggy rugs
+    "jute": ("polyhaven", "hessian_230", "1k"),         # flat-weave rugs
+    "velvet": ("polyhaven", "velour_velvet", "1k"),     # channel-tufted bed / headboards
+    "linen": ("polyhaven", "rough_linen", "1k"),        # curtains, bedding
+    "walnut": ("polyhaven", "black_walnut_veneer_01", "2k"),  # wardrobes, panels
 }
 MODELS = {
     "potted_plant_02": "1k",      # counter plant
@@ -37,6 +48,19 @@ MODELS = {
     "ceramic_vase_02": "1k",
     "food_apple_01": "1k",        # fruit bowl
     "wooden_cutting_board": "1k",
+    # Phase 2
+    "pachira_aquatica_01": "1k",  # tall indoor plants
+    "potted_plant_01": "1k",      # floor plants (balcony, corners)
+    "brass_vase_01": "1k",        # gold decor
+    "brass_vase_02": "1k",
+    "ceramic_vase_03": "1k",
+    "ceramic_vase_04": "1k",
+    "anthurium_botany_01": "1k",  # small plants on shelves
+    "calathea_orbifolia_01": "1k",
+    "fern_02": "1k",
+    "brass_candleholders": "1k",
+    "gaming_console": "1k",
+    "shrub_01": "1k",             # balcony planter
 }
 # Standard names the build looks for in assets/textures/<id>/
 MAPS = ("color", "roughness", "normal", "displacement")
@@ -88,6 +112,9 @@ def fetch_polyhaven_model(asset: str, res: str) -> None:
         print(f"  have model {asset}")
         return
     files = json.loads(get(f"https://api.polyhaven.com/files/{asset}"))
+    if "gltf" not in files or res not in files["gltf"]:
+        print(f"  skip model {asset}: no {res} glTF on Poly Haven")
+        return
     entry = files["gltf"][res]["gltf"]
     out.mkdir(parents=True, exist_ok=True)
     gltf.write_bytes(get(entry["url"]))

@@ -34,3 +34,8 @@ assets/models/
 
 # Phase renders: full-size copies live inside out/pairs/; tests are scratch
 out/renders/
+
+# Credentials (never commit)
+*Access Key*.csv
+*accessKeys*.csv
+*credentials*.csv

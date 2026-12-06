@@ -33,10 +33,18 @@ def setup_cycles(samples: int = 128, width: int = 1920, height: int = 1080,
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     prefs = bpy.context.preferences.addons["cycles"].preferences
-    prefs.compute_device_type = "METAL"
-    prefs.get_devices()
+    for kind in ("METAL", "OPTIX", "CUDA", "HIP"):       # Apple GPU here; NVIDIA on a cloud render box
+        try:
+            prefs.compute_device_type = kind
+        except TypeError:
+            continue
+        prefs.get_devices()
+        if any(d.type == kind for d in prefs.devices):
+            break
+    if not any(d.type == prefs.compute_device_type for d in prefs.devices):
+        prefs.compute_device_type = "NONE"                 # no GPU (cloud CPU box): render on the CPU
     for d in prefs.devices:
-        d.use = d.type == "METAL"
+        d.use = d.type == prefs.compute_device_type
     scene.cycles.device = "GPU" if any(d.use for d in prefs.devices) else "CPU"
     scene.cycles.samples = samples
     scene.cycles.use_denoising = denoise

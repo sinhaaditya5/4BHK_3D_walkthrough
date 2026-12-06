@@ -23,6 +23,14 @@ import common  # noqa: E402
 import dims  # noqa: E402
 
 
+def _device_name(scene):
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    if scene.cycles.device == "CPU":
+        import os
+        return f"CPU {os.cpu_count()} threads"
+    return f"{prefs.compute_device_type} {', '.join(d.name for d in prefs.devices if d.use)}"
+
+
 def main():
     ap = argparse.ArgumentParser(prog="render.py")
     ap.add_argument("--room", required=True)
@@ -67,7 +75,8 @@ def main():
                 "max_samples": scene.cycles.samples, "noise_threshold": scene.cycles.adaptive_threshold,
                 "seconds": round(dt, 1), "resolution": [scene.render.resolution_x * scene.render.resolution_percentage // 100,
                                                         scene.render.resolution_y * scene.render.resolution_percentage // 100],
-                "note": v.get("note", "")}
+                "note": v.get("note", ""),
+                "device": _device_name(scene)}
         out.with_suffix(".json").write_text(json.dumps(meta, indent=2))
         print(f"TIME {n} {dt:.1f} s")
 
