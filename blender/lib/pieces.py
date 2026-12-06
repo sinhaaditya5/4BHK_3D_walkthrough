@@ -869,7 +869,7 @@ def wardrobe(name, coll, F: Frame, u0, u1, W, M, led_mat, travel, seed=1):
     t, fr, gap = W.panel, W.frame, W.gap
     n = max(1, round((u1 - u0) / W.door_width))
     dw = (u1 - u0) / n
-    car = MB().box(u0, -d + t, 0, u1, 0, top, M["interior"])               # back block (dark interior)
+    car = MB().box(u0, -t, 0, u1, 0, top, M["interior"])                   # back panel (dark interior)
     car.box(u0, -d, 0, u1, -d + t, pl, M["walnut"])                       # plinth front
     for k in range(n + 1):                                                 # side panels / dividers
         a = u0 + k * dw - (t / 2 if 0 < k < n else (0 if k == 0 else t))
@@ -880,6 +880,8 @@ def wardrobe(name, coll, F: Frame, u0, u1, W, M, led_mat, travel, seed=1):
     out = []
     for k in range(n):
         a, b = u0 + k * dw + t / 2, u0 + (k + 1) * dw - t / 2
+        ia = a + (t / 2 if k == 0 else 0)                                  # inner faces: the end panels are a full t
+        ib = b - (t / 2 if k == n - 1 else 0)
         MB().box(a + t, -d + t * 2, pl, a + t + lw, -d + t * 2 + lw, door_top - t, led_mat).box(
             b - t - lw, -d + t * 2, pl, b - t, -d + t * 2 + lw, door_top - t, led_mat).obj(f"{name}__unit_{k + 1}__led", coll, F)
         zr = W.rod
@@ -892,7 +894,7 @@ def wardrobe(name, coll, F: Frame, u0, u1, W, M, led_mat, travel, seed=1):
         zh = (W.drawer_top - pl) / nd
         for j in range(nd):
             z0 = pl + j * zh + gap
-            drawer(f"{name}__unit_{k + 1}__drawer_{j + 1}", coll, F, a + gap, b - gap, z0, z0 + zh - gap, -d + t * 3,
+            drawer(f"{name}__unit_{k + 1}__drawer_{j + 1}", coll, F, ia + gap, ib - gap, z0, z0 + zh - gap, -d + t * 3,
                    d - t * 4, t, M["walnut"], M["interior"], travel, pull=(M["gold"], (b - a) * 0.3, gap * 4, gap * 3))
         # doors: bronze glass in a dark frame; two per unit if wide
         nleaf = 2 if dw > W.door_width * 0.75 and W.pairs else 1
@@ -909,7 +911,7 @@ def wardrobe(name, coll, F: Frame, u0, u1, W, M, led_mat, travel, seed=1):
                 leaf.box(ua, -d - t, za, ub_, -d, zb, M["frame"])
             glazing(leaf)
             hu = la if hinge_left else lb
-            ob = leaf.obj(f"{name}__unit_{k + 1}__door_{j + 1}", coll, F, (hu, -d, pl))
+            ob = leaf.obj(f"{name}__unit_{k + 1}__door_{j + 1}", coll, F, (hu, -d - t, pl))   # pivot on the front face
             ob["hinge_axis"] = (0.0, 0.0, 1.0)
             ob["swing_sign"] = 1 if hinge_left else -1
             ob["max_swing_deg"] = W.swing_deg

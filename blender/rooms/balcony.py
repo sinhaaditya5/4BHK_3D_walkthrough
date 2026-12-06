@@ -1,6 +1,6 @@
 """Balcony / sitting area (Phase 2, room 10): deck floor and railing (shell and
 exterior), the planter as drawn (2'-8" x 2'-10" given; 2'-0" high assumed) with
-shrubs, two outdoor armchairs and a small table, potted plants. Styled to match
+ferns, two outdoor armchairs and a small table, potted plants. Styled to match
 the home. Sizes: [furniture.balcony]."""
 from __future__ import annotations
 
@@ -24,8 +24,10 @@ def build(D, coll, lights):
     t = K.planter_wall
     MB().box(x0, y0, 0, x1, y1, h, M["stone"]).obj("balcony__planter", coll, bevel=(t * 0.2, 1))
     MB().box(x0 + t, y0 + t, h - t, x1 - t, y1 - t, h + 0.002, M["soil"]).obj("balcony__soil", coll)
-    pc.place_model(ASSETS / "shrub_01" / "shrub_01.gltf", "balcony__shrub", coll, ((x0 + x1) / 2, (y0 + y1) / 2, h),
-                   h * 1.1)
+    # a fern in the planter, sized so its fronds stay inside the railing
+    # (the CC0 shrub_01 is a 4.4 m hedge row: at planter height it ran past the railing)
+    pc.place_model(ASSETS / "fern_02" / "fern_02.gltf", "balcony__planter_plant", coll,
+                   ((x0 + x1) / 2, (y0 + y1) / 2, h), h * 0.75, variant="_a")
     for k, (cx, cy, deg) in enumerate(K.chairs, 1):
         a = math.radians(deg)
         pc.armchair(f"balcony__chair_{k}", coll, Frame.on_wall(cx, cy, (math.cos(a), math.sin(a))), K.armchair, M)

@@ -442,7 +442,8 @@ def _shutters(D, o, coll):
         p = geo.box(f"DOOR_{o.id}__shutter_{k + 1}", *F.rect(pa, c0, dr.undercut, pa + pw, c0 + st, head - tr),
                     coll, mat, origin=(*org, 0))
         p["plan_id"] = o.id
-        p["slide_axis"] = (1.0, 0.0, 0.0) if o.wall.axis == "x" else (0.0, 1.0, 0.0)
+        sgn = -1.0 if k == n - 1 else 1.0          # each slides over its neighbour; the last one back over the one before
+        p["slide_axis"] = (sgn, 0.0, 0.0) if o.wall.axis == "x" else (0.0, sgn, 0.0)
         p["travel"] = pw
 
 

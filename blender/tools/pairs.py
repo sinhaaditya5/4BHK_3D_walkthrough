@@ -2,7 +2,8 @@
 
     .venv/bin/python blender/tools/pairs.py --room kitchen
 
-Writes out/pairs/<room>/<ref stem>.png for each rendered view, and
+Writes out/pairs/<room>/<ref stem>.png for each rendered view (rooms with no
+reference image get the captioned render alone), and
 out/pairs/<room>/_sheet.png with all pairs stacked for a one-look review.
 Captions come from the render's .json sidecar and blender/views.toml
 (`note`, and `differs`: what still differs from the reference and why).
@@ -53,6 +54,28 @@ def caption_lines(room, name, v, meta):
     if v.get("differs"):
         out.append(("differs: " + v["differs"], False))
     return out
+
+
+def make_single(render_path, lines, out_path):
+    """Rooms with no reference image: the render alone, with the same caption bar."""
+    ren = Image.open(render_path).convert("RGB")
+    W, H = ren.size
+    size = max(14, W // 110)
+    f_b, f_r = font(size + 2, True), font(size)
+    chars = max(40, int(W / (size * 0.52)))
+    wrapped = [(ln, bold) for text, bold in lines for ln in textwrap.wrap(text, chars)]
+    line_h = int(size * 1.45)
+    img = Image.new("RGB", (W, size * 2 + H + size + line_h * len(wrapped) + size), BG)
+    d = ImageDraw.Draw(img)
+    d.text((size // 2, size // 3), "RENDER (this model): no reference image for this space", font=f_b, fill=DIM)
+    img.paste(ren, (0, size * 2))
+    y = size * 2 + H + size
+    for ln, bold in wrapped:
+        d.text((size, y), ln, font=f_b if bold else f_r, fill=FG)
+        y += line_h
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_path, optimize=True)
+    return img
 
 
 def make_pair(ref_path, render_path, lines, out_path):
@@ -106,10 +129,13 @@ def main():
         if not ren.exists() or not meta_p.exists():
             print(f"  missing render for {stem}")
             continue
-        if not (ROOT / v["ref"]).exists():          # rooms with no reference image: renders only
-            continue
         meta = json.loads(meta_p.read_text())
-        img = make_pair(ROOT / v["ref"], ren, caption_lines(args.room, name, v, meta), odir / f"{stem}.png")
+        lines = caption_lines(args.room, name, v, meta)
+        if not (ROOT / v["ref"]).exists():          # rooms with no reference image: the captioned render only
+            lines[0] = (f"{args.room.upper()}  ·  view {stem} (no reference image)", True)
+            img = make_single(ren, lines, odir / f"{stem}.png")
+        else:
+            img = make_pair(ROOT / v["ref"], ren, lines, odir / f"{stem}.png")
         pairs.append(img)
         print(f"  wrote {(odir / f'{stem}.png').relative_to(ROOT)}  ({img.width}x{img.height})")
     if pairs:

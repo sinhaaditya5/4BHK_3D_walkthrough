@@ -4,7 +4,7 @@
     python3 blender/tools/cloud.py setup     --region us-east-2      # Blender 5.3 + CC0 assets on the box
     python3 blender/tools/cloud.py push      --region us-east-2      # code + TOML (no .git, no secrets, no outputs)
     python3 blender/tools/cloud.py run       --region us-east-2 -- ./blender/run.sh blender/render.py -- --room living
-    python3 blender/tools/cloud.py pull      --region us-east-2      # out/renders/ back to this machine
+    python3 blender/tools/cloud.py pull      --region us-east-2      # out/ (renders, top views, line renders) back here
     python3 blender/tools/cloud.py terminate --region us-east-2
     python3 blender/tools/cloud.py status    --region us-east-2
 
@@ -160,8 +160,9 @@ def run(a):
 
 def pull(a):
     ip = need(a)
-    (ROOT / "out" / "renders").mkdir(parents=True, exist_ok=True)
-    rsync(a.region, f"{USER}@{ip}:{REMOTE}/out/renders/", f"{ROOT}/out/renders/")
+    (ROOT / "out").mkdir(parents=True, exist_ok=True)
+    # renders, top views, drawing line renders (everything under out/ but the .blend files)
+    rsync(a.region, f"{USER}@{ip}:{REMOTE}/out/", f"{ROOT}/out/", excludes=("blend/", ".DS_Store"))
 
 
 def terminate(a):

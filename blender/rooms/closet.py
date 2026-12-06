@@ -25,7 +25,7 @@ def build(D, coll, lights):
     K = D.furniture("closet")
     li = D.lighting
     M = {k: materials.get(D, f) for k, f in {
-        "walnut": "walnut", "interior": "cabinet_interior", "gold": "gold", "glass": "glass_bronze", "frame": "frame_black",
+        "walnut": "walnut_dark", "interior": "cabinet_interior", "gold": "gold", "glass": "glass_bronze", "frame": "frame_black",
         "c1": "cloth_white", "c2": "cloth_beige", "c3": "cloth_grey", "c4": "cloth_black", "flute": "lacquer_cream",
         "mirror": "mirror", "marble": "marble_console", "black": "black_matte", "tan": "leather_tan", "cream": "leather_cream",
         "towel": "linen_white", "ceramic": "ceramic_white", "wax": "wax",

@@ -161,7 +161,7 @@ def _wardrobe(D, K, M, coll, F):
     dh, n = K.wardrobe_drawers
     t = K.wardrobe_panel_t
     gap = K.nightstand.gap
-    MB().box(0, -dp + t * 2, 0, L, 0, H, M["interior"]).box(0, -dp, 0, t, 0, H, M["white"]).box(L - t, -dp, 0, L, 0, H, M["white"]).box(
+    MB().box(t, -dp + t * 2, 0, L - t, 0, H, M["interior"]).box(0, -dp, 0, t, 0, H, M["white"]).box(L - t, -dp, 0, L, 0, H, M["white"]).box(
         0, -dp, H - t, L, 0, H, M["white"]).obj("kids__wardrobe_carcass", coll, F)
     dw = (L - t * 2) / n
     for k in range(n):
@@ -177,9 +177,10 @@ def _wardrobe(D, K, M, coll, F):
         v0, v1 = (-dp - t, -dp) if k == 0 else (-dp + t * 0.2, -dp + t * 1.2)
         leaf = pc.sliding_leaf(f"kids__wardrobe__slider_{k + 1}", coll, F, a, a + pw + (t if k == 0 else 0), z0, z1, v0, v1,
                                M["white"], 1 if k == 0 else -1, K.wardrobe_travel,
-                               extra=lambda mb, a=a, v0=v0, k=k: mb.box(a + pw * (0.85 if k == 0 else 0.1), v0 - t * 0.4, z0 + (z1 - z0) * 0.45,
+                               extra=lambda mb, a=a, v0=v0, k=k: mb.box(a + pw * (0.85 if k == 0 else 0.1), v0 - t * (0.4 if k == 0 else 0.15), z0 + (z1 - z0) * 0.45,
                                                                        a + pw * (0.85 if k == 0 else 0.1) + t * 0.5, v0,
                                                                        z0 + (z1 - z0) * 0.6, M["black"]))
+        # (the back-track door's pull is nearly flush so the front door slides past it)
         # painted face: the left half of the picture on one door, the right half on the other
         q = pc.image_quad(f"kids__wardrobe__slider_{k + 1}__art", coll, F, a + t * 0.2, a + pw - t * 0.2, z0 + t * 0.2, z1 - t * 0.2,
                           v0 - 0.0008, cm)
@@ -206,7 +207,9 @@ def _cloud_ceiling(D, K, M, coll, lights, x0, x1, y0, y1, room):
             # band width eases into the corners and waves along the side
             ease = math.sin(math.pi * t) ** 0.35
             w = C.band + C.wave * math.sin(t * math.pi * 2 * C.waves) * ease
-            px, py = ax + (bx - ax) * t + nx * w, ay + (by - ay) * t + ny * w
+            # start and end each side one band in from the corner, so the hole never touches a wall
+            ts = (C.band + (L - 2 * C.band) * t) / L
+            px, py = ax + (bx - ax) * ts + nx * w, ay + (by - ay) * ts + ny * w
             inner.append((px, py))
     bm = bmesh.new()
     outer_v = [bm.verts.new((x, y, zb)) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]

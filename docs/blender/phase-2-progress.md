@@ -2,13 +2,24 @@
 
 Updated as work goes. If the session stops, this file is the summary.
 
-**Paused 6 Dec 2026 ~17:40, near the usage limit. All EC2 instances are terminated (0 in us-east-1, us-east-2, us-west-2, ap-south-1).**
+**Resumed 6 Dec 2026 (evening): "continue and complete the phase 2".** Running now:
+- `us-east-2` c7a.4xlarge (16 vCPU, $0.82/h): framing test renders. Powers off by itself after 4 h.
+- `us-east-1` c7a.48xlarge (192 vCPU, ~$9.85/h): final renders, top views, elevation line renders. Powers off after 4 h.
+  The 192-vCPU CPU quota in us-east-1 was approved; GPU quota requests are still in review.
+If the session stops, terminate both: `blender/tools/cloud.py terminate --region us-east-2` and `--region us-east-1`.
 
-To resume:
-1. Review the 28 half-size test renders in `out/renders/<room>/test/` (master, closet, mtoilet, kids, ctoilet, guest, gtoilet), fix framing, and write each view's `note` and `differs`.
-2. Test the gaming room, the balcony and the five small spaces.
-3. Launch the four c7a.4xlarge boxes (owner's choice) and render the finals one room at a time, each room's views split across the boxes; re-render `kitchen/dining`.
-4. Make the pairs, commit each room, terminate the boxes. Then stop before Parts B–E for the owner.
+Done since the pause:
+- Test renders reviewed for every room. Fixed: kids' cloud ceiling holes (corner geometry), closet walnut (new
+  `walnut_dark`), the closet wardrobes' solid interior block (clothes, rods and drawers were buried in it), end-unit
+  drawers overlapping the end panels, wardrobe door pivots (front face), the last D12 shutter sliding into the wall,
+  the kids' back-track slider pull, the balcony "shrub" (a 4.4 m hedge asset: now a fern), cameras inside the
+  utility store and a closet door leaf, per-room exposure (measured against the references), daylight white balance
+  on the balcony and utility.
+- Part D `blender/tools/check_numbers.py`: 514 checks, 0 unexplained differences (entry ceiling explained: stair hall).
+- Part E `blender/tools/export_interactions.py` + `validate_interactions.py` + `data/interactions.schema.json`:
+  154 items, schema-valid; items that cannot open fully are listed with what stops them.
+- Part B `blender/tools/topview.py` + `topview_labels.py`; Part C `blender/tools/drawings_extract.py` + `drawings.py`
+  (96 A3 sheets): written and checked on the model; the renders run on the big box.
 
 ## Decisions (6 Dec 2026)
 

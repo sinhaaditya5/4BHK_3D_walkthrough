@@ -1858,6 +1858,13 @@ tint = [0.48, 0.32, 0.21]
 roughness = 0.35
 coat = 0.15
 
+[finishes.walnut_dark]
+texture = "walnut"
+size = "4'-0\""                          # ASSUMED
+tint = [0.30, 0.20, 0.13]                # ASSUMED (the closet references show a darker, browner walnut than the living room's)
+roughness = 0.35
+coat = 0.15
+
 [finishes.glass_bronze]
 glass = true
 color = [0.55, 0.42, 0.30]
@@ -1912,10 +1919,10 @@ roughness = 0.4
 [finishes.velvet_pink]
 texture = "velvet"
 color_map = false
-color = [0.62, 0.30, 0.26]
+color = [0.60, 0.22, 0.20]
 size = "8\""                             # ASSUMED
 roughness = 0.65
-sheen = 0.8
+sheen = 0.35
 
 [finishes.paint_blue]
 color = [0.32, 0.40, 0.52]
@@ -2086,6 +2093,11 @@ gap_tolerance = "⅛\""                    # closure checks fail above this
 crosscheck_tolerance = "½\""             # web/plan.js differences reported above this
 arch_segments = 32
 lip_thickness = "¾\""                    # cove lip and band board thickness
+
+[interactions]
+seated_eye_above_seat = "2'-3\""          # ASSUMED (seated eye height above the seat top, adult average)
+sweep_steps = 30                         # clearance test: poses checked from closed to fully open
+contact_tolerance = "⅛\""                # a moving part may touch its own carcass/frame by this much
 
 # -----------------------------------------------------------------------------
 # CHAINS: plan dimension strings, checked against the walls and rooms above.

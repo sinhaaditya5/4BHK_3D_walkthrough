@@ -6,7 +6,7 @@ Every number below is **not stated on the plan**: it was measured off the drawin
 you approved that overrides a label, or it is a furniture or detail size. Change a number in
 `dimensions.toml` and run the script again; the build reads only the TOML.
 
-**608 assumed numbers.**
+**611 assumed numbers.**
 
 | Section | Count |
 |---|---:|
@@ -18,9 +18,10 @@ you approved that overrides a label, or it is a furniture or detail size. Change
 | [room](#room) | 19 |
 | [roof](#roof) | 2 |
 | [furniture](#furniture) | 420 |
-| [finishes](#finishes) | 50 |
+| [finishes](#finishes) | 52 |
 | [lighting](#lighting) | 6 |
 | [exterior](#exterior) | 4 |
+| [interactions](#interactions) | 1 |
 
 ## levels
 
@@ -656,31 +657,39 @@ you approved that overrides a label, or it is a furniture or detail size. Change
 | 40 | finishes.rug_greige | `size` | `1'-6"` |  | 1833 |
 | 41 | finishes.wood_walnut | `size` | `3'-0"` |  | 1850 |
 | 42 | finishes.walnut | `size` | `4'-0"` |  | 1856 |
-| 43 | finishes.towel_cream | `size` | `6"` |  | 1904 |
-| 44 | finishes.velvet_pink | `size` | `8"` |  | 1916 |
-| 45 | finishes.fabric_grey | `size` | `8"` |  | 1933 |
-| 46 | finishes.knit_cream | `size` | `6"` |  | 1941 |
-| 47 | finishes.marble_rust_wall | `size` | `4'-0"` |  | 1947 |
-| 48 | finishes.acoustic | `size` | `1'-0"` |  | 1955 |
-| 49 | finishes.oak | `size` | `4'-0"` |  | 1961 |
-| 50 | finishes.navy_fabric | `size` | `8"` |  | 1973 |
+| 43 | finishes.walnut_dark | `size` | `4'-0"` |  | 1863 |
+| 44 | finishes.walnut_dark | `tint` | `0.3 x 0.2 x 0.13` | the closet references show a darker, browner walnut than the living room's | 1864 |
+| 45 | finishes.towel_cream | `size` | `6"` |  | 1911 |
+| 46 | finishes.velvet_pink | `size` | `8"` |  | 1923 |
+| 47 | finishes.fabric_grey | `size` | `8"` |  | 1940 |
+| 48 | finishes.knit_cream | `size` | `6"` |  | 1948 |
+| 49 | finishes.marble_rust_wall | `size` | `4'-0"` |  | 1954 |
+| 50 | finishes.acoustic | `size` | `1'-0"` |  | 1962 |
+| 51 | finishes.oak | `size` | `4'-0"` |  | 1968 |
+| 52 | finishes.navy_fabric | `size` | `8"` |  | 1980 |
 
 ## lighting
 
 | # | Where | Key | Value | Why | Line |
 |---:|---|---|---|---|---:|
-| 1 | lighting | `downlight_radius` | `1"` | soft source size | 2030 |
-| 2 | lighting | `portal_padding` | `1"` | portal larger than the glass | 2034 |
-| 3 | lighting | `cove_led_width` | `½"` | LED strip on top of the cove band | 2035 |
-| 4 | lighting | `downlight_spacing` | `4'-0"` | recessed in the cove band | 2036 |
-| 5 | lighting | `downlight_diameter` | `3½"` |  | 2037 |
-| 6 | lighting | `downlight_trim` | `¼"` | lens recess below the band | 2038 |
+| 1 | lighting | `downlight_radius` | `1"` | soft source size | 2037 |
+| 2 | lighting | `portal_padding` | `1"` | portal larger than the glass | 2041 |
+| 3 | lighting | `cove_led_width` | `½"` | LED strip on top of the cove band | 2042 |
+| 4 | lighting | `downlight_spacing` | `4'-0"` | recessed in the cove band | 2043 |
+| 5 | lighting | `downlight_diameter` | `3½"` |  | 2044 |
+| 6 | lighting | `downlight_trim` | `¼"` | lens recess below the band | 2045 |
 
 ## exterior
 
 | # | Where | Key | Value | Why | Line |
 |---:|---|---|---|---|---:|
-| 1 | exterior | `ground_size` | `600'-0"` | ground plane edge | 2058 |
-| 2 | exterior | `building_below_inset` | `4"` | floors below set in a little | 2059 |
-| 3 | exterior | `trees` | `8'-0" x -22'-0" x 38'-0" x 11'-0"; 24'-0" x -28'-0" x 42'-0" x 13'-0"; 40'-0" x -20'-0" x 36'-0" x 10'-0"; 58'-0" x -26'-0" x 40'-0" x 12'-0"; 76'-0" x -21'-0" x 37'-0" x 10'-0"; 98'-0" x 6'-0" x 41'-0" x 13'-0"; 96'-0" x 26'-0" x 36'-0" x 11'-0"; -20'-0" x 8'-0" x 39'-0" x 12'-0"; -22'-0" x 28'-0" x 35'-0" x 10'-0"; 30'-0" x 56'-0" x 40'-0" x 13'-0"; 60'-0" x 54'-0" x 38'-0" x 12'-0"; 14'-0" x -48'-0" x 44'-0" x 15'-0"; 50'-0" x -50'-0" x 42'-0" x 14'-0"; 86'-0" x -44'-0" x 40'-0" x 13'-0"` | generic tree masses: x, y, total height, canopy radius; canopy tops near floor level = treetop views | 2060 |
-| 4 | exterior | `trunk_radius` | `9"` |  | 2076 |
+| 1 | exterior | `ground_size` | `600'-0"` | ground plane edge | 2065 |
+| 2 | exterior | `building_below_inset` | `4"` | floors below set in a little | 2066 |
+| 3 | exterior | `trees` | `8'-0" x -22'-0" x 38'-0" x 11'-0"; 24'-0" x -28'-0" x 42'-0" x 13'-0"; 40'-0" x -20'-0" x 36'-0" x 10'-0"; 58'-0" x -26'-0" x 40'-0" x 12'-0"; 76'-0" x -21'-0" x 37'-0" x 10'-0"; 98'-0" x 6'-0" x 41'-0" x 13'-0"; 96'-0" x 26'-0" x 36'-0" x 11'-0"; -20'-0" x 8'-0" x 39'-0" x 12'-0"; -22'-0" x 28'-0" x 35'-0" x 10'-0"; 30'-0" x 56'-0" x 40'-0" x 13'-0"; 60'-0" x 54'-0" x 38'-0" x 12'-0"; 14'-0" x -48'-0" x 44'-0" x 15'-0"; 50'-0" x -50'-0" x 42'-0" x 14'-0"; 86'-0" x -44'-0" x 40'-0" x 13'-0"` | generic tree masses: x, y, total height, canopy radius; canopy tops near floor level = treetop views | 2067 |
+| 4 | exterior | `trunk_radius` | `9"` |  | 2083 |
+
+## interactions
+
+| # | Where | Key | Value | Why | Line |
+|---:|---|---|---|---|---:|
+| 1 | interactions | `seated_eye_above_seat` | `2'-3"` | seated eye height above the seat top, adult average | 2098 |

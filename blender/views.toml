@@ -75,7 +75,7 @@ heading_deg = 58
 lens_mm = 16
 shift_x = 0.0
 shift_y = 0.006
-exposure = 0.3
+exposure = -3.0
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
@@ -242,12 +242,12 @@ heading_deg = 180
 lens_mm = 17
 shift_x = 0.0
 shift_y = 0.04
-exposure = 0.0
+exposure = -0.71
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1036, 638]
-note = ""
-differs = ""
+note = "level camera at the north end by the W2 window, looking south down the 18'-8\" room at the bed wall; 17-18 mm takes in the 11'-4\" bed wall."
+differs = "the master's bed wall is 11'-4\" (the references' is about 16'), so the bed wall reads narrower and the room deeper; the armchairs and the window sit beside and behind the camera (W2 is on the west wall, near the north end, per the plan); the couple portrait is a landscape print (owner's request)."
 
 [view.master_warm-beige-luxury-bedroom-retreat-2]
 room = "master"
@@ -257,12 +257,12 @@ heading_deg = 180
 lens_mm = 18
 shift_x = 0.0
 shift_y = 0.04
-exposure = 0.0
+exposure = -0.71
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
-note = ""
-differs = ""
+note = "level camera at the north end by the W2 window, looking south down the 18'-8\" room at the bed wall; 17-18 mm takes in the 11'-4\" bed wall."
+differs = "the master's bed wall is 11'-4\" (the references' is about 16'), so the bed wall reads narrower and the room deeper; the armchairs and the window sit beside and behind the camera (W2 is on the west wall, near the north end, per the plan); the couple portrait is a landscape print (owner's request)."
 
 [view.master_warm-contemporary-luxury-bedroom-1]
 room = "master"
@@ -272,12 +272,12 @@ heading_deg = 180
 lens_mm = 18
 shift_x = 0.0
 shift_y = 0.04
-exposure = 0.0
+exposure = -0.71
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
-note = ""
-differs = ""
+note = "level camera at the north end by the W2 window, looking south down the 18'-8\" room at the bed wall; 17-18 mm takes in the 11'-4\" bed wall."
+differs = "the master's bed wall is 11'-4\" (the references' is about 16'), so the bed wall reads narrower and the room deeper; the armchairs and the window sit beside and behind the camera (W2 is on the west wall, near the north end, per the plan); the couple portrait is a landscape print (owner's request)."
 
 [view.master_warm-luxury-bedroom-retreat-3]
 room = "master"
@@ -287,12 +287,12 @@ heading_deg = 180
 lens_mm = 18
 shift_x = 0.0
 shift_y = 0.045
-exposure = 0.0
+exposure = -0.71
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
-note = ""
-differs = ""
+note = "level camera at the north end by the W2 window, looking south down the 18'-8\" room at the bed wall; 17-18 mm takes in the 11'-4\" bed wall."
+differs = "the master's bed wall is 11'-4\" (the references' is about 16'), so the bed wall reads narrower and the room deeper; the armchairs and the window sit beside and behind the camera (W2 is on the west wall, near the north end, per the plan); the couple portrait is a landscape print (owner's request)."
 
 # ----------------------------------------------------------------------------- closet (Phase 2)
 # The references look down the closet at the lit mirror between the fluted
@@ -308,12 +308,12 @@ heading_deg = 90
 lens_mm = 16
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
-white_balance_k = 3000
-white_balance_tint = -20
+exposure = -2.0
+white_balance_k = 2800
+white_balance_tint = -10
 resolution = [1044, 610]
-note = ""
-differs = ""
+note = "level camera in the strip by D2 and the toilet entrance, looking east at the back wall: lit mirror between fluted panels, open shelves each side, the island on the mirror's axis."
+differs = "the closet is 11'-5\" x 9'-2\": the island is 3'-1\" x 1'-7\" (approved, so D2 clears); beam B2 (7'-11\" underside) crosses the ceiling, as on the plan; the bronze glass reflects the lit mirror; the end wardrobe doors stand against the corner shelves (listed in data/interactions.json)."
 
 [view.closet_luxurious-symmetrical-walk-in-closet-1]
 room = "closet"
@@ -323,12 +323,12 @@ heading_deg = 90
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
-white_balance_k = 3000
-white_balance_tint = -20
+exposure = -2.0
+white_balance_k = 2800
+white_balance_tint = -10
 resolution = [1672, 941]
-note = ""
-differs = ""
+note = "level camera in the strip by D2 and the toilet entrance, looking east at the back wall: lit mirror between fluted panels, open shelves each side, the island on the mirror's axis."
+differs = "the closet is 11'-5\" x 9'-2\": the island is 3'-1\" x 1'-7\" (approved, so D2 clears); beam B2 (7'-11\" underside) crosses the ceiling, as on the plan; the bronze glass reflects the lit mirror; the end wardrobe doors stand against the corner shelves (listed in data/interactions.json)."
 
 [view.closet_luxurious-warm-toned-walk-in-closet-3]
 room = "closet"
@@ -338,27 +338,27 @@ heading_deg = 82
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
-white_balance_k = 3000
-white_balance_tint = -20
+exposure = -2.0
+white_balance_k = 2800
+white_balance_tint = -10
 resolution = [1672, 941]
-note = ""
-differs = ""
+note = "level camera in the strip by D2 and the toilet entrance, looking east at the back wall: lit mirror between fluted panels, open shelves each side, the island on the mirror's axis."
+differs = "the closet is 11'-5\" x 9'-2\": the island is 3'-1\" x 1'-7\" (approved, so D2 clears); beam B2 (7'-11\" underside) crosses the ceiling, as on the plan; the bronze glass reflects the lit mirror; the end wardrobe doors stand against the corner shelves (listed in data/interactions.json)."
 
 [view.closet_luxury-walnut-walk-in-closet-2]
 room = "closet"
 ref = "source/references/walk_in_closet/luxury-walnut-walk-in-closet-2.png"
-position = ["8'-6\"", "17'-5\"", "4'-6\""]
-heading_deg = 98
+position = ["4'-0\"", "17'-5\"", "4'-6\""]
+heading_deg = 80
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
-white_balance_k = 3000
-white_balance_tint = -20
+exposure = -2.0
+white_balance_k = 2800
+white_balance_tint = -10
 resolution = [1672, 941]
-note = ""
-differs = ""
+note = "level camera in the strip by D2 and the toilet entrance, looking east at the back wall: lit mirror between fluted panels, open shelves each side, the island on the mirror's axis."
+differs = "the closet is 11'-5\" x 9'-2\": the island is 3'-1\" x 1'-7\" (approved, so D2 clears); beam B2 (7'-11\" underside) crosses the ceiling, as on the plan; the bronze glass reflects the lit mirror; the end wardrobe doors stand against the corner shelves (listed in data/interactions.json)."
 
 # ----------------------------------------------------------------------------- toilets (Phase 2)
 # source/references/bathroom/ is used for all three toilets (docs/ASSUMPTIONS.md §F).
@@ -370,13 +370,13 @@ position = ["1'-1\"", "24'-6\"", "4'-9\""]
 heading_deg = 0
 lens_mm = 14
 shift_x = 0.0
-shift_y = 0.0
-exposure = 0.0
+shift_y = -0.070
+exposure = -0.38
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1038, 600]
 note = "the references look across at the long wall: shower on the left behind glass, WC under a lit niche, vanity on the right. Here that wall is the north partition; the camera stands by the south wall looking north."
-differs = ""
+differs = "the room is 6'-7\" wide: shower, WC and vanity stand in one line along the long wall; the vent V1 is high in the shower instead of a window; there is no door (beam overhead), as on the plan."
 
 [view.mtoilet_warm-beige-marble-luxury-bathroom-2]
 room = "mtoilet"
@@ -385,13 +385,13 @@ position = ["1'-1\"", "24'-6\"", "4'-9\""]
 heading_deg = 0
 lens_mm = 14
 shift_x = 0.0
-shift_y = 0.0
-exposure = 0.0
+shift_y = -0.070
+exposure = -0.38
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "the references look across at the long wall: shower on the left behind glass, WC under a lit niche, vanity on the right. Here that wall is the north partition; the camera stands by the south wall looking north."
-differs = ""
+differs = "the room is 6'-7\" wide: shower, WC and vanity stand in one line along the long wall; the vent V1 is high in the shower instead of a window; there is no door (beam overhead), as on the plan."
 
 [view.mtoilet_warm-beige-marble-spa-bathroom-1]
 room = "mtoilet"
@@ -400,13 +400,13 @@ position = ["1'-1\"", "24'-6\"", "4'-9\""]
 heading_deg = 0
 lens_mm = 14
 shift_x = 0.0
-shift_y = 0.0
-exposure = 0.0
+shift_y = -0.070
+exposure = -0.38
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 940]
 note = "the references look across at the long wall: shower on the left behind glass, WC under a lit niche, vanity on the right. Here that wall is the north partition; the camera stands by the south wall looking north."
-differs = ""
+differs = "the room is 6'-7\" wide: shower, WC and vanity stand in one line along the long wall; the vent V1 is high in the shower instead of a window; there is no door (beam overhead), as on the plan."
 
 [view.mtoilet_warm-modern-marble-bathroom-spa-3]
 room = "mtoilet"
@@ -415,13 +415,13 @@ position = ["1'-1\"", "24'-6\"", "4'-9\""]
 heading_deg = 0
 lens_mm = 14
 shift_x = 0.0
-shift_y = 0.0
-exposure = 0.0
+shift_y = -0.070
+exposure = -0.38
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "the references look across at the long wall: shower on the left behind glass, WC under a lit niche, vanity on the right. Here that wall is the north partition; the camera stands by the south wall looking north."
-differs = ""
+differs = "the room is 6'-7\" wide: shower, WC and vanity stand in one line along the long wall; the vent V1 is high in the shower instead of a window; there is no door (beam overhead), as on the plan."
 
 [view.ctoilet_bathroom]
 room = "ctoilet"
@@ -431,12 +431,12 @@ heading_deg = 270
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = -0.77
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1038, 600]
 note = "the room is 4' wide, so the camera stands in the D5 doorway and looks west down the room: WC and basin on the left wall, the alcove shower with the leaf tile ahead."
-differs = ""
+differs = "the common toilet is 4' wide: no glass screen (both doors swing in, as approved), so the shower is the alcove at the end; the camera looks down the room instead of across it."
 
 [view.ctoilet_warm-beige-marble-luxury-bathroom-2]
 room = "ctoilet"
@@ -446,12 +446,12 @@ heading_deg = 270
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = -0.77
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "the room is 4' wide, so the camera stands in the D5 doorway and looks west down the room: WC and basin on the left wall, the alcove shower with the leaf tile ahead."
-differs = ""
+differs = "the common toilet is 4' wide: no glass screen (both doors swing in, as approved), so the shower is the alcove at the end; the camera looks down the room instead of across it."
 
 [view.ctoilet_warm-beige-marble-spa-bathroom-1]
 room = "ctoilet"
@@ -461,12 +461,12 @@ heading_deg = 270
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = -0.77
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 940]
 note = "the room is 4' wide, so the camera stands in the D5 doorway and looks west down the room: WC and basin on the left wall, the alcove shower with the leaf tile ahead."
-differs = ""
+differs = "the common toilet is 4' wide: no glass screen (both doors swing in, as approved), so the shower is the alcove at the end; the camera looks down the room instead of across it."
 
 [view.ctoilet_warm-modern-marble-bathroom-spa-3]
 room = "ctoilet"
@@ -476,72 +476,72 @@ heading_deg = 270
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = -0.77
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "the room is 4' wide, so the camera stands in the D5 doorway and looks west down the room: WC and basin on the left wall, the alcove shower with the leaf tile ahead."
-differs = ""
+differs = "the common toilet is 4' wide: no glass screen (both doors swing in, as approved), so the shower is the alcove at the end; the camera looks down the room instead of across it."
 
 [view.gtoilet_bathroom]
 room = "gtoilet"
 ref = "source/references/bathroom/bathroom.png"
-position = ["57'-0\"", "22'-8\"", "4'-9\""]
-heading_deg = 270
+position = ["61'-6\"", "24'-9\"", "4'-9\""]
+heading_deg = 180
 lens_mm = 14
 shift_x = 0.0
-shift_y = 0.0
-exposure = 0.0
+shift_y = -0.03
+exposure = -1.29
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1038, 600]
-note = "the camera stands at the east partition (over the vanity) looking west at the WC wall: shower on the left behind glass, D10 on the right."
-differs = ""
+note = "from the D10 doorway (north) looking south down the 9'-7\" room: vanity and WC on the walls, the shower behind glass at the far end."
+differs = "the guest toilet is 9'-7\" x 4'-11\" (approved reading): the camera looks down its length, so the fixtures line the side walls rather than one back wall as in the references; the vent V3 is high on the west wall."
 
 [view.gtoilet_warm-beige-marble-luxury-bathroom-2]
 room = "gtoilet"
 ref = "source/references/bathroom/warm-beige-marble-luxury-bathroom-2.png"
-position = ["57'-0\"", "22'-8\"", "4'-9\""]
-heading_deg = 270
+position = ["61'-6\"", "24'-9\"", "4'-9\""]
+heading_deg = 180
 lens_mm = 14
 shift_x = 0.0
-shift_y = 0.0
-exposure = 0.0
+shift_y = -0.03
+exposure = -1.29
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
-note = "the camera stands at the east partition (over the vanity) looking west at the WC wall: shower on the left behind glass, D10 on the right."
-differs = ""
+note = "from the D10 doorway (north) looking south down the 9'-7\" room: vanity and WC on the walls, the shower behind glass at the far end."
+differs = "the guest toilet is 9'-7\" x 4'-11\" (approved reading): the camera looks down its length, so the fixtures line the side walls rather than one back wall as in the references; the vent V3 is high on the west wall."
 
 [view.gtoilet_warm-beige-marble-spa-bathroom-1]
 room = "gtoilet"
 ref = "source/references/bathroom/warm-beige-marble-spa-bathroom-1.png"
-position = ["57'-0\"", "22'-8\"", "4'-9\""]
-heading_deg = 270
+position = ["61'-6\"", "24'-9\"", "4'-9\""]
+heading_deg = 180
 lens_mm = 14
 shift_x = 0.0
-shift_y = 0.0
-exposure = 0.0
+shift_y = -0.03
+exposure = -1.29
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 940]
-note = "the camera stands at the east partition (over the vanity) looking west at the WC wall: shower on the left behind glass, D10 on the right."
-differs = ""
+note = "from the D10 doorway (north) looking south down the 9'-7\" room: vanity and WC on the walls, the shower behind glass at the far end."
+differs = "the guest toilet is 9'-7\" x 4'-11\" (approved reading): the camera looks down its length, so the fixtures line the side walls rather than one back wall as in the references; the vent V3 is high on the west wall."
 
 [view.gtoilet_warm-modern-marble-bathroom-spa-3]
 room = "gtoilet"
 ref = "source/references/bathroom/warm-modern-marble-bathroom-spa-3.png"
-position = ["57'-0\"", "22'-8\"", "4'-9\""]
-heading_deg = 270
+position = ["61'-6\"", "24'-9\"", "4'-9\""]
+heading_deg = 180
 lens_mm = 14
 shift_x = 0.0
-shift_y = 0.0
-exposure = 0.0
+shift_y = -0.03
+exposure = -1.29
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
-note = "the camera stands at the east partition (over the vanity) looking west at the WC wall: shower on the left behind glass, D10 on the right."
-differs = ""
+note = "from the D10 doorway (north) looking south down the 9'-7\" room: vanity and WC on the walls, the shower behind glass at the far end."
+differs = "the guest toilet is 9'-7\" x 4'-11\" (approved reading): the camera looks down its length, so the fixtures line the side walls rather than one back wall as in the references; the vent V3 is high on the west wall."
 
 # ----------------------------------------------------------------------------- kids (Phase 2)
 # The references face the bed wall: French window on the left wall, wardrobe on the right.
@@ -550,62 +550,62 @@ differs = ""
 [view.kids_kids-room]
 room = "kids"
 ref = "source/references/kids_room/kids-room.png"
-position = ["33'-0\"", "23'-7½\"", "4'-3\""]
+position = ["32'-4\"", "23'-7½\"", "3'-8\""]
 heading_deg = 0
-lens_mm = 16
+lens_mm = 14
 shift_x = 0.0
-shift_y = 0.0
-exposure = 0.0
+shift_y = 0.02
+exposure = 1.35
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1036, 642]
-note = "one-point view of the bed wall from the south wall (D4, D6 behind the camera)."
-differs = ""
+note = "one-point view of the bed wall from against the south wall, eye 3'-8\" (D4 and D6 behind the camera)."
+differs = "the kids' room is 10'-10\" deep: from the far wall the camera stands about 3'-10\" from the foot of the 6'-7\" bed, so the bed fills the lower frame (the reference room is about twice as deep); the French window is on the west wall (left), as in the references; planets are a printed dot pattern."
 
 [view.kids_pastel-space-themed-kids-bedroom-2]
 room = "kids"
 ref = "source/references/kids_room/pastel-space-themed-kids-bedroom-2.png"
-position = ["33'-0\"", "23'-7½\"", "4'-3\""]
-heading_deg = 0
+position = ["32'-6\"", "19'-3\"", "4'-6\""]
+heading_deg = 335
 lens_mm = 16
 shift_x = 0.0
-shift_y = 0.0
-exposure = 0.0
+shift_y = -0.03
+exposure = 2.0
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
-note = "one-point view of the bed wall from the south wall (D4, D6 behind the camera)."
-differs = ""
+note = "from the south-east corner looking north-west: the bed, the French window W3 and its curtains."
+differs = "the kids' room is 10'-10\" deep: from the far wall the camera stands about 3'-10\" from the foot of the 6'-7\" bed, so the bed fills the lower frame (the reference room is about twice as deep); the French window is on the west wall (left), as in the references; planets are a printed dot pattern."
 
 [view.kids_playful-pastel-space-themed-bedroom-1]
 room = "kids"
 ref = "source/references/kids_room/playful-pastel-space-themed-bedroom-1.png"
-position = ["33'-0\"", "23'-7½\"", "4'-3\""]
-heading_deg = 0
-lens_mm = 15
+position = ["32'-6\"", "29'-5\"", "4'-6\""]
+heading_deg = 28
+lens_mm = 16
 shift_x = 0.0
-shift_y = 0.0
-exposure = 0.0
+shift_y = -0.03
+exposure = 1.9
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
-note = "one-point view of the bed wall from the south wall (D4, D6 behind the camera)."
-differs = ""
+note = "from the south-west corner by the French window, looking north-east at the bed and the painted wardrobe."
+differs = "the kids' room is 10'-10\" deep: from the far wall the camera stands about 3'-10\" from the foot of the 6'-7\" bed, so the bed fills the lower frame (the reference room is about twice as deep); the French window is on the west wall (left), as in the references; planets are a printed dot pattern."
 
 [view.kids_warm-space-themed-kids-bedroom-3]
 room = "kids"
 ref = "source/references/kids_room/warm-space-themed-kids-bedroom-3.png"
-position = ["33'-0\"", "23'-7½\"", "4'-3\""]
+position = ["32'-4\"", "23'-7½\"", "5'-0\""]
 heading_deg = 0
-lens_mm = 16
+lens_mm = 15
 shift_x = 0.0
-shift_y = 0.0
-exposure = 0.0
+shift_y = -0.06
+exposure = 1.45
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1671, 941]
-note = "one-point view of the bed wall from the south wall (D4, D6 behind the camera)."
-differs = ""
+note = "one-point view of the bed wall from against the south wall, eye 5'-0\", looking slightly down."
+differs = "the kids' room is 10'-10\" deep: from the far wall the camera stands about 3'-10\" from the foot of the 6'-7\" bed, so the bed fills the lower frame (the reference room is about twice as deep); the French window is on the west wall (left), as in the references; planets are a printed dot pattern."
 
 # ----------------------------------------------------------------------------- guest (Phase 2)
 
@@ -617,12 +617,12 @@ heading_deg = 90
 lens_mm = 16
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = -2.8
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1032, 640]
 note = "from the bed looking at the TV wall (east): window wall on the left, the dressing table and D9 (the image's arched door) on the right."
-differs = ""
+differs = "the guest room is 12'-8\" x 15'-1\": the TV wall, wardrobe and dressing table follow the approved layout, so not every reference piece is in every frame; W1 is the plan's 8' window on the north wall."
 
 [view.guest_luxury-amber-bedroom-retreat-1]
 room = "guest"
@@ -632,12 +632,12 @@ heading_deg = 90
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = -2.8
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1671, 941]
 note = "from the bed looking at the TV wall (east)."
-differs = ""
+differs = "the guest room is 12'-8\" x 15'-1\": the TV wall, wardrobe and dressing table follow the approved layout, so not every reference piece is in every frame; W1 is the plan's 8' window on the north wall."
 
 [view.guest_warm-luxury-bedroom-retreat-3]
 room = "guest"
@@ -647,12 +647,12 @@ heading_deg = 270
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = -2.8
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "from the TV unit looking at the bed wall (west): dressing table on the left, window and armchairs on the right."
-differs = ""
+differs = "the guest room is 12'-8\" x 15'-1\": the TV wall, wardrobe and dressing table follow the approved layout, so not every reference piece is in every frame; W1 is the plan's 8' window on the north wall."
 
 [view.guest_warm-modern-luxury-bedroom-2]
 room = "guest"
@@ -662,12 +662,12 @@ heading_deg = 105
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = -2.8
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "diagonal from the window corner toward the TV wall, the bed on the right."
-differs = ""
+differs = "the guest room is 12'-8\" x 15'-1\": the TV wall, wardrobe and dressing table follow the approved layout, so not every reference piece is in every frame; W1 is the plan's 8' window on the north wall."
 
 # ----------------------------------------------------------------------------- gaming (Phase 2)
 # The references look along the room from the door: TV on the left wall. Here the camera stands inside D8
@@ -681,12 +681,12 @@ heading_deg = 0
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = -1.89
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1026, 594]
 note = "from just inside D8 looking north along the room."
-differs = ""
+differs = "the gaming room is 19'-1\" x 10'-7\" and is seen down its length from D8: TV on the long inner wall, desk and RGB setup by the balcony slider (approved layout); neon art instead of the superhero posters (owner's request)."
 
 [view.gaming_modern-gamer-lounge-with-warm-led-accents-1]
 room = "gaming"
@@ -696,12 +696,12 @@ heading_deg = 0
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = -1.89
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "from just inside D8 looking north along the room."
-differs = ""
+differs = "the gaming room is 19'-1\" x 10'-7\" and is seen down its length from D8: TV on the long inner wall, desk and RGB setup by the balcony slider (approved layout); neon art instead of the superhero posters (owner's request)."
 
 [view.gaming_modern-gaming-room-with-rgb-setup-3]
 room = "gaming"
@@ -711,12 +711,12 @@ heading_deg = 0
 lens_mm = 14
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = -1.89
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "from just inside D8 looking north along the room."
-differs = ""
+differs = "the gaming room is 19'-1\" x 10'-7\" and is seen down its length from D8: TV on the long inner wall, desk and RGB setup by the balcony slider (approved layout); neon art instead of the superhero posters (owner's request)."
 
 # ----------------------------------------------------------------------------- rooms with no references (Phase 2)
 # Two views each: eye height from the doorway, and from the opposite corner. No pairs, renders only;
@@ -730,27 +730,27 @@ heading_deg = 0
 lens_mm = 16
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
-white_balance_k = 3000
-white_balance_tint = -20
+exposure = -0.86
+white_balance_k = 5200
+white_balance_tint = 0
 resolution = [1672, 941]
 note = "from the D11 slider looking north to the railing and the planter."
-differs = ""
+differs = "no reference image; styled to match the home. The landscape beyond is the Phase 1 exterior (treetop level, the flat is on an upper floor)."
 
 [view.balcony_corner]
 room = "balcony"
 ref = "balcony_corner"
-position = ["77'-9\"", "11'-0\"", "5'-0\""]
-heading_deg = 215
+position = ["67'-6\"", "1'-6\"", "5'-0\""]
+heading_deg = 315
 lens_mm = 16
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
-white_balance_k = 3000
-white_balance_tint = -20
+exposure = -0.86
+white_balance_k = 5200
+white_balance_tint = 0
 resolution = [1672, 941]
-note = "from the far corner by the railing looking back at the slider."
-differs = ""
+note = "from the south-east corner by the gaming-room slider, looking north-west: the railing, the open west edge, the chairs and the planter."
+differs = "no reference image; styled to match the home. The landscape beyond is the Phase 1 exterior (treetop level, the flat is on an upper floor)."
 
 [view.corridor_doorway]
 room = "corridor"
@@ -760,12 +760,12 @@ heading_deg = 0
 lens_mm = 16
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = 1.1
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "from the arch A2 looking north along the corridor to D9."
-differs = ""
+differs = "no reference image; finishes match the home."
 
 [view.corridor_corner]
 room = "corridor"
@@ -775,12 +775,12 @@ heading_deg = 200
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = 1.1
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "from the far end looking back to the arch, the niche shutters on the right."
-differs = ""
+differs = "no reference image; finishes match the home."
 
 [view.niche_doorway]
 room = "niche"
@@ -790,12 +790,12 @@ heading_deg = 270
 lens_mm = 14
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = -1.28
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "just inside the shutters, looking west at the shelving."
-differs = ""
+differs = "no reference image: the storage niche behind the four D12 sliding shutters."
 
 [view.niche_corner]
 room = "niche"
@@ -805,12 +805,12 @@ heading_deg = 235
 lens_mm = 14
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = -1.28
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "from the north end of the niche, diagonally across the shelving."
-differs = ""
+differs = "no reference image: the storage niche behind the four D12 sliding shutters."
 
 [view.lobby_doorway]
 room = "lobby"
@@ -820,12 +820,12 @@ heading_deg = 270
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = 3.0
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "from the living room edge looking west: D1 left, D4 right, D5 ahead."
-differs = ""
+differs = "no reference image; finishes match the home."
 
 [view.lobby_corner]
 room = "lobby"
@@ -835,12 +835,12 @@ heading_deg = 110
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
+exposure = 3.0
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "from the far corner by D5 looking back toward the living room."
-differs = ""
+differs = "no reference image; finishes match the home."
 
 [view.utility_doorway]
 room = "utility"
@@ -850,27 +850,27 @@ heading_deg = 200
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
-white_balance_k = 3000
-white_balance_tint = -20
+exposure = 1.72
+white_balance_k = 3800
+white_balance_tint = 0
 resolution = [1672, 941]
 note = "from the kitchen opening O2 looking south across the utility."
-differs = ""
+differs = "no reference image: washer, sink under W4, tall store cabinet, drying rail."
 
 [view.utility_corner]
 room = "utility"
 ref = "utility_corner"
-position = ["1'-3\"", "7'-9\"", "5'-0\""]
-heading_deg = 40
+position = ["3'-4\"", "7'-10\"", "5'-0\""]
+heading_deg = 60
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.0
-exposure = 0.0
-white_balance_k = 3000
-white_balance_tint = -20
+exposure = 1.72
+white_balance_k = 3800
+white_balance_tint = 0
 resolution = [1672, 941]
-note = "from the south-west corner toward the window, sink and washer."
-differs = ""
+note = "from in front of the tall store cabinet, looking north-east at the sink under W4 and the washer."
+differs = "no reference image: washer, sink under W4, tall store cabinet, drying rail."
 
 [view.entry_doorway]
 room = "entry"
@@ -880,12 +880,12 @@ heading_deg = 270
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.04
-exposure = 0.0
+exposure = 3.0
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "from inside the main door D7 looking west at the dog-leg stair."
-differs = ""
+differs = "no reference image: the main door D7 and the dog-leg stair as drawn, granite treads; the stair ends at a closed door above D7 (approved)."
 
 [view.entry_corner]
 room = "entry"
@@ -895,9 +895,41 @@ heading_deg = 250
 lens_mm = 15
 shift_x = 0.0
 shift_y = 0.04
-exposure = 0.0
+exposure = 3.0
 white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "from the hall's north-east corner, diagonally up the stair."
-differs = ""
+differs = "no reference image: the main door D7 and the dog-leg stair as drawn, granite treads; the stair ends at a closed door above D7 (approved)."
+
+# =============================================================================
+# Part B: the whole floor from above, roof off (blender/tools/topview.py)
+# =============================================================================
+[topview]
+cut = "7'-6\""                           # walls and tall pieces are cut here, dark caps on the cut faces
+margin = "4'-0\""                        # paper around the building in the plan view
+ortho_width_px = 4000
+persp_resolution = [3200, 2000]
+persp_offset = ["-34'-0\"", "-46'-0\"", "58'-0\""]   # camera from the plan centre: south-east, high (dollhouse view)
+persp_lens_mm = 30
+max_samples = 384
+sun_elevation_deg = 42                   # soft afternoon light
+sun_azimuth_deg = 235                    # compass: from the south-west
+sun_angle_deg = 8                        # wide sun disc = soft shadows
+exposure = -1.8
+white_balance_k = 6500                  # the open-roof view is lit mostly by blue sky
+
+# =============================================================================
+# Part C: drawings measured from the model (blender/tools/drawings_extract.py + drawings.py)
+# =============================================================================
+[drawings]
+plan_cut = "4'-0\""                      # plan section height
+ceiling_items_above = "7'-0\""           # reflected ceiling plan: items whose lowest point is above this
+window_margin = "2'-0\""                 # neighbouring walls shown around the room in plan
+min_outline_area = 0.004                 # m2: smaller top-view outlines are left out (hooks, soap)
+elev_px_per_m = 250                      # elevation line render resolution
+elev_item_depth = "3'-0\""               # furniture within this distance of a wall is dimensioned on its elevation
+elev_item_min_top = "1'-0\""
+elev_item_min_width = "1'-0\""
+elev_max_items = 8
+clear_match = "½\""                       # a clear-size ray must agree with the room outline this closely (else: door/arch)
