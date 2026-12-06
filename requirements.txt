@@ -1,0 +1,5 @@
+# Python tools used outside Blender (image pairs, contact sheets, PDF drawings, checks)
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+pillow>=11
+reportlab>=4
+numpy>=2
