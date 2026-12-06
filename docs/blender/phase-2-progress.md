@@ -2,6 +2,14 @@
 
 Updated as work goes. If the session stops, this file is the summary.
 
+**Paused 6 Dec 2026 ~17:40, near the usage limit. All EC2 instances are terminated (0 in us-east-1, us-east-2, us-west-2, ap-south-1).**
+
+To resume:
+1. Review the 28 half-size test renders in `out/renders/<room>/test/` (master, closet, mtoilet, kids, ctoilet, guest, gtoilet), fix framing, and write each view's `note` and `differs`.
+2. Test the gaming room, the balcony and the five small spaces.
+3. Launch the four c7a.4xlarge boxes (owner's choice) and render the finals one room at a time, each room's views split across the boxes; re-render `kitchen/dining`.
+4. Make the pairs, commit each room, terminate the boxes. Then stop before Parts B–E for the owner.
+
 ## Decisions (6 Dec 2026)
 
 - **Gates (README decision 3):** "Run the rooms, then stop". All 11 rooms are built straight through, one at a time, with a commit after each.
