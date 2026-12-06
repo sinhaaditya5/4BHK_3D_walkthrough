@@ -1,0 +1,8 @@
+// Cloudflare deploy: serves site/ (the one-file walkthrough) as static assets.
+//   npx wrangler deploy
+{
+  "name": "4bhk-3d-walkthrough",
+  "account_id": "b5e4c5c8deb348127b6669c7c2603f07",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" }
+}

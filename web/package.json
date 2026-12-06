@@ -1,0 +1,7 @@
+{
+  "name": "4bhk-walkthrough-source",
+  "private": true,
+  "description": "Source for ../site/index.html (one self-contained 3D walkthrough). Run: npm install && npm run build",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "three": "0.170.0", "esbuild": "0.24.0" }
+}

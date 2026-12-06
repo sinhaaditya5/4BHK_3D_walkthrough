@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Dream House · Patna — 3D Walkthrough</title>
+<style>
+:root { --ink:#f6efe4; --mute:#cbbfae; --panel:rgba(24,21,18,.62); --line:rgba(255,240,220,.14); --accent:#e7c088; --accent2:#f3d9ae; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body { margin:0; height:100%; overflow:hidden; background:#16130f; color:var(--ink); font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+#c { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; outline:none; }
+.panel { background:var(--panel); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:12px; }
+button, select, input[type=date] { font:inherit; color:var(--ink); background:rgba(255,245,230,.08); border:1px solid var(--line); border-radius:9px; padding:7px 11px; cursor:pointer; white-space:nowrap; }
+button:hover, select:hover { background:rgba(255,245,230,.16); }
+button.on { background:var(--accent); color:#22180e; border-color:var(--accent); }
+select option { color:#222; }
+#fade { position:fixed; inset:0; background:#000; opacity:0; pointer-events:none; transition:opacity .45s; z-index:5; }
+#loading, #start { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:20; background:radial-gradient(ellipse at 50% 40%, #3a2f24 0%, #15110d 70%); }
+#start { background:rgba(15,12,9,.55); backdrop-filter:blur(3px); }
+.card { width:min(560px, 92vw); padding:28px 28px 22px; text-align:left; }
+.card h1 { margin:0 0 4px; font-size:26px; font-weight:650; letter-spacing:.2px; }
+.card .sub { color:var(--mute); margin-bottom:18px; }
+.bar { height:6px; background:rgba(255,255,255,.1); border-radius:4px; overflow:hidden; }
+.bar > div { height:100%; width:0; background:linear-gradient(90deg,#c99a5b,var(--accent2)); transition:width .2s; }
+#loadMsg { margin-top:10px; color:var(--mute); font-size:13px; }
+.keys { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:6px 0 18px; color:var(--ink); }
+.keys b { color:var(--accent2); font-weight:600; white-space:nowrap; }
+.row { display:flex; gap:10px; flex-wrap:wrap; }
+.big { padding:11px 18px; font-size:15px; font-weight:600; background:var(--accent); color:#22180e; border-color:var(--accent); }
+.big:hover { background:var(--accent2); }
+#hud { position:fixed; inset:0; pointer-events:none; z-index:10; }
+#hud > * { pointer-events:auto; }
+#roomPill { position:absolute; left:14px; top:14px; padding:9px 14px; display:flex; flex-direction:column; min-width:180px; }
+#roomName { font-size:16px; font-weight:650; }
+#roomSize { color:var(--accent2); font-size:13px; }
+#mmWrap { position:absolute; right:14px; top:14px; padding:6px; }
+#minimap { display:block; width:330px; height:150px; cursor:crosshair; border-radius:8px; }
+#mmWrap.big #minimap { width:min(760px, 70vw); height:calc(min(760px, 70vw) * 0.4545); }
+#mmBtn { position:absolute; right:10px; bottom:10px; padding:2px 7px; font-size:12px; }
+#crosshair { position:absolute; left:50%; top:50%; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; border:2px solid rgba(255,255,255,.85); display:none; pointer-events:none; }
+#hint { position:absolute; left:50%; top:calc(50% + 26px); transform:translateX(-50%); padding:6px 12px; font-size:13px; display:none; pointer-events:none; white-space:nowrap; }
+#toolbar { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); padding:7px; display:flex; gap:6px; align-items:center; flex-wrap:nowrap; max-width:calc(100vw - 20px); font-size:13px; }
+#toolbar button, #toolbar select, #toolbar input[type=date] { padding:6px 9px; }
+#date { width:128px; }
+#timeBox { display:flex; align-items:center; gap:7px; padding:0 4px; }
+#time { width:130px; accent-color:var(--accent); }
+#timeLabel { min-width:66px; color:var(--accent2); font-variant-numeric:tabular-nums; }
+#menuBtn { position:absolute; right:14px; bottom:14px; display:none; padding:10px 14px; font-size:18px; }
+#tourCap { position:absolute; left:50%; bottom:90px; transform:translateX(-50%); padding:14px 22px; text-align:center; display:none; min-width:280px; }
+#tourName { font-size:22px; font-weight:650; }
+#tourSize { color:var(--accent2); margin:2px 0 10px; }
+#tourProg { height:3px; background:rgba(255,255,255,.12); border-radius:2px; margin-bottom:10px; overflow:hidden; } #tourProg > div { height:100%; width:0; background:var(--accent); }
+#dollHint { position:absolute; left:50%; top:14px; transform:translateX(-50%); padding:8px 12px; display:none; align-items:center; gap:10px; }
+#labels { position:absolute; inset:0; pointer-events:none; }
+.lbl { position:absolute; transform:translate(-50%,-50%); padding:3px 8px; font-size:12px; font-weight:600; background:rgba(20,17,14,.72); border:1px solid var(--line); border-radius:7px; white-space:nowrap; pointer-events:auto; cursor:pointer; }
+.lbl small { display:block; color:var(--accent2); font-weight:500; font-size:11px; }
+#toast { position:absolute; left:14px; bottom:76px; padding:9px 13px; display:none; max-width:min(420px, 80vw); }
+#help { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(520px, 92vw); padding:20px 22px; display:none; max-height:86vh; overflow:auto; }
+#help h2 { margin:0 0 10px; font-size:18px; }
+#showUi { position:absolute; right:12px; bottom:12px; display:none; opacity:.55; }
+body.noui #hud > :not(#showUi) { display:none !important; }
+body.noui #showUi { display:block; }
+body.mobile #toolbar { display:none; left:auto; right:12px; bottom:64px; transform:none; flex-direction:column; align-items:stretch; width:min(320px, 92vw); }
+body.mobile #toolbar.open { display:flex; }
+body.mobile #timeBox { flex-wrap:wrap; }
+body.mobile #menuBtn { display:block; }
+body.mobile #btnLook { display:none; }
+body.mobile #minimap { width:188px; height:86px; }
+body.mobile #mmWrap.big #minimap { width:92vw; height:41.8vw; }
+body.mobile #roomPill { min-width:0; padding:7px 11px; max-width:calc(100vw - 222px); } body.mobile #roomName { font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } body.mobile #roomSize { font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+body.mobile #toolbar button, body.mobile #toolbar select { padding:9px 11px; }
+body.touring #toolbar, body.touring #menuBtn, body.touring #hint, body.doll #hint { display:none !important; }
+body.doll #crosshair, body.touring #crosshair { display:none !important; }
+
+/* ---------- client welcome ---------- */
+#start { background:linear-gradient(180deg, rgba(14,11,8,.25) 0%, rgba(14,11,8,.55) 55%, rgba(14,11,8,.88) 100%); backdrop-filter:none; align-items:flex-end; justify-content:flex-start; }
+.welcome { padding:0 7vw 9vh; max-width:760px; animation:rise .9s ease both; }
+@keyframes rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+.eyebrow { text-transform:uppercase; letter-spacing:.22em; font-size:11.5px; color:var(--accent2); font-weight:600; margin-bottom:8px; }
+.wtitle { margin:0; font-size:clamp(44px, 8vw, 86px); line-height:1; font-weight:300; letter-spacing:-.01em; font-family:"Didot","Bodoni 72","Playfair Display",Georgia,"Times New Roman",serif; }
+.wsub { margin:12px 0 26px; font-size:17px; color:#eadcc8; letter-spacing:.04em; }
+.wbtns { display:flex; gap:12px; flex-wrap:wrap; }
+.wbtn { display:inline-flex; align-items:center; gap:9px; padding:14px 22px; font-size:15.5px; font-weight:600; border-radius:999px; background:rgba(255,248,238,.12); border:1px solid rgba(255,240,220,.28); color:var(--ink); text-decoration:none; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); cursor:pointer; }
+.wbtn:hover { background:rgba(255,248,238,.22); }
+.wbtn.primary { background:var(--accent); color:#23180d; border-color:var(--accent); }
+.wbtn.primary:hover { background:var(--accent2); }
+.wbtn .ic, .wcontact .ic { font-size:13px; opacity:.9; }
+.whow { margin-top:18px; color:#cdbfad; font-size:13.5px; }
+.wcontact { margin-top:22px; background:none; border:none; padding:6px 0; color:var(--accent2); font-size:14.5px; font-weight:600; display:inline-flex; gap:8px; align-items:center; cursor:pointer; }
+.wcontact:hover { text-decoration:underline; background:none; }
+#contact { position:fixed; inset:0; z-index:40; display:none; align-items:center; justify-content:center; background:rgba(10,8,6,.55); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
+#contact.open { display:flex; }
+.cbox { position:relative; width:min(380px, 90vw); padding:26px 26px 24px; text-align:center; background:rgba(28,23,19,.92); }
+.cname { font-size:30px; font-weight:300; font-family:"Didot","Bodoni 72","Playfair Display",Georgia,serif; margin:2px 0 4px; }
+.cphone { display:block; color:var(--accent2); font-size:18px; font-weight:600; text-decoration:none; letter-spacing:.03em; margin-bottom:18px; }
+.cbtns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.cclose { position:absolute; right:10px; top:10px; padding:4px 9px; border-radius:999px; }
+.tbtns { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+.hidden { display:none !important; }
+#touchPad { position:absolute; left:50%; bottom:max(22px, env(safe-area-inset-bottom)); transform:translateX(-50%); display:none; gap:12px; align-items:center; }
+#touchPad button { user-select:none; -webkit-user-select:none; touch-action:none; -webkit-touch-callout:none; border-color:transparent; }
+#walkBtn { position:static; transform:none; display:block; padding:17px 28px; font-size:16px; font-weight:700; border-radius:40px; background:rgba(231,192,136,.9); color:#22180e; }
+#walkBtn.active, #backBtn.active { background:var(--accent2); color:#22180e; }
+#backBtn { width:52px; height:52px; border-radius:50%; font-size:16px; background:rgba(24,21,18,.62); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+body.mobile #touchPad { display:flex; left:calc(50% - 22px); }
+body.mobile #toolbar.open ~ #touchPad, body.touring #touchPad, body.doll #touchPad { display:none !important; }
+body.mobile #menuBtn { bottom:max(22px, env(safe-area-inset-bottom)); }
+body.mobile .welcome { padding:0 22px 7vh; }
+body.mobile .wsub { font-size:15px; margin-bottom:20px; }
+body.mobile .wbtns { flex-direction:column; align-items:stretch; }
+body.mobile .wbtn { justify-content:center; padding:15px 20px; font-size:16px; }
+body.mobile .whow { font-size:12.5px; }
+body.mobile .lbl { font-size:10.5px; padding:2px 6px; } body.mobile .lbl small { display:none; }
+body.mobile #tourCap { left:12px; right:12px; transform:none; min-width:0; bottom:max(22px, env(safe-area-inset-bottom)); padding:12px 14px; } body.mobile #tourName { font-size:19px; }
+body.mobile #dollHint { left:12px; right:12px; transform:none; top:118px; justify-content:space-between; font-size:12.5px; }
+body.mobile #toast { left:12px; right:12px; bottom:96px; max-width:none; text-align:center; }
+#loading .eyebrow { margin-bottom:6px; }
+#err { position:fixed; left:12px; right:12px; top:12px; z-index:50; padding:12px; background:#5b1d17; color:#fff; border-radius:10px; display:none; font-size:13px; }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0"></canvas>
+<div id="fade"></div>
+<div id="err"></div>
+
+<div id="loading"><div class="card panel">
+  <div class="eyebrow">Interactive 3D walkthrough</div>
+  <h1>Dream House</h1>
+  <div class="sub">Patna · preparing your walkthrough…</div>
+  <div class="bar"><div id="loadBar"></div></div>
+  <div id="loadMsg">Starting…</div>
+</div></div>
+
+<div id="start" style="display:none">
+  <div class="welcome">
+    <div class="eyebrow">Interactive 3D walkthrough</div>
+    <h1 class="wtitle">Dream House</h1>
+    <div class="wsub">Patna &nbsp;·&nbsp; 4 BHK residence</div>
+    <div class="wbtns">
+      <button class="wbtn primary" id="btnStartTour"><span class="ic">▶</span>Start tour</button>
+      <button class="wbtn" id="btnEnter"><span class="ic">◉</span>Walk freely</button>
+      <button class="wbtn" id="btnStartDoll"><span class="ic">⌂</span>Dollhouse</button>
+    </div>
+    <div class="whow" id="keysDesktop">Drag to look around &nbsp;·&nbsp; W A S D to walk &nbsp;·&nbsp; click doors, drawers &amp; wardrobes to open them</div>
+    <div class="whow" id="keysMobile" style="display:none">Drag to look around &nbsp;·&nbsp; hold ▲ to walk &nbsp;·&nbsp; tap doors &amp; drawers to open them</div>
+    <button class="wcontact" id="btnContactW"><span class="ic">✆</span>Contact Aditya &nbsp;·&nbsp; 92415 51201</button>
+  </div>
+</div>
+
+<div id="contact"><div class="cbox panel">
+  <div class="eyebrow">Get in touch</div>
+  <div class="cname">Aditya</div>
+  <a class="cphone" href="tel:+919241551201">+91 92415 51201</a>
+  <div class="cbtns">
+    <a class="wbtn primary" href="tel:+919241551201"><span class="ic">✆</span>Call</a>
+    <a class="wbtn" href="https://wa.me/919241551201?text=Hi%20Aditya%2C%20I%20saw%20the%20Dream%20House%20walkthrough." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <button id="contactClose" class="cclose" aria-label="Close">✕</button>
+</div></div>
+
+<div id="hud" style="display:none">
+  <div id="roomPill" class="panel"><span id="roomName">—</span><span id="roomSize"></span></div>
+  <div id="mmWrap" class="panel"><canvas id="minimap"></canvas><button id="mmBtn" title="Bigger / smaller map">⤢</button></div>
+  <div id="crosshair"></div>
+  <div id="hint" class="panel"></div>
+  <div id="toolbar" class="panel">
+    <select id="jump" title="Jump to room (reference view)"><option value="">Jump to room…</option></select>
+    <button id="btnTour" title="Guided tour of every room">▶ Tour</button>
+    <button id="btnDoll" title="Top-down dollhouse view, roof off">⌂ Dollhouse</button>
+    <div id="timeBox"><span title="Real sun position for Patna">☀</span><input id="time" type="range" min="5" max="22" step="0.05"><span id="timeLabel">12:00</span><button id="btnNow" title="Current time in Patna">Now</button><input id="date" type="date" title="Date"></div>
+    <button id="btnLamps" title="Lamps: auto turn on at dusk">💡 Auto</button>
+    <button id="btnLook" title="Lock the mouse for game-style looking (Esc to exit)">🖱 Look</button>
+    <button id="btnHide" title="Hide the interface for screenshots (H)">Hide UI</button>
+    <button id="btnContact" title="Contact Aditya">✆ Contact</button>
+    <button id="btnHelp">?</button>
+  </div>
+  <div id="touchPad"><button id="backBtn" aria-label="Walk back">▼</button><button id="walkBtn">▲ Hold to walk</button></div>
+  <button id="menuBtn" class="panel">☰</button>
+  <div id="tourCap" class="panel"><div id="tourName"></div><div id="tourSize"></div><div id="tourProg"><div></div></div><div class="tbtns"><button id="tourStop">Stop tour</button><button id="tourContact" class="hidden">✆ Contact Aditya</button></div></div>
+  <div id="dollHint" class="panel"><span id="dollText">Drag to rotate · scroll / pinch to zoom · click a room to walk in</span><button id="dollExit">Walk</button></div>
+  <div id="labels"></div>
+  <div id="toast" class="panel"></div>
+  <div id="help" class="panel">
+    <h2>How to use</h2>
+    <div class="keys">
+      <b>W A S D / arrows</b><span>walk · Shift = faster · Q / E turn</span>
+      <b>Drag</b><span>look around · or 🖱 Mouse-look (Esc to leave)</span>
+      <b>Click / tap</b><span>doors, drawers, wardrobes, shutters, sliding door</span>
+      <b>Minimap</b><span>click to teleport · ⤢ to enlarge · the cone shows where you look</span>
+      <b>Jump to room</b><span>opens each room from the same angle as its reference image</span>
+      <b>Tour</b><span>visits every room with its size, ends in the dollhouse</span>
+      <b>☀ slider</b><span>real sun for Patna on the chosen date; lamps switch on at dusk</span>
+      <b>H</b><span>hide / show the interface (for screenshots)</span>
+      <b>✆ Contact</b><span>Aditya · +91 92415 51201</span>
+    </div>
+    <div style="color:var(--mute);font-size:12.5px">Dream House, Patna · every room is drawn to scale from the floor plan · north is to the right on the map.</div>
+    <div class="row" style="margin-top:12px"><button id="helpClose">Close</button></div>
+  </div>
+  <button id="showUi" class="panel">Show UI</button>
+</div>
+<script>
+/*__BUNDLE__*/
+</script>
+</body>
+</html>

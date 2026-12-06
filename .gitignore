@@ -1,0 +1,29 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node (web/ build deps)
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Blender
+*.blend1
+*.blend@
+blender/.user/
+
+# Heavy or regenerable outputs (keep small previews like out/test.png and out/pairs/)
+out/blend/
+out/**/frames/
+out/**/draft_frames/
+out/**/*.exr
+out/bake/cache/
+
+# Cloudflare / local servers
+.wrangler/
+*.pem
