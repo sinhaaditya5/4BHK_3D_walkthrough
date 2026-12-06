@@ -14,11 +14,18 @@ You never need to open the Blender window, but you can open any `.blend` in `out
 | Video | ffmpeg 9 (Homebrew) |
 | Smoke test | `./blender/run.sh blender/scripts/test_cube.py` → `out/test.png`. The first ever run takes about 3 minutes because macOS compiles the GPU shaders once; after that it takes **5 seconds**. |
 
-## How to run a script
+## How to run it
 
 ```
-./blender/run.sh blender/scripts/test_cube.py            # from the repo root
-./blender/run.sh blender/build.py -- --room kitchen      # args after -- go to the script
+.venv/bin/python assets/fetch.py                       # once: CC0 textures and props (git-ignored)
+.venv/bin/python blender/tools/check_dims.py           # closure checks + cross-check with web/plan.js
+.venv/bin/python blender/tools/list_assumed.py         # -> docs/assumed_dimensions.md
+.venv/bin/python blender/tools/test_no_literals.py     # build.py / shell.py hold no sizes
+./blender/run.sh blender/build.py -- --rooms kitchen   # shell + kitchen -> out/blend/house.blend
+./blender/run.sh blender/render.py -- --room kitchen --test    # framing tests (half size, seconds)
+./blender/run.sh blender/render.py -- --room kitchen           # full Cycles renders (skips existing; --force)
+.venv/bin/python blender/tools/match_camera.py         # camera solver report (--write VIEW to store)
+.venv/bin/python blender/tools/pairs.py --room kitchen # reference | render side-by-sides -> out/pairs/
 ```
 
 `run.sh` starts Blender with `--background --factory-startup`, so your personal Blender settings never affect a build.
@@ -27,15 +34,24 @@ Each script sets up its own GPU and render settings through `blender/lib/common.
 ## Layout
 
 ```
+dimensions.toml          every measurement (repo root); the only source of numbers
 blender/
-  run.sh           headless runner
-  lib/common.py    paths, units (FT, INCH), Cycles-on-Metal setup, render_to()
-  scripts/         one-off scripts (test_cube.py)
-  rooms/           one furniture script per room          (Phase 1+)
-  build.py         walls, floors, ceilings, doors, windows (Phase 1)
-  tools/           pairs, checks, drawings, export helpers (Phase 1+)
-dimensions.toml    every measurement (repo root)          (Phase 1)
-out/               everything generated: renders, pairs, PDFs, film, exports
+  run.sh                 headless runner
+  build.py               shell (walls, floors, ceilings, beam, coves, doors, windows, outside) + room scripts
+  render.py              renders the views of a room
+  views.toml             one level camera per reference image
+  rooms/kitchen.py       kitchen furniture, decor and lights
+  lib/dims.py            loads dimensions.toml, ft-in -> metres (no bpy: the tools use it too)
+  lib/shell.py           the shell builder (no dimension literals)
+  lib/geo.py             mesh helpers (bmesh)
+  lib/materials.py       finishes -> Principled materials, CC0 textures at real scale
+  lib/furniture.py       cabinets, drawers, glass cabinets, table, chairs, pendants, downlights
+  lib/exterior.py        roof overhang, floors below, ground, trees, balcony railing, sky + sun
+  lib/sun.py             Patna sun position
+  lib/camera.py          level cameras from views.toml, render settings
+  tools/                 check_dims, list_assumed, test_no_literals, match_camera, pairs
+assets/                  fetch.py + LICENSES.md (textures/ and models/ are git-ignored)
+out/                     blend/ (ignored), renders/, pairs/
 ```
 
 ## The plan

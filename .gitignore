@@ -27,3 +27,10 @@ out/bake/cache/
 # Cloudflare / local servers
 .wrangler/
 *.pem
+
+# CC0 assets: fetched by assets/fetch.py (licences in assets/LICENSES.md)
+assets/textures/
+assets/models/
+
+# Phase renders: full-size copies live inside out/pairs/; tests are scratch
+out/renders/

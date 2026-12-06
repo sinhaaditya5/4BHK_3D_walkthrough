@@ -1,0 +1,160 @@
+# =============================================================================
+# views.toml: one camera per reference image (VIEW_<room>_<ref stem>)
+# =============================================================================
+# Cameras are LEVEL: pitch 90° (looking horizontal) and roll 0. Framing up or
+# down is done only with lens shift, so vertical edges stay vertical.
+#
+#   position     camera position [x, y, z] in ft-in (frame of dimensions.toml)
+#   heading_deg  compass bearing of the view: 0 = North (+X), 90 = East (-Y),
+#                180 = South, 270 = West (+Y)
+#   lens_mm      focal length on a 36 mm wide sensor
+#   shift_x/y    Blender lens shift, in units of the frame width. A horizon at
+#                row r (from the top) of a W x H frame needs shift_y = (r - H/2) / W.
+#   exposure     EV for this view; white_balance_k / white_balance_tint = the
+#                white point (lower K = cooler correction; 3000 K with tint -20
+#                matches the references' mean colour, warm cream, not orange)
+#   note/differs caption text: how the camera was chosen / what still differs and why
+#   points       optional [[u, v, x, y, z], ...]: reference pixel <-> model point
+#                for blender/tools/match_camera.py (least squares, pitch/roll fixed)
+#   solve        optional: which of x, y, z, heading_deg, lens_mm, shift_y the
+#                solver may change (default all)
+#
+# The reference images are AI concept renders of larger L-kitchens with an
+# island; this kitchen is 12'-2" x 17'-1" with a straight counter. The cameras
+# match viewpoint, composition, materials and mood, never the size. Notes say
+# where a camera had to differ and why.
+# =============================================================================
+
+[render]
+noise_threshold = 0.01
+max_samples = 1024
+min_samples = 32
+clamp_indirect = 10.0
+light_tree = true
+denoise = true
+view_transform = "AgX"
+look = "AgX - Medium High Contrast"
+test_scale = 50                          # % size for framing tests
+test_max_samples = 96
+
+[view.kitchen_kitchen]
+room = "kitchen"
+ref = "source/references/kitchen_and_dining/kitchen.png"
+position = ["14'-2\"", "15'-9\"", "3'-10\""]
+heading_deg = 62
+lens_mm = 19
+shift_x = 0.0
+shift_y = 0.0
+exposure = 0.1
+white_balance_k = 3000
+white_balance_tint = -20
+resolution = [1034, 654]
+note = "reference horizon at row 330 (counter 2'-10\" at 380) -> eye 3'-10\", shift 0. Arch on the left as in the image; the L-run and island do not exist here, so the camera stands at the south-west of the room looking north-east at the counter and the tall glass unit."
+differs = "no island or bar stools (approved layout: straight counter + 6-seat table, so the table fills the foreground); the image's L-run and side-wall window do not exist here: our 4' window is over the sink. The tall glass unit stands at the run's north end, seen edge-on from here. Outside: generic placeholder trees; at 4:30 PM the sun is behind the building (west), so the east window sees shaded trees and a bluer sky than the images."
+
+[view.kitchen_dining]
+room = "kitchen"
+ref = "source/references/kitchen_and_dining/dining.png"
+position = ["39'-0\"", "2'-9\"", "4'-6\""]
+heading_deg = 228
+lens_mm = 18
+shift_x = 0.0
+shift_y = 0.0
+exposure = 0.9
+white_balance_k = 3000
+white_balance_tint = -20
+resolution = [1034, 644]
+note = "shot from the living room toward the dining through the 9'-8\" arch, as the image is. The living room is EMPTY until Phase 2 (decision 2); re-rendered then."
+differs = "living room empty until Phase 2 (sofa, rug, art, fans, chandelier come then); the image's panelled wall is the living room's south wall here, with the arch on its right. Outside: generic placeholder trees; at 4:30 PM the sun is behind the building (west), so the east window sees shaded trees and a bluer sky than the images."
+
+[view.kitchen_warm-contemporary-kitchen-and-dining-retreat-3]
+room = "kitchen"
+ref = "source/references/kitchen_and_dining/warm-contemporary-kitchen-and-dining-retreat-3.png"
+position = ["13'-4\"", "16'-10\"", "3'-9\""]
+heading_deg = 58
+lens_mm = 16
+shift_x = 0.0
+shift_y = 0.006
+exposure = 0.3
+white_balance_k = 3000
+white_balance_tint = -20
+resolution = [1672, 941]
+note = "horizon at row 480 -> shift 0.006, eye 3'-9\". Wide three-quarter view from the room's south-west corner: tall glass unit and arch on the left, run on the right, pendants and table in front."
+differs = "no island or bar stools (approved layout); the image's balcony door is our 4' window over the sink; the room is 12'-6½\" wide, so the run is shorter and the table stands in front of it. Outside: generic placeholder trees; at 4:30 PM the sun is behind the building (west), so the east window sees shaded trees and a bluer sky than the images."
+
+[view.kitchen_warm-modern-kitchen-and-dining-interior-2]
+room = "kitchen"
+ref = "source/references/kitchen_and_dining/warm-modern-kitchen-and-dining-interior-2.png"
+position = ["13'-6\"", "17'-3\"", "4'-6\""]
+heading_deg = 66
+lens_mm = 17
+shift_x = 0.0
+shift_y = -0.018
+exposure = 0.15
+white_balance_k = 3000
+white_balance_tint = -20
+resolution = [1672, 941]
+note = "horizon at row 440 -> shift -0.018; higher eye (4'-6\") looking at the table from above as in the image. The image's door on the left wall is our arch to the living room."
+differs = "no island (approved layout); the image's door on the left wall is our arch to the living room; no balcony door: one 4' window. Outside: generic placeholder trees; at 4:30 PM the sun is behind the building (west), so the east window sees shaded trees and a bluer sky than the images."
+
+[view.kitchen_warm-modern-kitchen-and-dining-interior-3]
+room = "kitchen"
+ref = "source/references/kitchen_and_dining/warm-modern-kitchen-and-dining-interior-3.png"
+position = ["14'-6\"", "17'-3\"", "4'-3\""]
+heading_deg = 74
+lens_mm = 17
+shift_x = 0.0
+shift_y = 0.0
+exposure = 0.0
+white_balance_k = 3000
+white_balance_tint = -20
+resolution = [1672, 941]
+note = "horizon at row 470 -> shift 0, eye 4'-3\". More frontal than interior-2; the arch on the left stands in for the image's door."
+differs = "no island (approved layout); the image's door is our arch; the balcony and city view are our 4' east window. Outside: generic placeholder trees; at 4:30 PM the sun is behind the building (west), so the east window sees shaded trees and a bluer sky than the images."
+
+[view.kitchen_warm-modern-kitchen-and-dining-retreat-1]
+room = "kitchen"
+ref = "source/references/kitchen_and_dining/warm-modern-kitchen-and-dining-retreat-1.png"
+position = ["16'-3⅛\"", "17'-3\"", "4'-0\""]
+heading_deg = 90.0
+lens_mm = 22.1
+shift_x = 0.0
+shift_y = -0.0125
+exposure = 0.0
+white_balance_k = 3000
+white_balance_tint = -20
+resolution = [1672, 941]
+note = "one-point view of the run; horizon at row 470 -> shift 0, eye 4'-0\". Camera against the master-bedroom wall (the image's room is deeper), centred on the counter."
+differs = "no island (approved layout); the room is 17'-1\" deep, so the camera is about 5' from the nearest pendant and the globes look larger than in the image; window instead of a balcony door. Outside: generic placeholder trees; at 4:30 PM the sun is behind the building (west), so the east window sees shaded trees and a bluer sky than the images."
+# reference pixel -> model point (counter front ends, wall-cabinet bottom ends, loft top)
+solve = ["x", "lens_mm", "shift_y"]
+points = [
+  [365, 527, "23'-1\"", "2'-9\"", "2'-10\""],
+  [1075, 528, "12'-11\"", "2'-9\"", "2'-10\""],
+  [365, 409, "23'-1\"", "1'-11\"", "4'-8\""],
+  [1058, 410, "12'-11\"", "1'-11\"", "4'-8\""],
+]
+# (the image's upper cabinets stop well below its ceiling; ours run to the false
+#  ceiling, so their top is not a valid match point and is left out)
+
+[view.kitchen_warm-modern-kitchen-and-dining-space-2]
+room = "kitchen"
+ref = "source/references/kitchen_and_dining/warm-modern-kitchen-and-dining-space-2.png"
+position = ["16'-5⅛\"", "17'-3\"", "3'-9\""]
+heading_deg = 97.0
+lens_mm = 20.2
+shift_x = 0.0
+shift_y = -0.0158
+exposure = 0.0
+white_balance_k = 3000
+white_balance_tint = -20
+resolution = [1672, 941]
+note = "near-frontal view from the left (north) side, as in the image; horizon at row 480 -> shift 0.006, eye 3'-9\"."
+differs = "no island (approved layout); pendants close to the camera for the same reason as retreat-1; window instead of a balcony door; no art wall (the south wall has the utility opening). Outside: generic placeholder trees; at 4:30 PM the sun is behind the building (west), so the east window sees shaded trees and a bluer sky than the images."
+solve = ["x", "lens_mm", "shift_y"]
+points = [
+  [270, 505, "23'-1\"", "2'-9\"", "2'-10\""],
+  [940, 508, "12'-11\"", "2'-9\"", "2'-10\""],
+  [270, 384, "23'-1\"", "1'-11\"", "4'-8\""],
+  [938, 386, "12'-11\"", "1'-11\"", "4'-8\""],
+]

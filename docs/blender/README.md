@@ -1,6 +1,6 @@
 # Blender house: plan in 4 phases
 
-**Status: plan only. No phase runs until the owner says "execute phase N".**
+**Status: Phase 1 executed (6 Dec 2026): the kitchen is waiting for the owner's approval. Phases 2–4 run only when the owner says "execute phase N".**
 
 Each phase file is an enhanced prompt. When the owner asks for a phase, it is executed exactly as written there.
 
@@ -77,6 +77,8 @@ web2/                              Phase 4 browser app source → site/house.htm
 ```
 
 ## Decisions to confirm before executing (defaults in bold)
+
+Confirmed by the owner on 6 Dec 2026, at the start of Phase 1: decisions 1, 2 and 7 as their defaults (approved kitchen layout, `dining.png` rendered now and again in Phase 2, CC0 assets). Decisions 3–6 are confirmed when their phase starts.
 
 1. **Kitchen layout vs the references.** All kitchen images show an L-kitchen with an island and bar stools.
    The approved layout is the **straight counter as drawn + a 6-seat table, with no island**.

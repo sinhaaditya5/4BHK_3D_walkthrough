@@ -1,0 +1,1475 @@
+# =============================================================================
+# dimensions.toml: every measurement of the 4 BHK flat (Dream House, Patna)
+# =============================================================================
+# The ONE source of numbers for the Blender build. Scripts read this file and
+# never hard-code a size (blender/tools/test_no_literals.py checks build.py and
+# blender/lib/shell.py).
+#
+# Lengths are written the way the plan writes them: "12'-2\"", "4½\"", "11\"".
+# blender/lib/dims.py turns them into metres (1 ft = 0.3048 m).
+#
+# Any number the plan does NOT state carries "# ASSUMED (<why>)". That includes
+# numbers measured off the drawing, readings the owner approved that override a
+# label, and every furniture size. blender/tools/list_assumed.py collects them
+# into docs/assumed_dimensions.md, so the list and this file always agree.
+#
+# Frame (docs/blender/README.md):
+#   origin = outer BOTTOM-LEFT corner of the building on the plan, at floor level
+#   +X = plan right = NORTH,  +Y = plan up = WEST,  +Z = up
+#   so plan bottom = East and plan left = South.
+# Walls are boxes: `start`/`end` are the two ends of the wall's CENTRE LINE and
+# `thickness` is centred on it. Each coordinate's comment shows the chain of
+# plan dimensions it comes from. The chains themselves are checked by
+# blender/tools/check_dims.py (see [[chain]] at the end).
+# =============================================================================
+
+[meta]
+units = "ft-in"
+plan_file = "source/floor_plan.png"
+plan_size_px = [2974, 1430]
+plan_scale_px_per_ft = 32.9              # 78'-4" spans 2576 px on the plan
+origin = "outer bottom-left corner of the building (plan), finished floor level"
+axes = "+X = plan right = North, +Y = plan up = West, +Z = up"
+notes = ["source/notes.md", "docs/ASSUMPTIONS.md"]
+city = "Patna, Bihar, India"
+latitude = 25.594                        # given (source/notes.md)
+longitude = 85.138                       # given
+utc_offset_hours = 5.5                   # IST
+north = "+X (plan right, balcony railing side)"
+
+# -----------------------------------------------------------------------------
+[levels]
+ceiling = "10'-0\""                      # given (notes.md)
+door_head = "7'-0\""                     # given (notes.md): every door and door opening
+window_sill = "3'-0\""                   # ASSUMED (approved default)
+window_head = "7'-0\""                   # ASSUMED (approved default)
+kitchen_window_sill = "3'-6\""           # ASSUMED (approved default, clears the 2'-10" counter)
+vent_sill = "6'-0\""                     # ASSUMED (approved default, toilet vents)
+vent_head = "7'-6\""                     # ASSUMED (approved default: 6'-0" sill + 1'-6" vent)
+french_sill = "0\""                      # ASSUMED (approved: kids' French window, floor to 7')
+slab = "5\""                             # ASSUMED (not on the plan; sets the stair rise)
+beam_depth = "25\""                      # ASSUMED (approved reading of the "25\" drop" label as a 25" beam)
+beam_width = "11\""                      # given ("11\"" label under the beam)
+beam_underside = "7'-11\""               # ASSUMED (= 10'-0" ceiling - 25" beam; approved)
+arch_kitchen_spring = "7'-3\""           # ASSUMED (approved: elliptical arch springs at 7'-3")
+arch_kitchen_top = "9'-3\""              # ASSUMED (approved: arch top at 9'-3")
+arch_corridor_spring = "6'-11\""         # ASSUMED (approved: semicircular arch springs at 6'-11")
+arch_corridor_top = "9'-3\""             # ASSUMED (approved: arch top at 9'-3")
+skirting_height = "4\""                  # ASSUMED (typical marble skirting)
+skirting_thickness = "½\""               # ASSUMED (typical)
+ground_below_floor = "34'-0\""           # ASSUMED (approved: upper floor, ground about 34' below)
+balcony_railing_height = "3'-6\""        # ASSUMED (typical guard height)
+juliet_railing_height = "3'-6\""         # ASSUMED (typical guard height)
+
+# -----------------------------------------------------------------------------
+[walls]
+outer = "9\""                            # ASSUMED (measured off the drawing ≈ 9")
+inner = "9\""                            # ASSUMED (measured off the drawing ≈ 9")
+partition = "4½\""                       # ASSUMED (closet, guest-toilet, D5 partitions measured ≈ 4½")
+special = "11\""                         # ASSUMED (master/kitchen wall: needed so 11'-4" + 17'-1" + wall = 29'-4")
+column = "11\""                          # given ("11\"" label; column C1 at the toilet entrance)
+
+# -----------------------------------------------------------------------------
+# WALLS. Rectangles from centre line +/- thickness/2. Faces in comments.
+# -----------------------------------------------------------------------------
+
+# ---------- exterior ----------
+[[wall]]
+id = "S"                                 # plan left = South outer wall
+start = ["4½\"", "0\""]                  # x = 9" wall / 2; y = outer east face
+end = ["4½\"", "30'-10\""]               # y = 9" + 29'-4" + 9" (outer west face)
+thickness = "9\""
+class = "outer"
+rooms = ["utility", "closet", "mtoilet", "outside"]
+
+[[wall]]
+id = "W_master"                          # plan top, over master toilet + master bedroom (West)
+start = ["9\"", "30'-5½\""]              # x = 9" S wall; y = 9" + 29'-4" + 4½" (centre of 9")
+end = ["26'-5½\"", "30'-5½\""]           # x = 9" + 6'-8" + 4½" + 18'-8"
+thickness = "9\""
+class = "outer"
+rooms = ["mtoilet", "master", "outside"]
+
+[[wall]]
+id = "alcove_S"                          # master right wall / common-toilet alcove left wall
+start = ["26'-10\"", "17'-10\""]         # x = 26'-5½" + 4½"; y = 9" + 17'-1" kitchen
+end = ["26'-10\"", "32'-6\""]            # y = 31'-9" (8'-5" toilet top) + 9"
+thickness = "9\""
+class = "outer"
+rooms = ["master", "lobby", "ctoilet", "outside"]
+
+[[wall]]
+id = "alcove_W"                          # top of the common-toilet alcove (projects 1'-8" west)
+start = ["27'-2½\"", "32'-1½\""]         # x = 26'-5½" + 9"; y = 31'-9" + 4½"
+end = ["31'-2½\"", "32'-1½\""]           # x = 27'-2½" + 4' toilet
+thickness = "9\""
+class = "outer"
+rooms = ["ctoilet", "outside"]
+
+[[wall]]
+id = "kids_S"                            # kids' left wall (lobby + common toilet side)
+start = ["31'-7\"", "16'-8\""]           # x = 31'-2½" + 4½"; y = 9" + 15'-11" living
+end = ["31'-7\"", "32'-6\""]             # y = alcove outer face
+thickness = "9\""
+class = "inner"
+rooms = ["lobby", "ctoilet", "kids", "living"]
+
+[[wall]]
+id = "kids_W"                            # kids' top wall (West)
+start = ["31'-11½\"", "30'-5½\""]        # x = 31'-2½" + 9"
+end = ["42'-9½\"", "30'-5½\""]           # x = 31'-11½" + 10'-10"
+thickness = "9\""
+class = "outer"
+rooms = ["kids", "outside"]
+
+[[wall]]
+id = "kids_N"                            # kids' right wall / stair-hall left wall
+start = ["43'-2\"", "16'-8\""]           # x = 42'-9½" + 4½"
+end = ["43'-2\"", "30'-10\""]
+thickness = "9\""
+class = "inner"
+rooms = ["kids", "entry", "living"]
+
+[[wall]]
+id = "stair_W"                           # stair-hall top wall (single line on the plan)
+start = ["43'-6½\"", "30'-7¾\""]         # x = 42'-9½" + 9"; y = 30'-5½" + 2¼"
+end = ["51'-8\"", "30'-7¾\""]            # x = 43'-6½" + 8'-1½" stair hall
+thickness = "4½\""
+class = "partition"
+rooms = ["entry", "outside"]
+
+[[wall]]
+id = "stair_N"                           # stair-hall right wall
+start = ["52'-0½\"", "16'-10\""]         # x = 51'-8" + 4½"; y = 12'-1" + 4'-9" corridor
+end = ["52'-0½\"", "30'-10\""]
+thickness = "9\""
+class = "inner"
+rooms = ["entry", "niche", "gtoilet", "corridor", "outside"]
+
+[[wall]]
+id = "guest_W"                           # top wall of the guest block (West)
+start = ["52'-5\"", "27'-6½\""]          # x = 51'-8" + 9"; y = 27'-2" + 4½"
+end = ["76'-2\"", "27'-6½\""]            # x = 52'-5" + 9'-7" + 9" + 12'-8" + 9"
+thickness = "9\""
+class = "outer"
+rooms = ["gtoilet", "guest", "outside"]
+
+[[wall]]
+id = "guest_N"                           # guest bedroom's north (outer) wall
+start = ["75'-9½\"", "12'-1\""]          # x = 75'-5" + 4½"; y = 9" + 10'-7" + 9"
+end = ["75'-9½\"", "27'-2\""]            # y = 12'-1" + 15'-1" guest
+thickness = "9\""
+class = "outer"
+rooms = ["guest", "outside"]
+
+[[wall]]
+id = "guest_E"                           # guest / gaming / balcony wall
+start = ["46'-11\"", "11'-8½\""]         # x = 46'-2" + 9"; y = 9" + 10'-7" + 4½"
+end = ["76'-2\"", "11'-8½\""]
+thickness = "9\""
+class = "inner"
+rooms = ["corridor", "guest", "gaming", "balcony"]
+
+[[wall]]
+id = "gaming_S"                          # gaming room's left wall
+start = ["46'-6½\"", "9\""]              # x = 46'-2" + 4½"
+end = ["46'-6½\"", "12'-1\""]
+thickness = "9\""
+class = "inner"
+rooms = ["living", "gaming"]
+
+[[wall]]
+id = "balcony_S"                         # gaming / balcony wall (glazed slider D11)
+start = ["66'-4½\"", "9\""]              # x = 46'-11" + 19'-1" gaming + 4½"
+end = ["66'-4½\"", "11'-4\""]            # y = 9" + 10'-7"
+thickness = "9\""
+class = "inner"
+rooms = ["gaming", "balcony"]
+
+[[wall]]
+id = "E"                                 # plan bottom = East outer wall, full length
+start = ["9\"", "4½\""]
+end = ["78'-4\"", "4½\""]                # overall 78'-4"
+thickness = "9\""
+class = "outer"
+rooms = ["utility", "kitchen", "living", "gaming", "balcony", "outside"]
+
+# ---------- interior ----------
+[[wall]]
+id = "mtoilet_N"                         # master toilet / master bedroom partition
+start = ["7'-7¼\"", "18'-9\""]           # x = 9" + 6'-8" + 2¼"; y = 17'-10" + 11"
+end = ["7'-7¼\"", "30'-1\""]             # y = 18'-9" + 11'-4"
+thickness = "4½\""
+class = "partition"
+rooms = ["mtoilet", "master"]
+
+[[wall]]
+id = "mtoilet_E"                         # master toilet bottom partition (left of the entrance)
+start = ["9\"", "18'-6¾\""]              # y = 18'-9" - 2¼"
+end = ["3'-4\"", "18'-6¾\""]             # x = toilet entrance starts at 3'-4" (label 3'-4" + 3'-4" = 6'-8")
+thickness = "4½\""
+class = "partition"
+rooms = ["mtoilet", "closet"]
+
+[[wall]]
+id = "C1"                                # column at the toilet entrance, carries the beam
+start = ["6'-8\"", "18'-3½\""]           # x = label 6'-8" (outer face to beam); y = 17'-10" + 5½"
+end = ["7'-7\"", "18'-3½\""]             # x = 6'-8" + 11"
+thickness = "11\""
+class = "column"
+rooms = ["closet", "mtoilet"]
+
+[[wall]]
+id = "master_E"                          # master bottom wall (over closet and kitchen), 11"
+start = ["7'-7\"", "18'-3½\""]           # x = column face; y = 17'-10" + 5½"
+end = ["26'-5½\"", "18'-3½\""]
+thickness = "11\""
+class = "special"
+rooms = ["master", "closet", "kitchen", "living"]
+
+[[wall]]
+id = "closet_N"                          # walk-in closet / kitchen partition
+start = ["12'-4¼\"", "8'-7½\""]          # x = 9" + 11'-5" + 2¼"; y = 9" + 7'-6" + 4½"
+end = ["12'-4¼\"", "17'-10\""]
+thickness = "4½\""
+class = "partition"
+rooms = ["closet", "kitchen"]
+
+[[wall]]
+id = "closet_E"                          # walk-in closet / utility partition
+start = ["9\"", "8'-5¼\""]               # y = 9" + 7'-6" utility + 2¼"
+end = ["12'-6½\"", "8'-5¼\""]            # x = 12'-2" + 4½"
+thickness = "4½\""
+class = "partition"
+rooms = ["closet", "utility", "kitchen"]
+
+[[wall]]
+id = "kitchen_S"                         # kitchen left stub with the utility opening
+start = ["12'-6½\"", "9\""]              # x = 9" + 11'-5" + 4½"
+end = ["12'-6½\"", "8'-3\""]             # y = 9" + 7'-6"
+thickness = "9\""
+class = "inner"
+rooms = ["utility", "kitchen"]
+
+[[wall]]
+id = "kitchen_N"                         # kitchen / living wall with the 9'-8" arch
+start = ["25'-5½\"", "9\""]              # x = 12'-11" + 12'-2" + 4½"
+end = ["25'-5½\"", "17'-10\""]           # y = 9" + 17'-1"
+thickness = "9\""
+class = "inner"
+rooms = ["kitchen", "living"]
+
+[[wall]]
+id = "ctoilet_E"                         # common-toilet door partition (D5)
+start = ["27'-2½\"", "23'-1¾\""]         # y = 17'-10" + 5'-1½" lobby + 2¼"
+end = ["31'-2½\"", "23'-1¾\""]           # x = 27'-2½" + 4'
+thickness = "4½\""
+class = "partition"
+rooms = ["lobby", "ctoilet"]
+
+[[wall]]
+id = "kids_E"                            # kids' bottom wall (living TV wall)
+start = ["31'-11½\"", "17'-0½\""]        # y = 16'-8" + 4½"
+end = ["42'-9½\"", "17'-0½\""]
+thickness = "9\""
+class = "inner"
+rooms = ["kids", "living"]
+
+[[wall]]
+id = "entry_E"                           # main-entry bottom wall with the MAIN DOOR D7
+start = ["43'-6½\"", "17'-2½\""]         # y = 16'-10" + 4½"
+end = ["51'-8\"", "17'-2½\""]
+thickness = "9\""
+class = "inner"
+rooms = ["entry", "living", "corridor"]
+
+[[wall]]
+id = "niche_E"                           # storage-niche front (8' sliding shutters)
+start = ["52'-5\"", "17'-2½\""]
+end = ["62'-0\"", "17'-2½\""]            # x = 52'-5" + 9'-7"
+thickness = "9\""
+class = "inner"
+rooms = ["niche", "corridor"]
+
+[[wall]]
+id = "guest_S"                           # guest bedroom's left wall (D9, D10)
+start = ["62'-4½\"", "12'-1\""]          # x = 62'-0" + 4½"
+end = ["62'-4½\"", "27'-2\""]
+thickness = "9\""
+class = "inner"
+rooms = ["corridor", "niche", "gtoilet", "guest"]
+
+[[wall]]
+id = "gtoilet_E"                         # guest toilet / storage niche partition
+start = ["52'-5\"", "22'-0¾\""]          # y = 17'-7" + 4'-3½" niche + 2¼"
+end = ["62'-0\"", "22'-0¾\""]
+thickness = "4½\""
+class = "partition"
+rooms = ["niche", "gtoilet"]
+
+[[wall]]
+id = "corridor_S"                        # "ARCH DESIGN": the arch frame between living and corridor
+start = ["46'-6½\"", "12'-1\""]          # x = 25'-10" + 20'-4" + 4½"
+end = ["46'-6½\"", "16'-10\""]           # y = 12'-1" + 4'-9"
+thickness = "9\""
+class = "inner"
+rooms = ["living", "corridor"]
+
+# -----------------------------------------------------------------------------
+# BEAMS: the "25\" drop" (approved reading: a 25"-deep, 11"-wide beam, underside 7'-11")
+# -----------------------------------------------------------------------------
+[[beam]]
+id = "B1"                                # over the master-toilet entrance (no door)
+start = ["3'-4\"", "18'-3½\""]           # x = label 3'-4" (toilet entrance starts)
+end = ["6'-8\"", "18'-3½\""]             # x = 3'-4" + 3'-4" entrance
+width = "11\""
+
+[[beam]]
+id = "B2"                                # through the walk-in closet
+start = ["7'-1½\"", "8'-7½\""]           # x = 6'-8" + 5½"
+end = ["7'-1½\"", "17'-10\""]
+width = "11\""
+
+[[beam]]
+id = "B3"                                # through the utility (label: 6'-8" + 11" + 4'-7" = 12'-2")
+start = ["7'-1½\"", "9\""]
+end = ["7'-1½\"", "8'-3\""]
+width = "11\""
+
+# -----------------------------------------------------------------------------
+# OPENINGS: offset is measured along the wall from its `start`, to the
+# opening's near edge. hinge = "start" | "end" (the jamb nearer the wall's
+# start or end). swings_into = the room the leaf opens into.
+# The master-toilet entrance (3'-4", no door) is a gap between mtoilet_E and C1,
+# under beam B1: it is not cut from a wall, so it has no entry here.
+# -----------------------------------------------------------------------------
+
+[[opening]]
+id = "D1"                                # lobby -> master bedroom
+wall = "alcove_S"
+offset = "1'-2\""                        # ASSUMED (position measured off the drawing)
+width = "3'-6\""                         # given
+sill = "0\""
+head = "7'-0\""                          # given
+kind = "door"
+finish = "door_room"
+hinge = "end"                            # given (notes.md: hinged at its top jamb)
+swings_into = "master"                   # given
+leaves = 1
+
+[[opening]]
+id = "D2"                                # master -> walk-in closet
+wall = "master_E"
+offset = "2½\""                          # ASSUMED (drawn at the master's inner corner)
+width = "3'-6\""                         # given
+sill = "0\""
+head = "7'-0\""
+kind = "door"
+finish = "door_room"
+hinge = "start"                          # given (hinged left)
+swings_into = "closet"                   # given
+leaves = 1
+
+[[opening]]
+id = "D4"                                # lobby -> kids' room
+wall = "kids_S"
+offset = "1'-4\""                        # ASSUMED (position measured off the drawing)
+width = "3'-4\""                         # given
+sill = "0\""
+head = "7'-0\""
+kind = "door"
+finish = "door_room"
+hinge = "start"                          # given (hinged at its bottom jamb)
+swings_into = "kids"                     # given
+leaves = 1
+
+[[opening]]
+id = "D5"                                # lobby -> common toilet
+wall = "ctoilet_E"
+offset = "6\""                           # ASSUMED (position measured off the drawing)
+width = "3'-0\""                         # ASSUMED (drawn but not dimensioned)
+sill = "0\""
+head = "7'-0\""
+kind = "door"
+finish = "door_bath"
+hinge = "end"                            # given (hinged right)
+swings_into = "ctoilet"                  # given
+leaves = 1
+
+[[opening]]
+id = "D6"                                # kids' room -> common toilet
+wall = "kids_S"
+offset = "10'-5\""                       # ASSUMED (drawn at the kids' top inner corner)
+width = "3'-0\""                         # given
+sill = "0\""
+head = "7'-0\""
+kind = "door"
+finish = "door_bath"
+hinge = "end"                            # given (hinged at its top jamb)
+swings_into = "ctoilet"                  # given
+leaves = 1
+
+[[opening]]
+id = "D7"                                # MAIN DOOR: main entry -> living (teak)
+wall = "entry_E"
+offset = "0\""                           # drawn against the kids'-room wall
+width = "3'-0\""                         # given
+sill = "0\""
+head = "7'-0\""
+kind = "door"
+finish = "door_main"
+hinge = "start"                          # ASSUMED (approved: hinged on the kids'-room side)
+swings_into = "living"                   # ASSUMED (approved)
+leaves = 1
+
+[[opening]]
+id = "D8"                                # corridor -> gaming room
+wall = "guest_E"
+offset = "0\""                           # drawn against the arch wall
+width = "3'-4\""                         # given
+sill = "0\""
+head = "7'-0\""
+kind = "door"
+finish = "door_room"
+hinge = "start"                          # given (hinged left)
+swings_into = "gaming"
+leaves = 1
+
+[[opening]]
+id = "D9"                                # corridor -> guest bedroom
+wall = "guest_S"
+offset = "1'-5\""                        # ASSUMED (position measured off the drawing)
+width = "3'-4\""                         # given
+sill = "0\""
+head = "7'-0\""
+kind = "door"
+finish = "door_room"
+hinge = "start"                          # given (hinged at its bottom jamb)
+swings_into = "guest"
+leaves = 1
+
+[[opening]]
+id = "D10"                               # guest bedroom -> guest toilet
+wall = "guest_S"
+offset = "12'-1\""                       # ASSUMED (drawn at the toilet's top inner corner)
+width = "3'-0\""                         # given
+sill = "0\""
+head = "7'-0\""
+kind = "door"
+finish = "door_bath"
+hinge = "end"                            # given (hinged at its top jamb)
+swings_into = "gtoilet"                  # given
+leaves = 1
+
+[[opening]]
+id = "D11"                               # gaming -> balcony, glazed 2-panel slider
+wall = "balcony_S"
+offset = "1'-1½\""                       # ASSUMED (measured, centred on the wall)
+width = "8'-4\""                         # ASSUMED (measured ≈ 8'-5")
+sill = "0\""
+head = "7'-0\""
+kind = "slider"
+finish = "frame_black"
+leaves = 2
+
+[[opening]]
+id = "D12"                               # corridor -> storage niche, 4 sliding shutters
+wall = "niche_E"
+offset = "7\""                           # ASSUMED (8' shutters centred: (9'-7" - 8') / 2 ≈ 7")
+width = "8'-0\""                         # given
+sill = "0\""
+head = "7'-0\""
+kind = "shutter"
+finish = "shutter"
+leaves = 4
+
+[[opening]]
+id = "O2"                                # utility -> kitchen, no door
+wall = "kitchen_S"
+offset = "4'-2\""                        # = 7'-6" utility - 3'-4" opening
+width = "3'-4\""                         # given
+sill = "0\""
+head = "7'-0\""                          # given (door height)
+kind = "opening"
+
+[[opening]]
+id = "A1"                                # kitchen -> living, elliptical arch
+wall = "kitchen_N"
+offset = "7'-5\""                        # = 17'-1" - 9'-8"
+width = "9'-8\""                         # given
+sill = "0\""
+spring = "7'-3\""                        # ASSUMED (approved)
+head = "9'-3\""                          # ASSUMED (approved)
+kind = "arch"
+shape = "elliptical"
+
+[[opening]]
+id = "A2"                                # living -> arch corridor, semicircular arch
+wall = "corridor_S"
+offset = "0\""
+width = "4'-9\""                         # ASSUMED (approved reading: corridor built 4'-9", label 4'-5")
+sill = "0\""
+spring = "6'-11\""                       # ASSUMED (approved)
+head = "9'-3\""                          # ASSUMED (approved)
+kind = "arch"
+shape = "semicircular"
+
+[[opening]]
+id = "W1"                                # guest bedroom window (drawn on the plan)
+wall = "guest_N"
+offset = "3'-6½\""                       # ASSUMED (centred on the 15'-1" wall)
+width = "8'-0\""                         # ASSUMED (measured ≈ 8'-1")
+sill = "3'-0\""                          # ASSUMED (approved default)
+head = "7'-0\""                          # ASSUMED (approved default)
+kind = "window"
+
+[[opening]]
+id = "W2"                                # master bedroom window
+wall = "W_master"
+offset = "17'-9\""                       # ASSUMED (added window, near the seating corner)
+width = "5'-0\""                         # ASSUMED (approved: 5' window)
+sill = "3'-0\""                          # ASSUMED
+head = "7'-0\""                          # ASSUMED
+kind = "window"
+
+[[opening]]
+id = "W3"                                # kids' French window with outside Juliet railing
+wall = "kids_W"
+offset = "1'-0½\""                       # ASSUMED (added window)
+width = "6'-0\""                         # ASSUMED (approved: 6' French window)
+sill = "0\""                             # ASSUMED (approved)
+head = "7'-0\""                          # ASSUMED (approved)
+kind = "french"
+
+[[opening]]
+id = "W4"                                # utility window (the blue 3'-4" box in the outer wall)
+wall = "E"
+offset = "2'-7\""                        # = 3'-4" (12'-2" - 8'-10" label) - 9" wall start
+width = "3'-4\""                         # given
+sill = "3'-0\""                          # ASSUMED (approved default)
+head = "7'-0\""                          # ASSUMED (approved default)
+kind = "window"
+
+[[opening]]
+id = "W5"                                # kitchen window over the sink
+wall = "E"
+offset = "17'-6\""                       # ASSUMED (added window: 18'-3" from the outer south face)
+width = "4'-0\""                         # ASSUMED (approved: 4' window)
+sill = "3'-6\""                          # ASSUMED (approved)
+head = "7'-0\""                          # ASSUMED (approved)
+kind = "window"
+
+[[opening]]
+id = "W6"                                # living window, centred behind the sofa
+wall = "E"
+offset = "33'-7½\""                      # ASSUMED (added window: 34'-4½" from the outer south face)
+width = "6'-0\""                         # ASSUMED (approved: 6' window)
+sill = "3'-0\""                          # ASSUMED
+head = "7'-0\""                          # ASSUMED
+kind = "window"
+
+[[opening]]
+id = "V1"                                # master toilet vent, inside the shower
+wall = "W_master"
+offset = "1'-9\""                        # ASSUMED (added vent)
+width = "2'-0\""                         # ASSUMED (approved 2' x 1'-6")
+sill = "6'-0\""                          # ASSUMED (approved)
+head = "7'-6\""                          # ASSUMED (approved)
+kind = "vent"
+
+[[opening]]
+id = "V2"                                # common toilet vent, west wall of the alcove
+wall = "alcove_W"
+offset = "1'-0\""                        # ASSUMED (added vent)
+width = "2'-0\""                         # ASSUMED
+sill = "6'-0\""                          # ASSUMED
+head = "7'-6\""                          # ASSUMED
+kind = "vent"
+
+[[opening]]
+id = "V3"                                # guest toilet vent, west wall
+wall = "guest_W"
+offset = "7\""                           # ASSUMED (added vent)
+width = "2'-0\""                         # ASSUMED
+sill = "6'-0\""                          # ASSUMED
+head = "7'-6\""                          # ASSUMED
+kind = "vent"
+
+# -----------------------------------------------------------------------------
+# Door, window and trim parts (all sizes ASSUMED: not on the plan)
+# -----------------------------------------------------------------------------
+[doors]
+jamb_thickness = "1¼\""                  # ASSUMED (frame lining in the reveal)
+jamb_depth_extra = "½\""                 # ASSUMED (lining stands proud of the plaster)
+architrave_width = "2½\""                # ASSUMED
+architrave_thickness = "¾\""             # ASSUMED
+leaf_thickness = "1⅜\""                  # ASSUMED (35 mm flush door)
+main_leaf_thickness = "2\""              # ASSUMED (teak main door)
+leaf_gap = "⅛\""                         # ASSUMED
+undercut = "½\""                         # ASSUMED
+handle_height = "3'-3\""                 # ASSUMED (lever centre above floor)
+handle_length = "5\""                    # ASSUMED
+handle_projection = "2½\""               # ASSUMED
+handle_diameter = "¾\""                  # ASSUMED
+rose_diameter = "2\""                    # ASSUMED
+rose_depth = "½\""                       # ASSUMED
+handle_inset = "2¾\""                    # ASSUMED (lever axis from the latch edge)
+threshold_projection = "½\""             # ASSUMED (marble threshold past each face)
+open_angle_deg = 0                       # render pose: 0 = closed (game opens them)
+max_swing_deg = 100                      # ASSUMED (door stop)
+shutter_thickness = "1\""                # ASSUMED (D12 shutters)
+shutter_track = "2\""                    # ASSUMED (D12 top/bottom track depth)
+
+[windows]
+frame_width = "2\""                      # ASSUMED (aluminium profile face width)
+frame_depth = "3\""                      # ASSUMED
+glass_thickness = "¼\""                  # ASSUMED (6 mm float glass, modelled solid)
+max_pane_width = "2'-10\""               # ASSUMED (panes split at most this wide)
+sill_board_thickness = "¾\""             # ASSUMED (marble sill board inside)
+sill_board_projection = "1½\""           # ASSUMED (past the inner face)
+sill_board_ear = "2\""                   # ASSUMED (each side past the opening)
+french_transom = "3'-2\""                # ASSUMED (French window glazing bar height)
+vent_louvres = 4                         # ASSUMED (frosted vent louvres)
+juliet_offset = "3\""                    # ASSUMED (railing out from the outer face)
+railing_bar = "¾\""                      # ASSUMED (square bar)
+railing_spacing = "4\""                  # ASSUMED (baluster spacing, under the 4" rule)
+slider_frame_width = "2½\""              # ASSUMED (D11 frame)
+slider_overlap = "2\""                   # ASSUMED (D11 panels overlap in the middle)
+
+# -----------------------------------------------------------------------------
+# ROOMS: polygon corners in [x, y] (inner wall faces); finishes refer to
+# [finishes]; cove = perimeter false ceiling with an LED cove.
+# -----------------------------------------------------------------------------
+[[room]]
+id = "entry"
+name = "Main Entry & Stair Hall"
+polygon = [["43'-6½\"", "17'-7\""], ["51'-8\"", "17'-7\""], ["51'-8\"", "30'-5½\""], ["43'-6½\"", "30'-5½\""]]
+# 8'-1½" wide: ASSUMED (measured ≈ 8'-3", trimmed so the 78'-4" overall closes)
+floor = "granite"
+wall = "paint_common"
+ceiling = "10'-0\""
+
+[[room]]
+id = "living"
+name = "Living Room"
+polygon = [["25'-10\"", "9\""], ["46'-2\"", "9\""], ["46'-2\"", "16'-10\""], ["43'-6½\"", "16'-10\""], ["43'-6½\"", "16'-8\""], ["31'-2½\"", "16'-8\""], ["31'-2½\"", "17'-10\""], ["25'-10\"", "17'-10\""]]
+# 20'-4" given; 15'-11" deep: ASSUMED (label 16'-2" does not close the 29'-4" overall)
+floor = "marble_floor"
+wall = "paint_warm"
+ceiling = "10'-0\""
+cove = { width = "2'-0\"", drop = "8\"", lip = "3\"" }   # ASSUMED (living references show a perimeter LED cove; 9'-4" underside clears the 9'-3" arches)
+
+[[room]]
+id = "lobby"
+name = "Lobby"
+polygon = [["27'-2½\"", "17'-10\""], ["31'-2½\"", "17'-10\""], ["31'-2½\"", "22'-11½\""], ["27'-2½\"", "22'-11½\""]]
+# 4' given; 5'-1½" long: ASSUMED (measured)
+floor = "marble_floor"
+wall = "paint_warm"
+ceiling = "10'-0\""
+
+[[room]]
+id = "kitchen"
+name = "Kitchen & Dining"
+polygon = [["12'-11\"", "9\""], ["25'-1\"", "9\""], ["25'-1\"", "17'-10\""], ["12'-6½\"", "17'-10\""], ["12'-6½\"", "8'-3\""], ["12'-11\"", "8'-3\""]]
+# 12'-2" x 17'-1" given (12'-6½" wide where the 4½" closet partition replaces the 9" stub)
+floor = "marble_floor"
+wall = "paint_warm"
+ceiling = "10'-0\""
+cove = { width = "2'-0\"", drop = "8\"", lip = "3\"" }   # ASSUMED (kitchen references show a perimeter LED cove; 9'-4" underside clears the 9'-3" arch)
+
+[[room]]
+id = "utility"
+name = "Utility Area"
+polygon = [["9\"", "9\""], ["12'-2\"", "9\""], ["12'-2\"", "8'-3\""], ["9\"", "8'-3\""]]
+# 11'-5" given; 7'-6" deep: ASSUMED (measured)
+floor = "util_tile"
+wall = "paint_utility"
+ceiling = "10'-0\""
+
+[[room]]
+id = "closet"
+name = "Walk-in Closet"
+polygon = [["9\"", "8'-7½\""], ["12'-2\"", "8'-7½\""], ["12'-2\"", "17'-10\""], ["6'-8\"", "17'-10\""], ["6'-8\"", "18'-4½\""], ["9\"", "18'-4½\""]]
+# 11'-5" given; 9'-9" deep: ASSUMED (measured)
+floor = "marble_floor"
+wall = "paint_closet"
+ceiling = "10'-0\""
+
+[[room]]
+id = "mtoilet"
+name = "Master Toilet"
+polygon = [["9\"", "18'-9\""], ["3'-4\"", "18'-9\""], ["3'-4\"", "18'-4½\""], ["6'-8\"", "18'-4½\""], ["6'-8\"", "18'-9\""], ["7'-5\"", "18'-9\""], ["7'-5\"", "30'-1\""], ["9\"", "30'-1\""]]
+# 6'-8" x 11'-4" given, plus the 3'-4" open entrance strip under beam B1
+floor = "bath_floor"
+wall = "tile_bath"
+ceiling = "10'-0\""
+
+[[room]]
+id = "master"
+name = "Master Bedroom"
+polygon = [["7'-9½\"", "18'-9\""], ["26'-5½\"", "18'-9\""], ["26'-5½\"", "30'-1\""], ["7'-9½\"", "30'-1\""]]
+# 18'-8" x 11'-4" given
+floor = "wood_floor"
+wall = "paint_master"
+ceiling = "10'-0\""
+
+[[room]]
+id = "ctoilet"
+name = "Common Toilet"
+polygon = [["27'-2½\"", "23'-4\""], ["31'-2½\"", "23'-4\""], ["31'-2½\"", "31'-9\""], ["27'-2½\"", "31'-9\""]]
+# 4' x 8'-5" given
+floor = "bath_floor"
+wall = "tile_bath"
+ceiling = "10'-0\""
+
+[[room]]
+id = "kids"
+name = "Kids' Room"
+polygon = [["31'-11½\"", "17'-5\""], ["42'-9½\"", "17'-5\""], ["42'-9½\"", "30'-1\""], ["31'-11½\"", "30'-1\""]]
+# 10'-10" x 12'-8" given
+floor = "marble_floor_light"
+wall = "paint_kids"
+ceiling = "10'-0\""
+
+[[room]]
+id = "corridor"
+name = "Arch Corridor"
+polygon = [["46'-11\"", "12'-1\""], ["62'-0\"", "12'-1\""], ["62'-0\"", "16'-10\""], ["46'-11\"", "16'-10\""]]
+# ASSUMED 15'-1" x 4'-9" (labels say 14'-11" x 4'-5"; built to the labelled rooms around it)
+floor = "marble_floor"
+wall = "paint_warm"
+ceiling = "10'-0\""
+
+[[room]]
+id = "niche"
+name = "Storage Niche"
+polygon = [["52'-5\"", "17'-7\""], ["62'-0\"", "17'-7\""], ["62'-0\"", "21'-10½\""], ["52'-5\"", "21'-10½\""]]
+# 9'-7" given; ASSUMED 4'-3½" deep (label 4'-3"; the ½" closes 26'-5")
+floor = "marble_floor"
+wall = "paint_closet"
+ceiling = "10'-0\""
+
+[[room]]
+id = "gtoilet"
+name = "Guest Toilet"
+polygon = [["52'-5\"", "22'-3\""], ["62'-0\"", "22'-3\""], ["62'-0\"", "27'-2\""], ["52'-5\"", "27'-2\""]]
+# 4'-11" given; ASSUMED 9'-7" wide (approved: label 8'-5" is wrong)
+floor = "bath_floor"
+wall = "tile_bath"
+ceiling = "10'-0\""
+
+[[room]]
+id = "guest"
+name = "Guest Bedroom"
+polygon = [["62'-9\"", "12'-1\""], ["75'-5\"", "12'-1\""], ["75'-5\"", "27'-2\""], ["62'-9\"", "27'-2\""]]
+# 12'-8" x 15'-1" given
+floor = "wood_floor"
+wall = "paint_guest"
+ceiling = "10'-0\""
+
+[[room]]
+id = "gaming"
+name = "Gaming Room"
+polygon = [["46'-11\"", "9\""], ["66'-0\"", "9\""], ["66'-0\"", "11'-4\""], ["46'-11\"", "11'-4\""]]
+# 10'-7" given; ASSUMED 19'-1" wide (approved: label 15'-3" treated as a typo)
+floor = "wood_floor_2"
+wall = "paint_gaming"
+ceiling = "10'-0\""
+
+[[room]]
+id = "balcony"
+name = "Balcony / Sitting Area"
+polygon = [["66'-9\"", "9\""], ["78'-4\"", "9\""], ["78'-4\"", "12'-1\""], ["76'-2\"", "12'-1\""], ["76'-2\"", "11'-4\""], ["66'-9\"", "11'-4\""]]
+# 11'-7" given; ASSUMED 10'-7" deep (approved: label 13' is wrong)
+floor = "deck"
+wall = "paint_ext"
+ceiling = "10'-0\""
+outdoor = true
+open_edges = ["N", "W"]                  # railing along the north edge and the 2'-2" strip past the guest wall
+
+# -----------------------------------------------------------------------------
+# Roof / sunshade slab: the dashed outline on the plan
+# -----------------------------------------------------------------------------
+[roof]
+east_projection = "1'-0\""               # ASSUMED (dashed line measured ≈ 1'-0" past the east wall)
+west_projection_guest = "1'-6\""         # given ("1'-6\"" label at the dashed line)
+west_edge_main = "32'-6\""               # ASSUMED (dashed line meets the alcove's outer face; label 1'-6" reads ≈ 1'-8" there)
+north_edge = "78'-4\""                   # dashed line runs to the balcony edge
+stair_split_x = ["43'-6½\"", "51'-8\""]  # stair hall: the dashed line is the 4½" wall itself
+
+# -----------------------------------------------------------------------------
+# Every red label on the plan, verbatim (even the wrong ones), and what it measures.
+# status: used | overridden (approved reading) | derived
+# -----------------------------------------------------------------------------
+[plan_labels]
+labels = [
+  { text = "78'-4\"", measures = "overall length, outer south face to balcony edge", status = "used" },
+  { text = "29'-4\"", measures = "main block depth, inner east face to inner west face", status = "used" },
+  { text = "26'-5\"", measures = "guest/gaming block depth, inner east face to inner face of the guest top wall", status = "used" },
+  { text = "1'-6\"", measures = "roof/sunshade dashed line past the west wall", status = "used (guest block); main block follows the alcove face" },
+  { text = "6'-8\"", measures = "master toilet width (top-left)", status = "used" },
+  { text = "11'-4\"", measures = "master toilet depth", status = "used" },
+  { text = "18'-8\"", measures = "master bedroom width", status = "used" },
+  { text = "11'4\"", measures = "master bedroom depth", status = "used" },
+  { text = "25\" drop", measures = "beam depth (black text)", status = "used (approved reading)" },
+  { text = "3'-6\"", measures = "D2 walk-in closet door width", status = "used" },
+  { text = "3'-4\"", measures = "master toilet entrance width (closet side)", status = "used" },
+  { text = "8'-5\"", measures = "common toilet length", status = "used" },
+  { text = "3'", measures = "D6 kids -> common toilet door width", status = "used" },
+  { text = "10'-10\"", measures = "kids' room width", status = "used" },
+  { text = "12'-8\"", measures = "kids' room depth", status = "used" },
+  { text = "4'", measures = "lobby / common toilet width", status = "used" },
+  { text = "3'-6\"", measures = "D1 master door width", status = "used" },
+  { text = "3'-4\"", measures = "D4 kids' door width", status = "used" },
+  { text = "13'-3\"", measures = "stair hall, outer west face to the main-entry wall", status = "used" },
+  { text = "3'", measures = "D7 main door width", status = "used" },
+  { text = "4'-11\"", measures = "guest toilet depth", status = "used" },
+  { text = "8'5\"", measures = "guest toilet width", status = "overridden: built 9'-7\" (approved)" },
+  { text = "3'", measures = "D10 guest toilet door width", status = "used" },
+  { text = "12'-8\"", measures = "guest bedroom width", status = "used" },
+  { text = "15'1\"", measures = "guest bedroom depth", status = "used" },
+  { text = "9'-7\"", measures = "storage niche width", status = "used" },
+  { text = "4'-3\"", measures = "storage niche depth", status = "built 4'-3½\" (½\" closes 26'-5\")" },
+  { text = "8'", measures = "D12 storage shutters width", status = "used" },
+  { text = "ARCH DESIGN", measures = "arch over the living -> corridor opening", status = "used (semicircular arch)" },
+  { text = "4'-5\"", measures = "corridor width", status = "overridden: built 4'-9\" (follows the labelled rooms)" },
+  { text = "14'-11\"", measures = "corridor length", status = "overridden: built 15'-1\" (follows the labelled rooms)" },
+  { text = "3'-4\"", measures = "D9 guest door width", status = "used" },
+  { text = "3'-4\"", measures = "D8 gaming door width", status = "used" },
+  { text = "11'-7\"", measures = "balcony width", status = "used" },
+  { text = "13'", measures = "balcony depth", status = "overridden: built 10'-7\" (approved)" },
+  { text = "2'8\"", measures = "planter width", status = "used (Phase 2)" },
+  { text = "2'-10\"", measures = "planter depth", status = "used (Phase 2)" },
+  { text = "10'7\"", measures = "gaming room depth", status = "used" },
+  { text = "15'3\"", measures = "gaming room width", status = "overridden: built 19'-1\" (approved typo)" },
+  { text = "9'-5\"", measures = "balcony face of the gaming/balcony wall to the guest outer face", status = "used" },
+  { text = "9'-8\"", measures = "kitchen -> living arch width", status = "used" },
+  { text = "17'-1\"", measures = "kitchen depth (closet side)", status = "used" },
+  { text = "17'-1\"", measures = "kitchen depth (arch side)", status = "used" },
+  { text = "16'2\"", measures = "living depth", status = "overridden: built 15'-11\" (labels disagree by 3\")" },
+  { text = "20'-4\"", measures = "living width", status = "used" },
+  { text = "12'-2\"", measures = "kitchen width (at the counter)", status = "used" },
+  { text = "17'-6\"", measures = "beam's north edge to the kitchen's north face", status = "used" },
+  { text = "3'-4\"", measures = "utility -> kitchen opening", status = "used" },
+  { text = "11'-5\"", measures = "utility width", status = "used" },
+  { text = "4'7\"", measures = "beam's north edge to the kitchen stub", status = "used" },
+  { text = "6'-8\"", measures = "outer south face to the beam's south edge", status = "used" },
+  { text = "11\"", measures = "beam / column width", status = "used" },
+  { text = "3'-4\"", measures = "utility window width (blue box)", status = "used" },
+  { text = "8'-10\"", measures = "utility window's south edge to the kitchen stub", status = "used" },
+]
+
+# -----------------------------------------------------------------------------
+# Kitchen furniture (Phase 1). Every size is ASSUMED: the plan only draws the
+# counter line. Approved layout: straight counter as drawn + 6-seat table, no island.
+# Runs are listed from the SOUTH end of the counter (x = 12'-11") to the north.
+# -----------------------------------------------------------------------------
+[furniture.kitchen]
+counter_depth = "2'-0\""                 # ASSUMED (counter line drawn ≈ 2'-0" off the east wall)
+counter_height = "2'-10\""               # ASSUMED (standard Indian counter)
+counter_top_thickness = "1½\""           # ASSUMED (marble, 40 mm)
+counter_overhang = "¾\""                 # ASSUMED (top past the fronts)
+toe_kick_height = "4\""                  # ASSUMED
+toe_kick_recess = "3\""                  # ASSUMED
+front_thickness = "¾\""                  # ASSUMED (18 mm shutters)
+front_gap = "⅛\""                        # ASSUMED (reveal between fronts)
+groove_height = "1\""                    # ASSUMED (handle-less groove pull)
+groove_depth = "¾\""                     # ASSUMED
+base_run = [                             # ASSUMED (layout: hob and sink as in the references)
+  ["drawers3", "2'-0\""],
+  ["hob", "3'-0\""],
+  ["pullout", "10\""],
+  ["sink", "3'-0\""],
+  ["drawers3", "1'-4\""],
+  ["tall_glass", "2'-0\""],
+]
+wall_run = [                             # ASSUMED (same module grid as the base run)
+  ["glass", "2'-0\""],
+  ["hood", "3'-0\""],
+  ["filler", "4\""],
+  ["window", "4'-0\""],
+  ["solid", "10\""],
+  ["tall", "2'-0\""],
+]
+wall_cab_bottom = "4'-8\""               # ASSUMED (1'-10" above the counter)
+wall_cab_top = "7'-0\""                  # ASSUMED (lines up with the window head)
+wall_cab_depth = "1'-2\""                # ASSUMED
+loft_top = "9'-4\""                      # ASSUMED (references run cabinets up to the false ceiling)
+tall_top = "7'-0\""                      # ASSUMED (glass display unit; loft above)
+drawer_heights = ["6\"", "9\"", "1'-0½\""]   # ASSUMED (top to bottom, 3-drawer stack)
+drawer_travel = "1'-6\""                 # ASSUMED (full-extension runners)
+door_swing_deg = 105                     # ASSUMED
+glass_frame = "1½\""                     # ASSUMED (dark bronze profile)
+glass_shelves = 4                        # ASSUMED (inside each glass cabinet)
+shelf_thickness = "½\""                  # ASSUMED (glass shelves)
+backsplash_thickness = "¾\""             # ASSUMED (marble slab, full height counter -> wall cabinets)
+led_strip_width = "½\""                  # ASSUMED (under-cabinet / cabinet LED profile)
+sink_bowl = ["2'-0\"", "1'-4\"", "9\""]  # ASSUMED (width, depth, bowl depth)
+tap_height = "1'-2\""                    # ASSUMED (gooseneck above the counter)
+tap_reach = "8\""                        # ASSUMED
+hob_size = ["2'-6\"", "1'-8\""]          # ASSUMED (4-burner glass hob)
+hob_thickness = "¼\""                    # ASSUMED
+burner_diameter = "4\""                  # ASSUMED
+hood_bottom = "5'-4\""                   # ASSUMED (2'-6" above the hob)
+hood_height = "6\""                      # ASSUMED (slim hood under a short cabinet)
+hood_depth = "1'-4\""                    # ASSUMED (slim hood, a little deeper than the 1'-2\" cabinets)
+table_centre = ["18'-9\"", "10'-9\""]    # ASSUMED (centred across the room, 3'-9" passage in front of the counter)
+table_size = ["3'-0\"", "6'-0\""]        # ASSUMED (x, y: long side runs east-west)
+table_height = "2'-6\""                  # ASSUMED
+table_top_thickness = "1¼\""             # ASSUMED (white marble)
+table_corner_radius = "6\""              # ASSUMED (soft rectangle as in the references)
+pedestal_size = ["1'-0\"", "3'-6\""]     # ASSUMED (dark wood oval pedestal)
+pedestal_plate = ["1'-6\"", "4'-2\"", "1\""]   # ASSUMED (foot plate)
+chair_seat_height = "1'-6\""             # ASSUMED
+chair_width = "1'-9\""                   # ASSUMED
+chair_depth = "1'-9\""                   # ASSUMED
+chair_back_height = "2'-9\""             # ASSUMED (top of the tub back)
+chair_seat_thickness = "3\""             # ASSUMED
+chair_leg = "1¼\""                       # ASSUMED (dark wood legs)
+chair_pull_out = "9\""                   # ASSUMED (seat centre past the table edge)
+chair_side_spacing = "3'-0\""            # ASSUMED (two chairs per long side)
+pendant_count = 3                        # ASSUMED (references)
+pendant_spacing = "1'-6\""               # ASSUMED
+pendant_globe = "10\""                   # ASSUMED (amber glass globe diameter)
+pendant_drop_above_table = "2'-6\""      # ASSUMED (globe bottom above the table top)
+pendant_bar = ["2\"", "4'-0\"", "1½\""]  # ASSUMED (linear canopy: width, length, height)
+pendant_cord = "⅛\""                     # ASSUMED
+plant_height = "1'-8\""                  # ASSUMED (counter plant)
+vase_height = "10\""                     # ASSUMED
+fruit_bowl = ["10\"", "3½\""]            # ASSUMED (diameter, height)
+pot_size = ["10\"", "5\""]               # ASSUMED (red Dutch oven: diameter, height)
+board_size = ["9\"", "1'-4\"", "¾\""]    # ASSUMED (cutting boards)
+
+# -----------------------------------------------------------------------------
+# FINISHES: colours are linear RGB; texture = a CC0 set in assets/ (fetched by
+# assets/fetch.py). size = real-world size of one texture tile (UVs at true scale).
+# -----------------------------------------------------------------------------
+[finishes.marble_floor]
+texture = "marble_beige"
+size = "6'-6\""                          # ASSUMED (one texture tile ≈ 2 m)
+tile = ["4'-0\"", "2'-0\""]              # ASSUMED (2' x 4' marble slabs)
+joint = "1/16\""                         # ASSUMED
+tint = [1.0, 0.96, 0.9]
+roughness = 0.12
+
+[finishes.marble_floor_light]
+texture = "marble_white"
+size = "6'-6\""                          # ASSUMED
+tile = ["2'-0\"", "2'-0\""]              # ASSUMED
+joint = "1/16\""                         # ASSUMED
+tint = [1.0, 0.98, 0.96]
+roughness = 0.15
+
+[finishes.marble_counter]
+texture = "marble_white"
+size = "4'-0\""                          # ASSUMED
+tint = [1.0, 0.97, 0.92]
+roughness = 0.08
+
+[finishes.marble_backsplash]
+texture = "marble_white"
+size = "5'-0\""                          # ASSUMED
+tint = [1.0, 0.95, 0.88]
+roughness = 0.1
+
+[finishes.marble_table]
+texture = "marble_soft"
+size = "3'-0\""                          # ASSUMED
+tint = [1.0, 0.98, 0.95]
+roughness = 0.06
+
+[finishes.granite]
+color = [0.32, 0.29, 0.27]
+roughness = 0.25
+
+[finishes.wood_floor]
+texture = "wood_floor"
+size = "6'-6\""                          # ASSUMED
+tint = [1.0, 0.95, 0.9]
+roughness = 0.35
+
+[finishes.wood_floor_2]
+texture = "wood_floor"
+size = "6'-6\""                          # ASSUMED
+tint = [0.7, 0.66, 0.62]
+roughness = 0.4
+
+[finishes.bath_floor]
+color = [0.55, 0.5, 0.44]
+roughness = 0.3
+
+[finishes.util_tile]
+color = [0.5, 0.48, 0.45]
+roughness = 0.45
+
+[finishes.deck]
+texture = "wood_floor"
+size = "6'-6\""                          # ASSUMED
+tint = [0.55, 0.42, 0.32]
+roughness = 0.6
+
+[finishes.paint_warm]
+color = [0.76, 0.7, 0.62]
+roughness = 0.75
+
+[finishes.paint_common]
+color = [0.66, 0.62, 0.56]
+roughness = 0.8
+
+[finishes.paint_master]
+color = [0.7, 0.6, 0.52]
+roughness = 0.75
+
+[finishes.paint_kids]
+color = [0.78, 0.62, 0.6]
+roughness = 0.75
+
+[finishes.paint_guest]
+color = [0.7, 0.6, 0.5]
+roughness = 0.75
+
+[finishes.paint_gaming]
+color = [0.4, 0.42, 0.48]
+roughness = 0.75
+
+[finishes.paint_closet]
+color = [0.72, 0.64, 0.55]
+roughness = 0.75
+
+[finishes.paint_utility]
+color = [0.7, 0.68, 0.64]
+roughness = 0.8
+
+[finishes.paint_ext]
+color = [0.62, 0.58, 0.52]
+roughness = 0.85
+
+[finishes.paint_ceiling]
+color = [0.82, 0.79, 0.74]
+roughness = 0.85
+
+[finishes.paint_reveal]
+color = [0.76, 0.7, 0.62]
+roughness = 0.75
+
+[finishes.tile_bath]
+color = [0.62, 0.56, 0.48]
+roughness = 0.25
+
+[finishes.skirting]
+texture = "marble_beige"
+size = "3'-0\""                          # ASSUMED
+tint = [0.85, 0.8, 0.74]
+roughness = 0.2
+
+[finishes.threshold]
+texture = "marble_beige"
+size = "3'-0\""                          # ASSUMED
+tint = [0.9, 0.86, 0.8]
+roughness = 0.15
+
+[finishes.cabinet_greige]
+color = [0.42, 0.38, 0.33]
+roughness = 0.42
+coat = 0.1
+
+[finishes.cabinet_interior]
+color = [0.12, 0.09, 0.07]
+roughness = 0.5
+
+[finishes.bronze]
+color = [0.16, 0.11, 0.075]
+metallic = 1.0
+roughness = 0.35
+
+[finishes.glass_clear]
+glass = true
+color = [0.97, 0.98, 0.97]
+ior = 1.5
+roughness = 0.0
+
+[finishes.glass_smoked]
+glass = true
+color = [0.3, 0.24, 0.18]
+ior = 1.5
+roughness = 0.02
+
+[finishes.glass_amber]
+glass = true
+thin = true
+color = [0.97, 0.9, 0.78]
+ior = 1.5
+roughness = 0.02
+
+[finishes.glass_frosted]
+glass = true
+color = [0.92, 0.92, 0.92]
+ior = 1.5
+roughness = 0.35
+
+[finishes.fabric_cream]
+texture = "fabric"
+size = "8\""                             # ASSUMED
+tint = [1.3, 1.58, 1.7]                 # the CC0 jersey is pink-beige; this brings it to the references' cream
+roughness = 0.85
+sheen = 0.4
+
+[finishes.wood_dark]
+texture = "wood_dark"
+size = "3'-0\""                          # ASSUMED
+tint = [0.5, 0.42, 0.36]
+roughness = 0.4
+
+[finishes.door_room]
+texture = "wood_dark"
+size = "4'-0\""                          # ASSUMED
+tint = [0.7, 0.58, 0.48]
+roughness = 0.45
+
+[finishes.door_main]
+texture = "wood_dark"
+size = "4'-0\""                          # ASSUMED
+tint = [1.0, 0.75, 0.5]
+roughness = 0.35
+
+[finishes.door_bath]
+color = [0.28, 0.28, 0.28]
+roughness = 0.4
+
+[finishes.shutter]
+color = [0.48, 0.42, 0.36]
+roughness = 0.4
+
+[finishes.frame_black]
+color = [0.03, 0.03, 0.03]
+metallic = 0.6
+roughness = 0.4
+
+[finishes.steel]
+color = [0.62, 0.62, 0.6]
+metallic = 1.0
+roughness = 0.22
+
+[finishes.brass]
+color = [0.72, 0.5, 0.25]
+metallic = 1.0
+roughness = 0.25
+
+[finishes.black_glass]
+color = [0.01, 0.01, 0.01]
+roughness = 0.05
+coat = 1.0
+
+[finishes.black_granite]
+color = [0.02, 0.02, 0.02]
+roughness = 0.15
+
+[finishes.cast_iron_red]
+color = [0.5, 0.06, 0.02]
+roughness = 0.25
+coat = 1.0
+
+[finishes.ceramic_white]
+color = [0.85, 0.83, 0.8]
+roughness = 0.2
+coat = 1.0
+
+[finishes.wood_board]
+texture = "wood_floor"
+size = "2'-0\""                          # ASSUMED
+tint = [0.8, 0.62, 0.42]
+roughness = 0.5
+
+[finishes.leaf]
+color = [0.08, 0.2, 0.05]
+roughness = 0.6
+translucent = 0.3
+
+[finishes.stem]
+color = [0.12, 0.16, 0.06]
+roughness = 0.7
+
+[finishes.fruit]
+color = [0.65, 0.35, 0.05]
+roughness = 0.35
+
+[finishes.flower_white]
+color = [0.85, 0.85, 0.8]
+roughness = 0.6
+translucent = 0.2
+
+[finishes.terracotta]
+color = [0.45, 0.33, 0.24]
+roughness = 0.7
+
+[finishes.led]
+emission = [1.0, 0.75, 0.45]            # colour set from [lighting] kelvin
+color = [0.9, 0.9, 0.9]
+roughness = 0.5
+
+[finishes.ground]
+color = [0.09, 0.1, 0.06]
+roughness = 0.95
+
+[finishes.tree]
+color = [0.3, 0.34, 0.03]
+roughness = 0.85
+translucent = 0.25
+
+[finishes.trunk]
+color = [0.12, 0.09, 0.06]
+roughness = 0.9
+
+[finishes.building]
+color = [0.45, 0.42, 0.38]
+roughness = 0.9
+
+# -----------------------------------------------------------------------------
+# LIGHT. Look-dev values (power, colour temperature) are not measurements and are
+# not marked ASSUMED. Positions and sizes are.
+# -----------------------------------------------------------------------------
+[sun]
+date = "2026-12-06"                      # early December (owner's brief)
+time = "16:30"                           # IST, warm late-afternoon light as in the images
+strength = 3.0
+angle_deg = 0.53
+sky_type = "MULTIPLE_SCATTERING"
+sky_strength = 1.6
+air = 1.0
+aerosol = 2.5                            # hazy Patna winter afternoon
+ozone = 1.0
+
+[lighting]
+kelvin = 2800                            # warm white, 2700-3000 K
+cove_power_per_m = 14.0                  # W per metre of LED cove strip
+under_cabinet_power_per_m = 8.0
+cabinet_led_power_per_m = 3.0
+downlight_power = 18.0                   # W (spot, Blender units)
+downlight_spot_deg = 70
+downlight_blend = 0.6
+downlight_radius = "1\""                 # ASSUMED (soft source size)
+pendant_power = 6.0                     # W (point light inside each globe)
+pendant_filament_strength = 25.0
+pendant_kelvin = 2400
+portal_padding = "1\""                   # ASSUMED (portal larger than the glass)
+cove_led_width = "½\""                   # ASSUMED (LED strip on top of the cove band)
+downlight_spacing = "4'-0\""             # ASSUMED (recessed in the cove band)
+downlight_diameter = "3½\""              # ASSUMED
+downlight_trim = "¼\""                   # ASSUMED (lens recess below the band)
+
+# -----------------------------------------------------------------------------
+# OUTSIDE (generic placeholders; low poly)
+# -----------------------------------------------------------------------------
+[exterior]
+ground_size = "600'-0\""                 # ASSUMED (ground plane edge)
+building_below_inset = "4\""             # ASSUMED (floors below set in a little)
+trees = [                                # ASSUMED (generic tree masses: x, y, total height, canopy radius; canopy tops near floor level = treetop views)
+  ["8'-0\"", "-22'-0\"", "38'-0\"", "11'-0\""],
+  ["24'-0\"", "-28'-0\"", "42'-0\"", "13'-0\""],
+  ["40'-0\"", "-20'-0\"", "36'-0\"", "10'-0\""],
+  ["58'-0\"", "-26'-0\"", "40'-0\"", "12'-0\""],
+  ["76'-0\"", "-21'-0\"", "37'-0\"", "10'-0\""],
+  ["98'-0\"", "6'-0\"", "41'-0\"", "13'-0\""],
+  ["96'-0\"", "26'-0\"", "36'-0\"", "11'-0\""],
+  ["-20'-0\"", "8'-0\"", "39'-0\"", "12'-0\""],
+  ["-22'-0\"", "28'-0\"", "35'-0\"", "10'-0\""],
+  ["30'-0\"", "56'-0\"", "40'-0\"", "13'-0\""],
+  ["60'-0\"", "54'-0\"", "38'-0\"", "12'-0\""],
+  ["14'-0\"", "-48'-0\"", "44'-0\"", "15'-0\""],
+  ["50'-0\"", "-50'-0\"", "42'-0\"", "14'-0\""],
+  ["86'-0\"", "-44'-0\"", "40'-0\"", "13'-0\""],
+]
+trunk_radius = "9\""                     # ASSUMED
+canopy_detail = 2                        # icosphere subdivisions
+
+# -----------------------------------------------------------------------------
+# Modelling tolerances (not house sizes)
+# -----------------------------------------------------------------------------
+[build]
+cutter_overshoot = "1\""                 # boolean cutters pass through walls by this much
+sample_offset = "1\""                    # how far off a face we look for the room behind it
+gap_tolerance = "⅛\""                    # closure checks fail above this
+crosscheck_tolerance = "½\""             # web/plan.js differences reported above this
+arch_segments = 32
+lip_thickness = "¾\""                    # cove lip and band board thickness
+
+# -----------------------------------------------------------------------------
+# CHAINS: plan dimension strings, checked against the walls and rooms above.
+# Each part is [element, length]; element = a room id, "wall" or "outside".
+# check_dims.py walks the line `at`, from `from`, and the runs it meets must
+# match the parts one for one, and add up to `total` (the plan label).
+# -----------------------------------------------------------------------------
+[[chain]]
+id = "bottom row (plan bottom dimension line, 78'-4\")"
+axis = "x"
+at = "4'-0\""                            # y of the line, through utility/kitchen/living/gaming/balcony
+from = "0\""
+total = "78'-4\""
+parts = [["wall", "9\""], ["utility", "11'-5\""], ["wall", "9\""], ["kitchen", "12'-2\""], ["wall", "9\""], ["living", "20'-4\""], ["wall", "9\""], ["gaming", "19'-1\""], ["wall", "9\""], ["balcony", "11'-7\""]]
+
+[[chain]]
+id = "top row (master, common toilet, kids, stair hall, guest toilet, guest)"
+axis = "x"
+at = "25'-0\""
+from = "0\""
+total = "78'-4\""
+parts = [["wall", "9\""], ["mtoilet", "6'-8\""], ["wall", "4½\""], ["master", "18'-8\""], ["wall", "9\""], ["ctoilet", "4'-0\""], ["wall", "9\""], ["kids", "10'-10\""], ["wall", "9\""], ["entry", "8'-1½\""], ["wall", "9\""], ["gtoilet", "9'-7\""], ["wall", "9\""], ["guest", "12'-8\""], ["wall", "9\""], ["outside", "2'-2\""]]
+# the last 2'-2" = 11'-7" balcony - 9'-5" label: the balcony projects past the guest wall
+
+[[chain]]
+id = "middle row (closet, kitchen, arch, living, arch corridor, guest)"
+axis = "x"
+at = "14'-0\""
+from = "0\""
+total = "78'-4\""
+parts = [["wall", "9\""], ["closet", "11'-5\""], ["wall", "4½\""], ["kitchen", "12'-6½\""], ["wall", "9\""], ["living", "20'-4\""], ["wall", "9\""], ["corridor", "15'-1\""], ["wall", "9\""], ["guest", "12'-8\""], ["wall", "9\""], ["outside", "2'-2\""]]
+
+[[chain]]
+id = "cross: kitchen + master (29'-4\")"
+axis = "y"
+at = "20'-0\""
+from = "9\""
+total = "29'-4\""
+parts = [["kitchen", "17'-1\""], ["wall", "11\""], ["master", "11'-4\""]]
+
+[[chain]]
+id = "cross: utility + closet + master toilet (29'-4\")"
+axis = "y"
+at = "2'-6\""
+from = "9\""
+total = "29'-4\""
+parts = [["utility", "7'-6\""], ["wall", "4½\""], ["closet", "9'-9\""], ["wall", "4½\""], ["mtoilet", "11'-4\""]]
+
+[[chain]]
+id = "cross: living + kids (29'-4\")"
+axis = "y"
+at = "37'-0\""
+from = "9\""
+total = "29'-4\""
+parts = [["living", "15'-11\""], ["wall", "9\""], ["kids", "12'-8\""]]
+
+[[chain]]
+id = "cross: gaming + corridor + niche + guest toilet (26'-5\")"
+axis = "y"
+at = "56'-0\""
+from = "9\""
+total = "26'-5\""
+parts = [["gaming", "10'-7\""], ["wall", "9\""], ["corridor", "4'-9\""], ["wall", "9\""], ["niche", "4'-3½\""], ["wall", "4½\""], ["gtoilet", "4'-11\""]]
+
+[[chain]]
+id = "cross: balcony + guest (26'-5\")"
+axis = "y"
+at = "70'-0\""
+from = "9\""
+total = "26'-5\""
+parts = [["balcony", "10'-7\""], ["wall", "9\""], ["guest", "15'-1\""]]
+
+[[chain]]
+id = "cross: stair hall (13'-3\" to the outer face)"
+axis = "y"
+at = "48'-0\""
+from = "17'-7\""
+total = "13'-3\""
+parts = [["entry", "12'-10½\""], ["wall", "4½\""]]
+
+# -----------------------------------------------------------------------------
+# SPANS: plan labels between two things that are not rooms (beams, openings).
+# Each end is "x=<len>", "y=<len>", "wall:<id>:x0|x1|y0|y1",
+# "beam:<id>:x0|x1|y0|y1" or "opening:<id>:a0|a1" (along its wall's axis).
+# -----------------------------------------------------------------------------
+[[span]]
+label = "6'-8\""
+what = "outer south face to the beam's south edge (utility)"
+a = "x=0\""
+b = "beam:B3:x0"
+
+[[span]]
+label = "11\""
+what = "beam width"
+a = "beam:B3:x0"
+b = "beam:B3:x1"
+
+[[span]]
+label = "4'-7\""
+what = "beam's north edge to the kitchen stub"
+a = "beam:B3:x1"
+b = "wall:kitchen_S:x0"
+
+[[span]]
+label = "17'-6\""
+what = "beam's north edge to the kitchen's north face"
+a = "beam:B3:x1"
+b = "wall:kitchen_N:x0"
+
+[[span]]
+label = "3'-4\""
+what = "utility window"
+a = "opening:W4:a0"
+b = "opening:W4:a1"
+
+[[span]]
+label = "8'-10\""
+what = "utility window's south edge to the kitchen stub"
+a = "opening:W4:a0"
+b = "wall:kitchen_S:x0"
+
+[[span]]
+label = "3'-4\""
+what = "master toilet entrance (between the partition and the column)"
+a = "wall:mtoilet_E:x1"
+b = "wall:C1:x0"
+
+[[span]]
+label = "3'-4\""
+what = "beam B1 spans the toilet entrance"
+a = "beam:B1:x0"
+b = "beam:B1:x1"
+
+[[span]]
+label = "3'-4\""
+what = "utility -> kitchen opening"
+a = "opening:O2:a0"
+b = "opening:O2:a1"
+
+[[span]]
+label = "9'-8\""
+what = "kitchen -> living arch"
+a = "opening:A1:a0"
+b = "opening:A1:a1"
+
+[[span]]
+label = "9'-5\""
+what = "balcony face of the gaming/balcony wall to the guest outer face"
+a = "wall:balcony_S:x1"
+b = "wall:guest_N:x1"
+
+[[span]]
+label = "13'-3\""
+what = "stair hall: main-entry wall to the outer west face"
+a = "wall:entry_E:y1"
+b = "wall:stair_W:y1"
+
+[[span]]
+label = "11'-7\""
+what = "balcony width"
+a = "wall:balcony_S:x1"
+b = "x=78'-4\""
+
+# -----------------------------------------------------------------------------
+# Differences from web/plan.js (the web walkthrough) above ½", and why.
+# check_dims.py fails on any difference not listed here.
+# -----------------------------------------------------------------------------
+[crosscheck]
+explained = [
+  { item = "W4", why = "TOML follows the labels 3'-4\" + 8'-10\" = 12'-2\": window at 3'-4\"-6'-8\" from the outer face; plan.js had it 1\" north" },
+  { item = "B1", why = "beam over the toilet entrance follows the 3'-4\" labels (3'-4\"-6'-8\"); plan.js 1\" north" },
+  { item = "B2", why = "beam follows the labels 6'-8\" + 11\" + 4'-7\" (and 17'-6\"); plan.js 1\" north" },
+  { item = "B3", why = "beam follows the labels 6'-8\" + 11\" + 4'-7\" (and 17'-6\"); plan.js 1\" north" },
+  { item = "mtoilet_E", why = "partition ends where the 3'-4\" entrance starts (3'-4\" from the outer face); plan.js 1\" longer" },
+  { item = "C1", why = "column is the labelled 11\" x 11\" under the beam (6'-8\"-7'-7\"); plan.js stretched it to the partition" },
+  { item = "master_E", why = "master bottom wall starts at the 11\" column's face (7'-7\"); plan.js started it at 7'-9½\"" },
+  { item = "room:kitchen", why = "kitchen polygon stops at the 9\" stub (12'-11\"); plan.js used one rectangle that included the stub" },
+  { item = "room:corridor", why = "corridor polygon starts past the arch wall (46'-11\"); plan.js counted the arch wall in the corridor" },
+  { item = "room:mtoilet", why = "master toilet includes the open 3'-4\" entrance strip under beam B1" },
+]
