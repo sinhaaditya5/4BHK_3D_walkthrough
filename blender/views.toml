@@ -376,7 +376,7 @@ white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1038, 600]
 note = "the references look across at the long wall: shower on the left behind glass, WC under a lit niche, vanity on the right. Here that wall is the north partition; the camera stands by the south wall looking north."
-differs = "the room is 6'-7\" wide: shower, WC and vanity stand in one line along the long wall; the vent V1 is high in the shower instead of a window; there is no door (beam overhead), as on the plan."
+differs = "the room is 6'-8\" wide: shower, WC and vanity stand in one line along the long wall; the vent V1 is high in the shower instead of a window; there is no door (beam overhead), as on the plan."
 
 [view.mtoilet_warm-beige-marble-luxury-bathroom-2]
 room = "mtoilet"
@@ -391,7 +391,7 @@ white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "the references look across at the long wall: shower on the left behind glass, WC under a lit niche, vanity on the right. Here that wall is the north partition; the camera stands by the south wall looking north."
-differs = "the room is 6'-7\" wide: shower, WC and vanity stand in one line along the long wall; the vent V1 is high in the shower instead of a window; there is no door (beam overhead), as on the plan."
+differs = "the room is 6'-8\" wide: shower, WC and vanity stand in one line along the long wall; the vent V1 is high in the shower instead of a window; there is no door (beam overhead), as on the plan."
 
 [view.mtoilet_warm-beige-marble-spa-bathroom-1]
 room = "mtoilet"
@@ -406,7 +406,7 @@ white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 940]
 note = "the references look across at the long wall: shower on the left behind glass, WC under a lit niche, vanity on the right. Here that wall is the north partition; the camera stands by the south wall looking north."
-differs = "the room is 6'-7\" wide: shower, WC and vanity stand in one line along the long wall; the vent V1 is high in the shower instead of a window; there is no door (beam overhead), as on the plan."
+differs = "the room is 6'-8\" wide: shower, WC and vanity stand in one line along the long wall; the vent V1 is high in the shower instead of a window; there is no door (beam overhead), as on the plan."
 
 [view.mtoilet_warm-modern-marble-bathroom-spa-3]
 room = "mtoilet"
@@ -421,7 +421,7 @@ white_balance_k = 3000
 white_balance_tint = -20
 resolution = [1672, 941]
 note = "the references look across at the long wall: shower on the left behind glass, WC under a lit niche, vanity on the right. Here that wall is the north partition; the camera stands by the south wall looking north."
-differs = "the room is 6'-7\" wide: shower, WC and vanity stand in one line along the long wall; the vent V1 is high in the shower instead of a window; there is no door (beam overhead), as on the plan."
+differs = "the room is 6'-8\" wide: shower, WC and vanity stand in one line along the long wall; the vent V1 is high in the shower instead of a window; there is no door (beam overhead), as on the plan."
 
 [view.ctoilet_bathroom]
 room = "ctoilet"
