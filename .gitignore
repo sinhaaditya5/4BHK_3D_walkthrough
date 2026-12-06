@@ -39,3 +39,6 @@ out/renders/
 *Access Key*.csv
 *accessKeys*.csv
 *credentials*.csv
+
+# Part B raw renders (the labelled out/topview_*.png are kept)
+out/topview_*_raw*.png
