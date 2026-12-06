@@ -929,6 +929,7 @@ window_margin = "2'-0\""                 # neighbouring walls shown around the r
 min_outline_area = 0.004                 # m2: smaller top-view outlines are left out (hooks, soap)
 elev_px_per_m = 250                      # elevation line render resolution
 elev_item_depth = "3'-0\""               # furniture within this distance of a wall is dimensioned on its elevation
+elev_min_depth = "4'-0\""                # elevations are cut through the room: at least this much (or half the room) is drawn
 elev_item_min_top = "1'-0\""
 elev_item_min_width = "1'-0\""
 elev_max_items = 8

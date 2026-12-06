@@ -13,6 +13,7 @@ Everything comes from out/blend/house.blend, not from the TOML:
              cove drop and width, beam underside measured by rays.
   elevations one per side (N, E, S, W) seen from inside: an orthographic
              Freestyle line render (hidden lines off) at [drawings].elev_px_per_m,
+             cut through the room so the half nearest the wall is drawn,
              plus the openings and furniture heights on that wall for dimensions.
 Writes out/drawings/model.json and out/drawings/elev/<room>_<side>.png.
 blender/tools/drawings.py then draws the sheets (reportlab).
@@ -421,7 +422,10 @@ def elevations(D, rm, G, walls_bvh, ceiling, render):
             cam = bpy.data.cameras.new(f"ELEV_{rm.id}_{side}")
             cam.type = "ORTHO"
             cam.ortho_scale = max(width, zc * W / H)
-            cam.clip_start = back + 0.02
+            # section through the room: draw the half nearest this wall (at least elev_min_depth), so pieces on the
+            # opposite wall (fluted panels, headboards) do not hide it from behind
+            seen = min(depth, max(depth * 0.5, G["elev_min_depth"]))
+            cam.clip_start = back + (depth - seen) + 0.02
             cam.clip_end = back + depth + 0.06
             ob = bpy.data.objects.new(cam.name, cam)
             scene.collection.objects.link(ob)
