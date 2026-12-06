@@ -2,24 +2,28 @@
 
 Updated as work goes. If the session stops, this file is the summary.
 
-**Resumed 6 Dec 2026 (evening): "continue and complete the phase 2".** Running now:
-- `us-east-2` c7a.4xlarge (16 vCPU, $0.82/h): framing test renders. Powers off by itself after 4 h.
-- `us-east-1` c7a.48xlarge (192 vCPU, ~$9.85/h): final renders, top views, elevation line renders. Powers off after 4 h.
-  The 192-vCPU CPU quota in us-east-1 was approved; GPU quota requests are still in review.
-If the session stops, terminate both: `blender/tools/cloud.py terminate --region us-east-2` and `--region us-east-1`.
+**Phase 2 complete, 6 Dec 2026 (~22:40 IST). All EC2 instances are terminated (0 in us-east-1, us-east-2,
+us-west-2, ap-south-1).** Waiting for the owner's review before Phase 3.
 
-Done since the pause:
-- Test renders reviewed for every room. Fixed: kids' cloud ceiling holes (corner geometry), closet walnut (new
-  `walnut_dark`), the closet wardrobes' solid interior block (clothes, rods and drawers were buried in it), end-unit
-  drawers overlapping the end panels, wardrobe door pivots (front face), the last D12 shutter sliding into the wall,
-  the kids' back-track slider pull, the balcony "shrub" (a 4.4 m hedge asset: now a fern), cameras inside the
-  utility store and a closet door leaf, per-room exposure (measured against the references), daylight white balance
-  on the balcony and utility.
-- Part D `blender/tools/check_numbers.py`: 514 checks, 0 unexplained differences (entry ceiling explained: stair hall).
-- Part E `blender/tools/export_interactions.py` + `validate_interactions.py` + `data/interactions.schema.json`:
-  154 items, schema-valid; items that cannot open fully are listed with what stops them.
-- Part B `blender/tools/topview.py` + `topview_labels.py`; Part C `blender/tools/drawings_extract.py` + `drawings.py`
-  (96 A3 sheets): written and checked on the model; the renders run on the big box.
+Delivered:
+- 16 spaces built; final renders for every view, pairs with captions in `out/pairs/<room>/` (+ `_sheet.png`);
+  `kitchen/dining` re-rendered with the living room furnished.
+- Part B: `out/topview_ortho.png`, `out/topview_persp.png`.
+- Part C: `out/drawings/house_drawings.pdf` (96 A3 sheets) + `out/drawings/<room>.pdf` + 3 sample pages.
+- Part D: `out/checks/numbers_check.md` / `.csv`: 514 checks, 0 unexplained differences.
+- Part E: `data/interactions.json` (154 items, schema-valid; 36 stop short and say what stops them).
+
+EC2 used this session (on-demand, approximate):
+- c7a.48xlarge (192 vCPU) in us-east-1, 14:11-16:57 UTC, about 2.8 h x $9.85/h = about $27.
+- c7a.4xlarge (16 vCPU) in us-east-2 for framing tests, about 1.4 h x $0.82/h = about $1.2,
+  plus about 15 min for the last elevation re-run.
+- Total about $29, plus small EBS and transfer charges.
+
+Fixed during the review of the renders (all in git history): kids' cloud-ceiling holes; closet walnut, the
+wardrobes' solid interior block, end-unit drawers, door pivots; guest and kids wardrobe ends rendering black;
+the entry stair divider rendering black; the D12 last shutter; the kids' slider pull; the balcony hedge asset;
+plant fronds reaching through walls (closet fern on the utility wall, master-toilet fern into the master, gaming
+pachira into the guest room); cameras inside a cabinet and a door leaf; per-room exposure and white balance.
 
 ## Decisions (6 Dec 2026)
 
