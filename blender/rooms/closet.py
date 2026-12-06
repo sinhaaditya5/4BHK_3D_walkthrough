@@ -13,6 +13,9 @@ from __future__ import annotations
 
 import pathlib
 
+import bpy
+from mathutils import Vector
+
 import furniture as fu
 import materials
 import pieces as pc
@@ -159,8 +162,18 @@ def _shelf_decor(D, K, M, coll, F, u0, u1, d, tops, side):
                      [M["black"], M["ceramic"], M["c2"]], rot=F.rot + 0.08)
         else:
             if side == 1:
-                pc.place_model(ASSETS / "fern_02" / "fern_02.gltf", f"closet__plant_{side}_{k}", coll, (x, y, z),
-                               K.vase_height * 1.6, variant="_b")
+                root = pc.place_model(ASSETS / "fern_02" / "fern_02.gltf", f"closet__plant_{side}_{k}", coll, (x, y, z),
+                                      K.vase_height * 1.6, variant="_b")
+                if root is not None:                  # keep the fronds in front of the back wall (they reached the utility)
+                    bpy.context.view_layer.update()
+                    nx, ny = F.vec(0, -1)[:2]         # into the room
+                    back = min((o.matrix_world @ Vector(c)).x * nx + (o.matrix_world @ Vector(c)).y * ny
+                               for o in root.children_recursive if o.type == "MESH" for c in o.bound_box)
+                    wall = F.w(0, 0)[0] * nx + F.w(0, 0)[1] * ny
+                    over = wall + K.shelves.t - back
+                    if over > 0:
+                        root.location.x += nx * over
+                        root.location.y += ny * over
             else:
                 pc.place_model(ASSETS / "brass_vase_01" / "brass_vase_01.gltf", f"closet__figure_{side}_{k}", coll, (x, y, z),
                                K.vase_height * 0.8)

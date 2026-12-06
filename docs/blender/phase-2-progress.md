@@ -48,21 +48,47 @@ The owner asked for EC2, not the laptop GPU (6 Dec 2026).
 
 ## Rooms
 
+All finals on the EC2 c7a.48xlarge (Cycles on 192 CPU threads, about 2.5 min per 1672x941 view).
+
 | # | Room | State |
 |---|---|---|
-| 1 | living | done: 4 full renders + pairs; `dining.png` re-render still to do (stopped when rendering moved to EC2) |
-| 2 | master | built, first test pairs reviewed, framing fixed |
-| 3 | closet | built, testing on EC2 |
-| 4 | mtoilet | built, testing on EC2 |
-| 5 | kids | built, testing on EC2 |
-| 6 | ctoilet | built, testing on EC2 |
-| 7 | guest | built, testing on EC2 |
-| 8 | gtoilet | built, testing on EC2 |
-| 9 | gaming | built (build-checked) |
-| 10 | balcony | built (build-checked) |
-| 11 | corridor, niche, lobby, utility, entry | built (build-checked); the entry has the dog-leg stair and an opened stairwell to a closed door above D7 |
+| 1 | living | done: 4 renders + pairs; `kitchen/dining` re-rendered with the living room furnished |
+| 2 | master | done: 4 renders + pairs |
+| 3 | closet | done: 4 renders + pairs |
+| 4 | mtoilet | done: 4 renders + pairs |
+| 5 | kids | done: 4 renders + pairs |
+| 6 | ctoilet | done: 4 renders + pairs (re-rendered looking lower, to show the WC) |
+| 7 | guest | done: 4 renders + pairs |
+| 8 | gtoilet | done: 4 renders + pairs (re-rendered looking lower) |
+| 9 | gaming | done: 3 renders + pairs |
+| 10 | balcony | done: 2 captioned renders (no reference) |
+| 11 | corridor, niche, lobby, utility, entry | done: 2 captioned renders each (no reference) |
 
-`docs/assumed_dimensions.md`: 608 assumed numbers (210 after Phase 1). `check_dims.py` and `test_no_literals.py` pass.
+`docs/assumed_dimensions.md`: regenerated. `check_dims.py` and `test_no_literals.py` pass.
+
+## Parts B-E
+
+- **B, top views:** `blender/tools/topview.py` (cut at 7'-6", dark caps, everything above hidden) and
+  `topview_labels.py` (room names and clear sizes, north arrow, scale bar) -> `out/topview_ortho.png`,
+  `out/topview_persp.png`.
+- **C, drawings:** `blender/tools/drawings_extract.py` measures the built model (bisect at 4'-0", outlines,
+  ray-cast sizes, ceiling items, Cycles + Freestyle elevation line renders) and `drawings.py` draws
+  `out/drawings/house_drawings.pdf`: 16 rooms x 6 sheets (plan 1:50, reflected ceiling plan 1:50,
+  N/E/S/W elevations 1:25), bookmarked, plus `out/drawings/<room>.pdf`.
+- **D, numbers check:** `blender/tools/check_numbers.py` -> `out/checks/numbers_check.md` / `.csv`:
+  514 checks, 0 unexplained differences (the entry ceiling is the open stair hall, explained).
+- **E, interactions:** `blender/tools/export_interactions.py` -> `data/interactions.json` (154 items, valid
+  against `data/interactions.schema.json`); 36 items stop short of full travel and say what stops them.
+
+## For the owner to decide
+
+- Closet: the back-wall shelves stand flush against the end wardrobe units, whose door cannot swing and whose
+  drawers come out only 1¾". Option: stop the wardrobes 1'-0" short of the back wall (a filler), or narrower shelves.
+- Closet: beam B1 (7'-11" underside) stands in front of the last south wardrobe unit; its 8'-0" glass door
+  and loft door open only 7 degrees. Option: lower that door to 7'-10", make it sliding, or drop that unit.
+- Master: armchair 2 stands in front of the dresser; its drawers open 1-4". Option: move the armchair.
+- Kids: the bottom wardrobe drawer hits nightstand 2. Option: a narrower nightstand or a slider-only bottom.
+- The exterior beyond the balcony and windows is Phase 1's simple low-poly one: improve with the film (Phase 3).
 
 ## New code this phase
 

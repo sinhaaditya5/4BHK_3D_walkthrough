@@ -45,6 +45,55 @@ def furnish(D, room_id, colls):
     print(f"  furnished {room_id}")
 
 
+PLANTS = ("fern", "pachira", "anthurium", "calathea", "potted_plant", "shrub")
+
+
+def trim_plants(colls):
+    """CC0 plants are wider than some niches and shelves: fronds that a straight line from the plant's base can
+    only reach THROUGH a wall would show in the next room. Drop those faces (leaves through arches and doors stay)."""
+    import bmesh
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    walls = [o for o in colls["SHELL"].objects if o.name.startswith("WALL_")]
+    verts, polys = [], []
+    for o in walls:
+        b = len(verts)
+        verts += [o.matrix_world @ v.co for v in o.data.vertices]
+        polys += [[b + i for i in p.vertices] for p in o.data.polygons]
+    bvh = BVHTree.FromPolygons(verts, polys)
+    total = 0
+    for name, c in colls.items():
+        if not name.startswith("ROOM_"):
+            continue
+        for o in c.all_objects:
+            if o.type != "MESH" or not o.name.lower().startswith(PLANTS):
+                continue
+            root = o
+            while root.parent is not None:
+                root = root.parent
+            base = root.matrix_world.translation + Vector((0, 0, 0.02))
+            if o.data.users > 1:
+                o.data = o.data.copy()
+            mw = o.matrix_world
+            bm = bmesh.new()
+            bm.from_mesh(o.data)
+            bad = []
+            for f in bm.faces:
+                p = mw @ f.calc_center_median()
+                d = p - base
+                L = d.length
+                if L > 1e-4:
+                    hit = bvh.ray_cast(base, d / L, L)
+                    if hit[0] is not None:
+                        bad.append(f)
+            if bad:
+                bmesh.ops.delete(bm, geom=bad, context="FACES")
+                bm.to_mesh(o.data)
+                total += len(bad)
+            bm.free()
+    print(f"  trimmed {total} plant faces that reached through a wall")
+
+
 def main():
     args = parse()
     t0 = time.time()
@@ -78,6 +127,7 @@ def main():
             if rid not in D.room:
                 raise SystemExit(f"unknown room id {rid!r}; ids: {', '.join(D.room)}")
             furnish(D, rid, colls)
+        trim_plants(colls)
 
     common.setup_cycles()
     out = pathlib.Path(args.save)
