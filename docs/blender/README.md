@@ -73,7 +73,7 @@ out/drawings/                      drawings PDF
 out/checks/                        numbers check report
 out/film/                          film frames, draft, contact sheet, MP4
 out/export/                        glb, light maps, manifest
-web2/                              Phase 4 browser app source → site/house.html
+web2/                              Phase 4 browser app source → site-realistic/ (own link) + out/share/house.html (one file)
 ```
 
 ## Decisions to confirm before executing (defaults in bold)
@@ -90,3 +90,6 @@ Confirmed by the owner on 6 Dec 2026, at the start of Phase 1: decisions 1, 2 an
 6. **Quest.** Default: **also add a basic WebXR "Enter VR" mode** (teleport by pointing at the floor) to the Phase 4 page.
 7. **Textures and decor.** Default: **CC0 textures and small props from Poly Haven / ambientCG**, recorded in `assets/LICENSES.md`.
    Furniture is modelled from parameters, so it stays light enough for the browser.
+8. **Old and new web walkthroughs.** Confirmed by the owner on 6 Dec 2026: **two separate links**.
+   The old walkthrough (`web/` → `site/`) stays live and unchanged at https://4bhk-3d-walkthrough.kraditya9241.workers.dev.
+   The Phase 4 walkthrough gets its own Worker (`4bhk-realistic`, from `wrangler.realistic.jsonc`). See Phase 4, section 4.

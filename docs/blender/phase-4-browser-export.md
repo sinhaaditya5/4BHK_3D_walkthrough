@@ -10,6 +10,8 @@
 
 **Prerequisite:** Phases 1–2 are done (Phase 3 is not needed). **Level 1** = today's `site/index.html` (source in `web/`). Follow `docs/blender/README.md`.
 
+**Hosting (owner's decision, 6 Dec 2026: two separate links).** The old walkthrough stays exactly as it is, at its current link. The new one gets its own link. They share no files. Details in section 4.
+
 **Tools to install at the start of this phase:**
 
 - `@gltf-transform/cli` (npm), for meshopt compression and KTX2 textures
@@ -82,7 +84,7 @@ Stair treads count as walkable, with their heights stored.
 - Check the seams: render the bake on its own in Blender and look for dark seams or leaks at wall–floor joins.
   Fix them by padding or by moving UV islands.
 
-### 3. The new walkthrough (Level 2): `web2/` → `site/house.html`
+### 3. The new walkthrough (Level 2): `web2/` → `site-realistic/` and `out/share/house.html`
 
 Build on three.js (same version as `web/`), reusing Level 1's modules where possible.
 
@@ -111,14 +113,32 @@ Build on three.js (same version as `web/`), reusing Level 1's modules where poss
   It also drives the light-map blend: `sun_strength` comes from the sun elevation, and the lamps turn on at dusk in Auto.
 - **Quest (README decision 6):** an "Enter VR" button (WebXR `immersive-vr`), shown only when supported. You teleport by pointing a controller at the walk grid, with snap-turn, and your seated or standing height comes from the device.
 
-### 4. One file plus a local https server
+### 4. Two builds, a second link, and a local https server
 
-- `web2/build.mjs` inlines **everything** into `site/house.html`: JS, the glb (base64), the KTX2 transcoder WASM, the meshopt decoder and the light maps.
-  - It opens with a **double-click** from Finder (`file://`, no fetch calls: everything is decoded from inline data).
-  - **Budget: ≤ 60 MB.** If it is larger, report it and offer a "lite" version with 512 px light maps.
-  - Keep `site/index.html` (Level 1) as it is until the owner says to switch the live site.
+**Two separate links (owner's decision, 6 Dec 2026).**
+
+| | Old walkthrough (Level 1) | New walkthrough (Level 2) |
+|---|---|---|
+| Source | `web/` | `web2/` |
+| Built to | `site/index.html` (one file, about 0.6 MB) | `site-realistic/` (the website) and `out/share/house.html` (one file to send) |
+| Cloudflare config | `wrangler.jsonc` (Worker `4bhk-3d-walkthrough`) | `wrangler.realistic.jsonc` (Worker `4bhk-realistic`) |
+| Link | https://4bhk-3d-walkthrough.kraditya9241.workers.dev (unchanged) | https://4bhk-realistic.kraditya9241.workers.dev |
+
+- **Phase 4 never changes the old walkthrough.** Leave `web/`, `site/` and `wrangler.jsonc` untouched.
+  Never write new files into `site/`, because `npx wrangler deploy` uploads that whole folder to the old link.
+- `node web2/build.mjs` makes both builds from the same source:
+  - **Website, `site-realistic/`:** `index.html` and the files it loads (`house.glb`, `house.json`, `lightmaps/*.ktx2`, the KTX2 transcoder and the meshopt decoder).
+    **Cloudflare refuses any single file over 25 MiB**, so the build fails if any file in the folder is over 24 MiB.
+    The first visit downloads about 40–60 MB, so show a loading bar with the MB loaded.
+  - **One file, `out/share/house.html`:** inlines **everything** (JS, the glb as base64, the KTX2 transcoder WASM, the meshopt decoder and the light maps). This is the copy to send by WhatsApp, Drive or AirDrop.
+    - It opens with a **double-click** from Finder (`file://`, no fetch calls: everything is decoded from inline data).
+    - **Budget: ≤ 60 MB.** If it is larger, report it and offer a "lite" version with 512 px light maps.
+  - Both are build outputs. Add `site-realistic/` and `out/share/` to `.gitignore`: files this big bloat the repo, and GitHub warns at 50 MB. Commit the sources only.
+- The two pages do not link to each other.
+- `wrangler.realistic.jsonc`: the same account as `wrangler.jsonc`, with `"name": "4bhk-realistic"` and `"assets": { "directory": "./site-realistic" }`.
+  Deploy with `npx wrangler deploy -c wrangler.realistic.jsonc`, **only when the owner says to**. Then add the second link to the top-level `README.md`.
 - `tools/serve_https.mjs` (Node, no extra deps beyond mkcert's certificate):
-  - serves `site/` on `https://<mac-LAN-IP>:8443`
+  - serves `site-realistic/` on `https://<mac-LAN-IP>:8443`
   - prints the URL and a **QR code** in the terminal
   - makes the certificate with mkcert for the LAN IP and `<hostname>.local`
 - Write `docs/phone-and-quest.md`. On a phone the certificate warning can be accepted, or the mkcert root CA installed.
@@ -126,7 +146,7 @@ Build on three.js (same version as `web/`), reusing Level 1's modules where poss
 
 ### 5. Scripted test in Chrome: `web2/test/e2e.spec.mjs` (Playwright)
 
-Run headed Chrome (GPU) and also headless, against both `file://site/house.html` and `https://localhost:8443/house.html`.
+Run headed Chrome (GPU) and also headless, against both the one file (`file://…/out/share/house.html`) and the website (`https://localhost:8443/`, serving `site-realistic/`).
 
 1. **No errors:** collect console errors, page errors and failed requests. **Zero allowed.**
 2. **Every room reachable on foot:** from the entry, **click the floor** to walk to each of the 16 rooms' standing spots in turn.
@@ -141,6 +161,8 @@ Run headed Chrome (GPU) and also headless, against both `file://site/house.html`
    - tap to walk works, and tapping a door opens it
 7. Run `WT.selfTest()` inside the page and require it to pass.
 8. **Speed:** the median FPS on the M4 over the tour, and load time to first frame for the file and the server. Report both.
+9. **The old walkthrough is untouched:** `git diff --stat <last commit before Phase 4> -- web/ site/ wrangler.jsonc` is empty, and `site/index.html` still passes its own `WT.selfTest()`.
+10. **Cloudflare file limit:** every file in `site-realistic/` is ≤ 24 MiB. List the sizes.
 
 Save screenshots to `out/test/`, plus `out/test/report.md`: pass/fail per check, with numbers.
 Fix every failure and re-run until all pass. **Then tell the owner:** what passed, what was fixed, the file sizes, the FPS, and how to open it on a phone and a Quest.
@@ -149,9 +171,11 @@ Fix every failure and re-run until all pass. **Then tell the owner:** what passe
 
 - [ ] `out/export/house.glb` (≤ 25 MB) and `house.json`, with every section filled.
 - [ ] Light maps are baked, denoised and seam-checked, with daylight and lamps separate.
-- [ ] `site/house.html` opens with a double-click and has every Level 1 feature plus every new one.
+- [ ] `site-realistic/` (the website, every file ≤ 24 MiB) and `out/share/house.html` (one file, opens with a double-click) are built, and both have every Level 1 feature plus every new one.
+- [ ] The old walkthrough (`web/`, `site/`, `wrangler.jsonc`) and its link are unchanged.
 - [ ] The https server works from a phone on the Wi-Fi. The Quest is tested by the owner, with a checklist provided.
-- [ ] The Playwright report is all green and shown. Commit (no Claude co-author). Ask before deploying `house.html` live.
+- [ ] The Playwright report is all green and shown. Commit (no Claude co-author).
+- [ ] Ask before deploying the new link (`npx wrangler deploy -c wrangler.realistic.jsonc`). The owner can still change the name `4bhk-realistic` before the first deploy.
 
 ### Time estimate
 
